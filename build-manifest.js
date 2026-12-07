@@ -26,16 +26,59 @@ function sha256(filePath) {
     return crypto.createHash('sha256').update(buf).digest('hex')
 }
 
+const problems = []
 const list = []
+
+function check(condition, message) {
+    if (!condition) problems.push(message)
+}
+
 for (const entry of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue
-    const dir = path.join(pluginsDir, entry.name)
+    const id = entry.name
+    const dir = path.join(pluginsDir, id)
     const manifestPath = path.join(dir, 'manifest.json')
     if (!fs.existsSync(manifestPath)) {
-        console.warn(`跳过 ${entry.name}：缺少 manifest.json`)
+        console.warn(`跳过 ${id}：缺少 manifest.json`)
         continue
     }
-    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
+
+    let manifest
+    try {
+        manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
+    } catch (e) {
+        problems.push(`${id}: manifest.json 不是合法 JSON（${e.message}）`)
+        continue
+    }
+
+    const before = problems.length
+    const entryFile = manifest.entry || 'main.js'
+    check(/^[a-z0-9][a-z0-9-]*$/.test(id), `${id}: 目录名必须是 kebab-case（小写字母/数字/连字符）`)
+    check(!!manifest.name, `${id}: 缺少 name`)
+    check(!!manifest.version, `${id}: 缺少 version`)
+    if (manifest.category !== undefined) {
+        check(
+            manifest.category === 'module' || manifest.category === 'game',
+            `${id}: category 只能是 module/game（主题请放 themes 仓）`
+        )
+    }
+    if (manifest.location !== undefined) {
+        check(
+            ['titleBar', 'rightPanel', 'background'].includes(manifest.location),
+            `${id}: location 只能是 titleBar/rightPanel/background`
+        )
+    }
+    check(
+        fs.existsSync(path.join(dir, entryFile)),
+        `${id}: 入口文件不存在（entry=${entryFile}）`
+    )
+    if (manifest.dependencies !== undefined) {
+        check(Array.isArray(manifest.dependencies), `${id}: dependencies 必须是数组`)
+    }
+    if (manifest.permissions !== undefined) {
+        check(Array.isArray(manifest.permissions), `${id}: permissions 必须是数组`)
+    }
+    if (problems.length > before) continue
 
     const files = {}
     for (const f of fs.readdirSync(dir)) {
@@ -44,18 +87,24 @@ for (const entry of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
     }
 
     list.push({
-        id: entry.name,
-        name: manifest.name || entry.name,
+        id,
+        name: manifest.name || id,
         version: manifest.version || '1.0.0',
         description: manifest.description || '',
         author: manifest.author || '',
         icon: manifest.icon || '',
-        entry: manifest.entry || 'main.js',
+        entry: entryFile,
         category: manifest.category || 'module',
         dependencies: manifest.dependencies || [],
         permissions: Array.isArray(manifest.permissions) ? manifest.permissions : [],
         files
     })
+}
+
+if (problems.length) {
+    console.error('插件清单校验失败：')
+    for (const message of problems) console.error(`  - ${message}`)
+    process.exit(1)
 }
 
 fs.writeFileSync(outputPath, JSON.stringify(list, null, 2) + '\n', 'utf-8')

@@ -1,0 +1,1053 @@
+<!-- 由主项目 scripts/sync-public-docs.js 生成，请勿直接编辑此副本。 -->
+
+# Moozi 桌面端第三方插件开发指南
+
+本指南面向不使用应用源码、只写插件包的开发者。照着本文可以从零做出一个可安装、可调试、可发布的插件。
+
+- 适用端：桌面端（`apps/desktop`）。移动端没有插件机制。
+- 宿主：Electron + Vue 3。插件运行在主窗口渲染进程里，通过 `window.Vue` 使用 Vue，**不要自己打包 Vue**。
+- 相关文档：主题开发见 `https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/THEME_README.md`；插件分发仓见 `README.md`；主题分发仓见 `https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/README.md`。
+
+---
+
+## 目录
+
+1. [插件形态：后台插件与可见插件](#1-插件形态后台插件与可见插件)
+2. [安装目录与加载流程](#2-安装目录与加载流程)
+3. [快速开始](#3-快速开始)
+4. [插件包结构与 manifest](#4-插件包结构与-manifest)
+5. [后台插件](#5-后台插件)
+6. [可见插件：标题栏模块](#6-可见插件标题栏模块)
+7. [可见插件：右侧边栏模块](#7-可见插件右侧边栏模块)
+8. [全局 API 参考](#8-全局-api-参考)
+9. [权限与安全](#9-权限与安全)
+10. [读写应用数据](#10-读写应用数据)
+11. [界面规范](#11-界面规范)
+12. [调试与热重载](#12-调试与热重载)
+13. [打包与发布](#13-打包与发布)
+14. [兼容性与升级](#14-兼容性与升级)
+15. [参考位置](#15-参考位置)
+
+---
+
+## 1. 插件形态：后台插件与可见插件
+
+从用户能否看到入口，插件分两类。
+
+### 1.1 后台插件
+
+`manifest.location = "background"`
+
+- 没有标题栏按钮、没有面板，也没有右侧栏入口。
+- 插件脚本在**启用时执行一次**，适合做 CSS 增强、DOM 观察、全局命令、数据后台处理。
+- 可以有「设置」面板：在 `registerPluginModule` 里传 `settingsComponent`，用户从「设置 → 集市 → 已下载」点齿轮打开。
+- 停用/卸载/热重载时，宿主会摘掉 `style.css`、注销注册的模块/命令，并执行你用 `window.registerPluginCleanup()` 登记的清理函数。
+- 典型例子：`heading-numbers`（标题序号）、`bullet-threading`（列表穿线）、`list-view`（列表视图）、`desk-widget`（桌面便签增强）。
+
+### 1.2 可见插件
+
+可见插件分两种挂载位置，代码写法相同，只是 manifest 的 `location` 不同。
+
+| 形态 | `location` | 入口按钮 | 面板位置 | 组件挂载时机 |
+| --- | --- | --- | --- | --- |
+| 标题栏模块 | `"titleBar"`（默认） | 标题栏模块按钮 | 主面板（替换日记/仓库等主内容） | 应用启动时**全部已启用的标题栏插件都会被挂载**，切换模块只切 `v-show` |
+| 右侧边栏模块 | `"rightPanel"` | 右侧栏顶部按钮条（开启停靠栏后移入窗口右缘） | 右侧边栏面板 | 首次点击该按钮时才挂载，之后保活 |
+
+两条重要约束：
+
+- **标题栏插件的组件会在启动时全部挂载**。不要在 `setup`/`onMounted` 里做重活；大数据加载放在按钮首次打开后（例如监听面板激活状态），或按需懒加载。
+- **右侧栏面板宽度有限（约 320–400px）**。根元素要能纵向滚动（`height: 100%; overflow: auto`），不要依赖宽屏布局。
+
+### 1.3 其他扩展点
+
+- **游戏子插件**：`manifest.category = "game"`，通过 `window.registerGamePlugin()` 注册，显示在「益智」模块的标签页里。当前市场不单独上架第三方游戏，属于内置/高级用法。
+- **主题**：`manifest.category = "theme"`，只有 `manifest.json + style.css`，不改 JS，见 `https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/THEME_README.md`。
+- **命令**：任何形态的插件都可以用 `window.registerPluginCommand()` 往 Ctrl+K 命令面板加命令。
+
+### 1.4 能力边界
+
+插件可以：加模块面板、加右侧栏面板、加命令、加游戏页、改 CSS、监听数据事件、经权限调用卡片/标签/随记/文件/媒体/AI 等 IPC。
+
+插件不能：注册新的编辑器块或卡片类型、往编辑器工具栏/右键菜单塞按钮、改主进程代码、注册全局快捷键（主进程能力不对插件开放）。需要这类能力时应向宿主提需求，而不是用 DOM 注入硬改。
+
+---
+
+## 2. 安装目录与加载流程
+
+### 2.1 安装目录
+
+插件和主题都装在**存储根的共享目录**下，不是旧文档里的 `~/Documents/moozi/plugins`。
+
+| 场景 | 存储根 | 插件目录（中文文件夹命名） |
+| --- | --- | --- |
+| 正式安装版 | `~/Documents/moozi-note` | `<存储根>/共享/插件/<插件ID>/` |
+| 开发版（未打包） | `~/Documents/moozi-dev-note` | `<存储根>/共享/插件/<插件ID>/` |
+
+- 文件夹命名跟随「文件夹命名语言」：繁体为 `共享/外掛`，英文为 `Shared/plugins`。
+- 如果用户在设置里改过存储根，以实际存储根为准。
+- `installed.json` 也在插件目录里：`<存储根>/共享/插件/installed.json`，它是**全局**的，所有工作空间共用一份。
+
+### 2.2 启用状态按工作空间独立
+
+`installed.json` 只记录「装没装」。某个工作空间里是否启用，存在该空间的 `配置/偏好.json` 的 `prefs.plugins.disabled` 数组里（界面上的开关会自动维护，不要手改）。
+
+因此同一个插件在 A 空间启用、B 空间停用是正常状态。
+
+### 2.3 加载流程
+
+1. 读取 `installed.json`，跳过 `enabled: false` 和当前空间停用的插件。
+2. 读取插件目录下的 `manifest.json`，取 `entry`（默认 `main.js`）和 `permissions`。
+3. 注入 `style.css`（如果存在）。
+4. 用包裹函数执行入口 JS：
+   - `window.electronAPI` 和裸写的 `electronAPI` 被替换成按 `permissions` 过滤后的受限副本；
+   - `window.Vue`、`window.registerPluginModule` 等注册函数可用；
+   - 未声明的权限对应的方法在副本上不存在，调用会得到 `undefined`。
+5. 插件调用注册函数后，模块/命令/游戏进入宿主注册表。
+
+### 2.4 停用与热重载
+
+- 主进程监听插件目录（递归，500ms 防抖）。目录内文件变化会通知渲染进程重新加载全部外部插件。
+- 停用一个插件时：执行 `registerPluginCleanup` 登记的清理函数 → 摘 `style.css` → 注销模块/游戏/命令。
+- 修改 `style.css` 或 `main.js` 后通常 1 秒内生效，不需要重启应用；改主进程/preload 才需要重启。
+
+---
+
+## 3. 快速开始
+
+推荐从模板开始：`templates/`。
+
+- 可见插件模板：`templates/visible-plugin/`
+- 后台插件模板：`templates/background-plugin/`
+- 同步脚本：`templates/dev-sync.js`
+
+### 3.1 复制模板
+
+把模板目录复制成你的插件目录，目录名就是插件 ID（建议 kebab-case，如 `my-plugin`）。然后修改：
+
+- `manifest.json`：`name`、`version`、`description`、`author`、`icon`、`location`；
+- `main.js`：注册 key、label、组件；
+- `style.css`：插件样式。
+
+### 3.2 放进安装目录
+
+以正式安装版、中文文件夹命名为例（PowerShell）：
+
+```powershell
+$plugins = Join-Path $HOME "Documents\moozi-note\共享\插件"
+New-Item -ItemType Directory -Force -Path (Join-Path $plugins "my-plugin")
+Copy-Item .\manifest.json, .\main.js, .\style.css (Join-Path $plugins "my-plugin")
+```
+
+Bash（macOS / Git Bash）：
+
+```bash
+plugins="$HOME/Documents/moozi-note/共享/插件"
+mkdir -p "$plugins/my-plugin"
+cp manifest.json main.js style.css "$plugins/my-plugin/"
+```
+
+注意：
+
+- 不要把 `~` 写在双引号里（`"~/Documents/..."` 不会展开）。
+- 开发版把 `moozi-note` 换成 `moozi-dev-note`；英文文件夹命名用 `Shared/plugins`。
+- `dev-sync.js` 会按 `folder-language.json` 自动解析目录，可以省掉手动复制。
+
+### 3.3 登记 installed.json
+
+只复制文件、不登记，应用不会加载。编辑 `<存储根>/共享/插件/installed.json`，在 `plugins` 数组里追加：
+
+```json
+{
+  "plugins": [
+    {
+      "id": "my-plugin",
+      "installedAt": 1756972800000,
+      "enabled": true
+    }
+  ]
+}
+```
+
+保存后目录监听通常会触发自动重载；如果没反应，重启应用。之后到「设置 → 集市 → 已下载」确认开关是打开的。
+
+> 通过「集市」安装的插件会自动登记，不需要手写 `installed.json`。手写只用于本地开发/离线分发。
+
+### 3.4 验证
+
+1. 打开开发者工具（`Ctrl+Shift+I`）。
+2. Console 里应看到 `[Plugin] 外部插件加载成功: my-plugin`。
+3. 标题栏插件：标题栏出现按钮，点击打开主面板。
+4. 右侧栏插件：右侧栏按钮条出现按钮。
+5. 后台插件：没有入口，检查它改的 CSS 属性/命令面板/设置齿轮是否生效。
+
+如果没出现，对照第 12 节逐项排查。
+
+---
+
+## 4. 插件包结构与 manifest
+
+### 4.1 目录结构
+
+```
+my-plugin/
+├── manifest.json   # 必须
+├── main.js         # 入口，文件名以 manifest.entry 为准，默认 main.js
+└── style.css       # 可选；存在就会被注入
+```
+
+- 目录名必须等于插件 ID，也是 `installed.json` 里的 `id`。
+- 一个插件只能有一个入口文件；不要依赖相对路径加载 JS 模块（入口是整段执行的，不是 ES module）。
+- `style.css` 里可以用相对路径引用同目录资源（CSS 由 `file://` 加载）；JS 里没有可靠的自身目录路径，需要图片时用 data URL 或远程 URL。
+
+### 4.2 manifest 字段
+
+| 字段 | 必填 | 类型 | 说明 |
+| --- | --- | --- | --- |
+| `name` | 是 | string | 显示名称 |
+| `version` | 是 | string | 版本号；更新必须提升，应用靠版本差异提示更新 |
+| `description` | 否 | string | 集市/已下载卡片上的描述 |
+| `author` | 否 | string | 作者 |
+| `icon` | 否 | string | 16×16 SVG 字符串；标题栏/右侧栏按钮使用，后台插件可省略 |
+| `entry` | 否 | string | 入口文件名，默认 `main.js` |
+| `category` | 否 | `module` \| `game` \| `theme` | 默认 `module`；`theme` 见主题指南 |
+| `location` | 否 | `titleBar` \| `rightPanel` \| `background` | 默认 `titleBar`；非法值按 `titleBar` |
+| `dependencies` | 否 | string[] | 依赖的插件 ID；市场安装时自动递归安装 |
+| `permissions` | 否 | string[] | 权限 key 列表，见第 9 节；默认 `[]` |
+| `modes` | 否 | string[] | 仅主题：`["light"]` / `["dark"]` / 两者 |
+| `preview` | 否 | object | 仅主题：集市卡片的配色预览 |
+
+`location` 只对 `category: "module"` 有意义。`background` 没有按钮和面板，`titleBar`/`rightPanel` 是两类可见插件。
+
+### 4.3 manifest 示例
+
+后台插件：
+
+```json
+{
+  "name": "我的后台插件",
+  "version": "1.0.0",
+  "description": "在后台增强编辑器显示。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": []
+}
+```
+
+标题栏插件：
+
+```json
+{
+  "name": "我的插件",
+  "version": "1.0.0",
+  "description": "一个标题栏模块。安装后可在模块自定义显示中启用。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"...\"/></svg>",
+  "entry": "main.js",
+  "permissions": []
+}
+```
+
+右侧栏插件：与标题栏相同，加一行 `"location": "rightPanel"`。
+
+`icon` 必须是完整 SVG 字符串（带 `xmlns`、`viewBox`、`width/height`），颜色用 `currentColor` 以跟随主题。空字符串会让按钮图标区域为空。
+
+### 4.4 版本与依赖
+
+- 每次发布更新都要提升 `version`，否则「已下载」不会显示更新。
+- `dependencies` 只写插件 ID，不要写版本范围；宿主按 ID 递归安装。
+- 依赖插件的权限会在安装确认弹窗里一起展示。
+
+---
+
+## 5. 后台插件
+
+后台插件没有按钮和面板，入口脚本执行即生效。适合做「纯视觉增强 + 设置面板 + 清理」这一类。
+
+### 5.1 完整示例
+
+`manifest.json`：
+
+```json
+{
+  "name": "我的后台插件",
+  "version": "1.0.0",
+  "description": "给标题加一个自定义标记。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": []
+}
+```
+
+`main.js`：
+
+```js
+(function () {
+  "use strict";
+
+  const { h, ref, onMounted } = window.Vue;
+  const ATTR = "data-my-plugin";
+  const SETTINGS_KEY = "settings";
+
+  const DEFAULTS = { enabled: true };
+
+  function normalize(raw) {
+    return { ...DEFAULTS, ...(raw && typeof raw === "object" ? raw : {}) };
+  }
+
+  async function loadAndApply() {
+    let settings = DEFAULTS;
+    try {
+      const res = await electronAPI.loadModuleData(SETTINGS_KEY);
+      if (res && res.success) settings = normalize(res.data);
+    } catch {
+      /* 读取失败保持默认 */
+    }
+    document.documentElement.toggleAttribute(ATTR, !!settings.enabled);
+  }
+
+  // 设置面板保存后通过 window 事件通知主逻辑（两者在同一窗口）
+  window.addEventListener("my-plugin:settings-changed", loadAndApply);
+
+  // 工作空间切换后重新读取本空间的设置（插件数据按空间隔离）
+  window.addEventListener("workspace-changed", loadAndApply);
+
+  // 停用/卸载/热重载时执行：撤销监听器、定时器、MutationObserver、DOM 属性
+  if (window.registerPluginCleanup) {
+    window.registerPluginCleanup(() => {
+      window.removeEventListener("my-plugin:settings-changed", loadAndApply);
+      window.removeEventListener("workspace-changed", loadAndApply);
+      document.documentElement.removeAttribute(ATTR);
+    });
+  }
+
+  const Settings = {
+    name: "MyPluginSettings",
+    setup() {
+      const enabled = ref(true);
+      onMounted(async () => {
+        try {
+          const res = await electronAPI.loadModuleData(SETTINGS_KEY);
+          if (res && res.success) enabled.value = normalize(res.data).enabled;
+        } catch {
+          /* 保持默认 */
+        }
+      });
+      const save = async () => {
+        await electronAPI.saveModuleData(SETTINGS_KEY, { enabled: enabled.value });
+        window.dispatchEvent(new CustomEvent("my-plugin:settings-changed"));
+      };
+      return { enabled, save };
+    },
+    render() {
+      return h("div", { class: "my-plugin-settings" }, [
+        h("label", {}, [
+          h("input", {
+            type: "checkbox",
+            checked: this.enabled,
+            onChange: (e) => {
+              this.enabled = e.target.checked;
+              this.save();
+            },
+          }),
+          " 启用标记",
+        ]),
+      ]);
+    },
+  };
+
+  window.registerPluginModule({
+    key: "my-plugin",
+    label: "我的后台插件",
+    icon: "",
+    location: "background",
+    // background 不会渲染面板，但 component 是必填项，传一个空壳
+    component: { name: "MyPluginStub", render: () => null },
+    settingsComponent: Settings,
+  });
+
+  loadAndApply();
+})();
+```
+
+`style.css`：
+
+```css
+html[data-my-plugin] .ProseMirror h1::before {
+  content: "◆";
+  margin-right: 4px;
+  color: var(--primary-color);
+}
+```
+
+### 5.2 后台插件的生命周期
+
+- 脚本在启用时执行；停用时样式被摘除、注册被注销、清理函数被执行。
+- 重新启用会重新执行脚本。**所有副作用必须可重复执行且能被清理**，否则监听器/定时器会叠加。
+- 清理函数后登记的先执行；异步任务请自己保存取消句柄。
+- 如果宿主版本较旧没有 `registerPluginCleanup`，用 `if (window.registerPluginCleanup)` 做特性检测。
+
+### 5.3 不要依赖的写法
+
+- 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
+- 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
+- 不要写 `window.prompt()`（Electron 中直接抛错）。
+
+---
+
+## 6. 可见插件：标题栏模块
+
+`location` 缺省或显式写 `"titleBar"`。按钮在标题栏，面板在主内容区。
+
+### 6.1 完整示例
+
+`manifest.json`：
+
+```json
+{
+  "name": "我的插件",
+  "version": "1.0.0",
+  "description": "一个标题栏模块。安装后可在模块自定义显示中启用。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z\"/><path d=\"M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z\"/></svg>",
+  "entry": "main.js",
+  "permissions": []
+}
+```
+
+`main.js`：
+
+```js
+(function () {
+  "use strict";
+
+  const { h, ref, onMounted } = window.Vue;
+
+  const MyPanel = {
+    name: "MyPanel",
+    setup() {
+      const count = ref(0);
+      const loading = ref(true);
+
+      onMounted(async () => {
+        // 标题栏插件在应用启动时就会挂载：重活放在这里按需做，
+        // 或等面板真正可见时再加载（见下方“首次打开”提示）
+        loading.value = false;
+      });
+
+      return { count, loading };
+    },
+    render() {
+      if (this.loading) return h("div", { class: "my-plugin" }, "加载中…");
+      return h("div", { class: "my-plugin" }, [
+        h("h2", {}, "我的插件"),
+        h("p", { style: "color: var(--text-secondary)" }, `点击次数：${this.count}`),
+        h("button", { class: "my-plugin-btn", onClick: () => this.count++ }, "+1"),
+      ]);
+    },
+  };
+
+  window.registerPluginModule({
+    key: "my-plugin",
+    label: "我的插件",
+    icon: "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"...\"/></svg>",
+    component: MyPanel,
+  });
+})();
+```
+
+`style.css`：
+
+```css
+.my-plugin {
+  height: 100%;
+  overflow: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.my-plugin-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  cursor: pointer;
+}
+```
+
+### 6.2 面板挂载与保活
+
+- 所有已启用的标题栏插件组件在应用启动时就会挂载，面板用 `v-show` 切换。
+- 组件不会因为切到别的模块而卸载，`onMounted` 只执行一次；需要知道“用户是否正在看我的面板”时，监听宿主派发的面板激活状态，或在组件根元素上用 `IntersectionObserver` 判断可见性。
+- 如果插件很重，建议在组件里先渲染骨架，等第一次可见时再加载数据。
+
+### 6.3 可选注册字段
+
+```js
+window.registerPluginModule({
+  key: "my-plugin",          // 模块唯一 key，建议等于插件 ID
+  label: "我的插件",          // 标题栏悬停提示 / 模块设置名
+  icon: "<svg ...>",         // 16×16 SVG
+  color: "rgb(16,185,129)",  // 可选：按钮图标底色；缺省按 key 哈希取色
+  hidden: false,             // 可选：true 则不出现在标题栏和模块设置
+  settingsComponent: Settings, // 可选：设置面板组件
+  component: MyPanel,        // 必填：面板组件
+});
+```
+
+- `key` 建议等于插件 ID；宿主会自动注入 `pluginId` 用于停用清理和设置入口查找，自定义 key 也能正常工作。
+- `component` 必填；后台插件传空壳组件。
+- `settingsComponent` 会在「设置 → 集市 → 已下载」的插件卡片上生成齿轮按钮，点击后在弹层里渲染。插件自己负责界面和 `saveModuleData` 存储。
+- `hidden` 一般只给内置模块使用；外部插件不要用。
+
+---
+
+## 7. 可见插件：右侧边栏模块
+
+与标题栏插件写法相同，区别只有 manifest 的 `location` 和面板尺寸。
+
+`manifest.json`：
+
+```json
+{
+  "name": "我的侧栏插件",
+  "version": "1.0.0",
+  "description": "一个右侧边栏模块。安装后可在模块自定义显示中启用。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"...\"/></svg>",
+  "entry": "main.js",
+  "location": "rightPanel",
+  "permissions": []
+}
+```
+
+`main.js` 与标题栏示例相同，`registerPluginModule` 里可以显式再写一次 `location: "rightPanel"`（优先于 manifest），也可以省略。
+
+`style.css`：
+
+```css
+.my-side-plugin {
+  height: 100%;
+  overflow: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+```
+
+右侧栏的注意点：
+
+- 面板首次点击按钮时才挂载，之后保活；适合放会话、列表、工具面板。
+- 宽度有限，避免多列大表格；长内容让根元素滚动。
+- 用户开启「停靠栏」偏好后，按钮条会移到窗口右缘，插件不需要关心。
+- 右侧栏插件的启用状态同样按工作空间独立。
+
+---
+
+## 8. 全局 API 参考
+
+插件脚本里可以访问以下全局对象/函数。
+
+| 名称 | 说明 |
+| --- | --- |
+| `window.Vue` | Vue 3 完整命名空间（`h`、`ref`、`computed`、`watch`、`onMounted` 等） |
+| `window.registerPluginModule(config)` | 注册模块（后台/标题栏/右侧栏） |
+| `window.unregisterPluginModule(key)` | 注销模块 |
+| `window.registerGamePlugin(config)` | 注册益智子游戏 |
+| `window.unregisterGamePlugin(key)` | 注销益智子游戏 |
+| `window.registerPluginCommand(config)` | 注册 Ctrl+K 命令 |
+| `window.unregisterPluginCommand(key)` | 注销命令 |
+| `window.registerPluginCleanup(fn)` | 登记停用/卸载/热重载时执行的清理函数（新宿主提供，建议特性检测） |
+| `window.electronAPI` / 裸写 `electronAPI` | 按 `manifest.permissions` 过滤后的 IPC 副本 |
+| `window.addEventListener("workspace-changed", fn)` | 工作空间切换事件，`event.detail = { id, name }` |
+| `window.addEventListener("workspace-settings-changed", fn)` | 当前空间设置变化（含插件启停） |
+
+### 8.1 `registerPluginModule(config)`
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `key` | 是 | 模块唯一 key；建议等于插件 ID |
+| `label` | 是 | 显示名 |
+| `icon` | 是 | 16×16 SVG 字符串；后台插件可传 `""` |
+| `component` | 是 | 面板组件；后台插件传空壳 |
+| `location` | 否 | `titleBar` / `rightPanel` / `background`；缺省用 manifest，最后回退 `titleBar` |
+| `color` | 否 | 标题栏按钮图标底色；缺省按 key 哈希 |
+| `hidden` | 否 | 隐藏模块；外部插件一般不用 |
+| `settingsComponent` | 否 | 设置面板组件；显示齿轮按钮 |
+
+### 8.2 `registerPluginCommand(config)`
+
+```js
+window.registerPluginCommand({
+  key: "do-something",          // 插件内唯一；宿主强制加 plugin/<插件ID>: 前缀
+  label: "我的插件：做某事",      // 命令面板显示名
+  keywords: "moujian mj",        // 可选：同义词/拼音缩写（空格分隔）
+  icon: "<svg ...>",             // 可选：16×16 SVG
+  group: "我的插件",              // 可选：分组名，缺省「插件」
+  run: () => { /* 执行逻辑 */ },
+});
+```
+
+命令随插件停用/卸载/热重载自动移除，不需要手动注销。`run` 不接收参数，也没有当前编辑器上下文；需要操作数据时自己调 `electronAPI`。
+
+### 8.3 `registerPluginCleanup(fn)`
+
+- 可以调用多次，按登记顺序的**逆序**执行。
+- 停用、卸载、热重载、插件脚本加载失败时都会执行。
+- 在函数里撤销：`removeEventListener`、`clearInterval/clearTimeout`、`observer.disconnect()`、移除自己加的 DOM 属性/节点等。
+- 清理函数必须是同步的；异步收尾请自己处理，不要返回 Promise 期待宿主等待。
+
+### 8.4 游戏插件（高级）
+
+```js
+window.registerGamePlugin({
+  key: "my-game",
+  label: "我的游戏",
+  component: MyGameComponent,
+});
+```
+
+游戏组件会渲染在「益智」模块的标签页里。第三方游戏目前不通过集市上架，需要手动安装；没有特殊需求不建议使用。
+
+---
+
+## 9. 权限与安全
+
+### 9.1 默认授权（无需声明）
+
+所有插件都可以使用：
+
+- `saveModuleData(type, data)` / `loadModuleData(type)`：插件专属数据存储，存储键会被强制改写为 `plugin/<插件ID>/<type>`；
+- `generateCardId()`：生成符合宿主规范的卡片 ID；
+- `getLanguage()`、`getSystemInfo()`、`getCurrentWorkspace()`、`onPluginsChanged(cb)`。
+
+### 9.2 权限目录
+
+权限 key、风险等级、解锁的 `electronAPI` 方法如下。未声明的权限，对应方法在插件里**不存在**。
+
+| 权限 | 级别 | 解锁的方法 |
+| --- | --- | --- |
+| `cards:read` | 敏感 | `loadCard`、`loadCards`、`trashList` |
+| `cards:write` | 高危 | `saveCard`、`saveCards`、`deleteCard`、`sendCardContentChanging`、`onCardContentSync`、`offCardContentSync` |
+| `tags` | 敏感 | `loadTagboardsData`、`saveTagboardsData` |
+| `media:read` | 敏感 | `getImagePath`、`getEbookPath`、`readEbookFile`、`getMediaThumbnail`、`existsThumbnail`、`loadImageWarehouseIndex`、`listUnmanagedMedia` |
+| `media:write` | 高危 | `saveImage`、`saveVideo`、`saveEbook`、`saveAudio`、`saveAttachment`、`downloadImage`、`dropFileToWarehouse`、`saveThumbnail`、`addAudioToWarehouse`、`updateImageWarehouseIndex`、`image-add`、`video-add`、`audio-add`、`ebook-add`、`attachment-add`、`image-rename`、`video-rename`、`audio-rename`、`ebook-rename`、`attachment-rename`、`addUnmanagedMediaToWarehouse` |
+| `files:read` | 敏感 | `readFile`、`readDirectory`、`getFullPath` |
+| `files:write` | 高危 | `writeFile`、`deleteFile`、`ensureDirectory` |
+| `network` | 敏感 | `s3HttpRequest`、`downloadExternalUrl`、`probeUrl`、`captureWebScreenshot` |
+| `openExternal` | 安全 | `openExternal` |
+| `ai` | 敏感 | `chatWithAI`、`chatWithAIStream`、`onAIStreamResponse`、`offAIStreamResponse`、`testAIConnection`、`loadAIConfig` |
+| `memoria` | 敏感 | `memoriaLoadItems`、`memoriaSaveItem`、`memoriaDeleteItem`、`memoriaLoadTagGroups`、`memoriaCreateTagGroup`、`memoriaDeleteTagGroup`、`memoriaRenameTagGroup`、`memoriaCreateTag`、`memoriaDeleteTag`、`memoriaRenameTag`、`memoriaMoveTag`、`onMemoriaItemsChanged`、`offMemoriaItemsChanged` |
+| `uiState` | 安全 | `loadUIState`、`reloadUIState`、`saveUIState`、`updateUIState`、`batchUpdateUIState`、`getUIStateValue` |
+| `events` | 安全 | `onFileSystemChange`、`offFileSystemChange`、`onWarehouseCardsUpdated`、`offWarehouseCardsUpdated` |
+
+补充说明：
+
+- **没有独立的 `capture` 权限**。截图走 `network` 里的 `captureWebScreenshot`。
+- `tags` 暴露的是当前的标签树接口 `loadTagboardsData` / `saveTagboardsData`。旧接口 `loadTagsData` / `saveTagsData` 操作的是另一种文件结构，已不再对插件开放（读会为空、写会覆盖标签树）。
+- 未知权限 key 会被忽略并在 Console 输出警告，用于前向兼容。
+- 声明了权限的插件，安装时会弹权限清单；依赖插件的权限会一起展示。
+
+### 9.3 安全模型是“软强制”
+
+插件运行在主窗口的同一个 JS 上下文里，权限过滤只作用于 `window.electronAPI` 这个副本。插件仍然可以：
+
+- 访问 `document`、`window`、`localStorage` 和页面 DOM；
+- 用浏览器原生 `fetch`/`XMLHttpRequest` 发请求（不受 `network` 权限限制）；
+- 通过 `document.defaultView.electronAPI` 拿到未过滤的真实 IPC 对象。
+
+因此：
+
+- 权限清单用于**降低误用和供应链投毒风险**，不是安全沙箱；
+- 只安装可信来源的插件；
+- 插件作者不要访问与本插件无关的数据，不要改用户的主题/布局等全局状态；
+- 分发仓只接受经过审核的插件，见 `CONTRIBUTING.md`。
+
+### 9.4 启用状态与数据范围
+
+- 插件文件全局共享，启用状态按工作空间独立。
+- `saveModuleData` 数据按工作空间隔离：`<空间>/数据/plugins/<插件ID>/<type>.json`（文件夹名跟随语言，英文为 `data/plugins/...`）。
+- 修改数据后如果其他窗口也要刷新，调用对应的变更事件或让宿主广播（见第 10 节）。
+
+---
+
+## 10. 读写应用数据
+
+以下接口都需要在 `manifest.permissions` 里声明对应权限。返回结构均为 `{ success, ... }`，失败时读 `error`。
+
+### 10.1 插件自己的数据（默认可用）
+
+```js
+// 保存：type 只能是安全字符，存储键会变成 plugin/<插件ID>/<type>
+await electronAPI.saveModuleData("settings", { theme: "auto" });
+
+// 读取
+const res = await electronAPI.loadModuleData("settings");
+const settings = res.success ? res.data : null;
+```
+
+- 实际文件：`<空间>/数据/plugins/<插件ID>/<type>.json`。
+- 写入时宿主会追加 `updatedAt`。
+- 读取隔离键为空时会回退读旧的原始 `type`，兼容隔离机制上线前的数据。
+
+### 10.2 卡片
+
+最小卡片结构（以笔记为例）：
+
+```json
+{
+  "id": "1774962550876_921z_00sp36",
+  "type": "note",
+  "fileName": "1774962550876_921z_00sp36",
+  "title": "标题",
+  "content": { "type": "doc", "content": [] },
+  "footnotes": [],
+  "tags": ["测试"],
+  "createdAt": 1774962550876,
+  "updatedAt": 1788273497626
+}
+```
+
+- `id`：用 `electronAPI.generateCardId()` 生成，不要自己拼；前 13 位是创建时间戳，`createdAt`/版本历史/媒体引用都依赖它。
+- `type`：`note`、`journal`、`highlight`、`cardbox`、`image`、`video`、`audio`、`ebook`、`attachment`、`drawing`、`map` 等；不同卡片还有各自字段，**不要凭空构造不熟悉的类型**。
+- `content`：ProseMirror JSON（`{ type: "doc", content: [...] }`），笔记/日记的正文真相源；`html` 只是派生缓存，不要只改 `html`。
+- `tags`：标签名数组（也兼容 `{ name, status }` 对象，但新插件建议只用字符串）。
+
+读取：
+
+```js
+const one = await electronAPI.loadCard(cardId);       // { success, card }
+const all = await electronAPI.loadCards();            // { success, cards: [...] }
+```
+
+保存（**先读整卡，改字段，再整卡保存**）：
+
+```js
+const res = await electronAPI.loadCard(cardId);
+if (!res.success) return;
+const card = res.card;
+card.title = "新标题";
+card.updatedAt = Date.now();
+await electronAPI.saveCard(card);
+```
+
+创建：
+
+```js
+const idRes = await electronAPI.generateCardId();
+if (!idRes.success) return;
+const card = {
+  id: idRes.id,
+  type: "note",
+  title: "来自插件的新笔记",
+  content: { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Hello" }] }] },
+  footnotes: [],
+  tags: [],
+  createdAt: Date.now(),
+  updatedAt: Date.now(),
+};
+await electronAPI.saveCard(card); // saveCard 要求 id/type 齐全
+```
+
+删除：
+
+```js
+await electronAPI.deleteCard(card.id, card.type); // 软删除，进回收站
+const trash = await electronAPI.trashList(30);    // 最近 30 天回收站列表
+```
+
+注意事项：
+
+- `saveCard` 是**整卡覆盖写**；传部分字段会把缺失字段写没。务必先 `loadCard` 拿完整卡片。
+- `saveCards` 只是逐个调用 `saveCard`，**不是事务**；不要「load 全部 → 改一张 → save 全部」，会覆盖其他窗口/用户的修改，也会让 `updatedAt`、引用索引失真。
+- 删除是软删除，物理清理由回收站负责；不要自己删 `数据/笔记卡片/*.json`。
+- 跨窗口实时编辑同步用 `sendCardContentChanging` + `onCardContentSync`，一般插件不需要；保存仍走 `saveCard`。
+
+### 10.3 标签
+
+标签树文件是 `{ tagboards, panelWidth, tagStatusOptions, tagIndex }`，`tagboards` 是分组/标签的树：
+
+```js
+const res = await electronAPI.loadTagboardsData(); // { success, data }
+const boards = res.data.tagboards;                 // [{ id, name, type: "folder", children: [...] }]
+
+// 修改后整体保存（保留 panelWidth/tagStatusOptions/tagIndex）
+await electronAPI.saveTagboardsData({ ...res.data, tagboards: boards });
+```
+
+- 标签名全局唯一，新增前先查重。
+- 不要用旧的 `loadTagsData`/`saveTagsData`；它们不在权限副本里。
+- 保存后其他窗口会收到宿主的 `tagboards-data-changed` 广播并重载。
+
+### 10.4 随记
+
+```js
+const { items } = await electronAPI.memoriaLoadItems();
+const one = items.find((x) => x.id === id);
+
+await electronAPI.memoriaSaveItem({
+  ...one,
+  title: "新标题",
+  text: "新标题",
+  updatedAt: Date.now(),
+});
+
+await electronAPI.memoriaDeleteItem(id);
+```
+
+- 条目字段：`id`、`type: "memoria"`、`title`、`content`（ProseMirror JSON）、`text`、`tags`、`createdAt`、`updatedAt`、`isPinned`、`isStarred`。
+- `content` 是真相源，`html` 只是派生缓存；不要只改 `html`。
+- 删除会通知其他窗口（便签窗会据此关闭）。
+
+### 10.5 界面状态
+
+`uiState` 是**全局**状态（`配置/界面UI.json`），不按插件隔离。插件只应写自己的命名空间：
+
+```js
+await electronAPI.updateUIState("plugin.my-plugin.lastTab", "list");
+const val = await electronAPI.getUIStateValue("plugin.my-plugin.lastTab", "list");
+```
+
+不要改 `global.themeSkin`、`sidebar.*`、`activeModule` 等宿主字段；这些改动会直接影响用户界面。
+
+### 10.6 文件与媒体
+
+```js
+const file = await electronAPI.readFile("数据/notes.json");     // { success, data }
+const dir = await electronAPI.readDirectory("数据/笔记卡片");    // { success, items }
+await electronAPI.writeFile("数据/my-plugin/output.json", "{}");
+await electronAPI.ensureDirectory("数据/my-plugin");
+```
+
+- 路径相对于当前工作空间根目录，不要写绝对路径。
+- 媒体接口（`saveImage`、`getImagePath`、`loadImageWarehouseIndex` 等）返回的路径/索引结构以当前版本为准；写媒体前先读索引，避免破坏 `refs`。
+- 插件自身资源不要写进用户数据目录；用插件目录或 data URL。
+
+### 10.7 AI
+
+```js
+const res = await electronAPI.chatWithAI({
+  messages: [{ role: "user", content: "你好" }],
+  // 模型不传时使用应用当前配置
+});
+```
+
+- 会消耗用户配置的 AI 额度，声明 `ai` 权限时要在描述里说清楚。
+- 流式接口 `chatWithAIStream` + `onAIStreamResponse` 需要自己按 requestId 过滤；不熟时用非流式。
+
+### 10.8 事件与工作空间切换
+
+```js
+const onCards = () => refresh();
+electronAPI.onWarehouseCardsUpdated(onCards);
+
+const onFs = (data) => refresh();
+electronAPI.onFileSystemChange(onFs);
+
+window.addEventListener("workspace-changed", () => refresh());
+```
+
+- `workspace-changed` 的 `event.detail` 是 `{ id, name }`；切换后所有按空间存储的数据都要重新读。
+- `offWarehouseCardsUpdated()` / `offFileSystemChange()` 会移除**本窗口该事件的全部监听器**；一个插件只注册一个监听器时最安全。多个监听器时请自己合并。
+- 插件停用时记得在 `registerPluginCleanup` 里移除监听器。
+
+### 10.9 当前工作空间
+
+```js
+const ws = await electronAPI.getCurrentWorkspace();
+// { success, workspaceName, workspacePath, configDir, configFiles }
+```
+
+数据按窗口绑定的空间返回；不要在插件里缓存 `workspacePath` 跨空间使用。
+
+---
+
+## 11. 界面规范
+
+### 11.1 样式隔离
+
+- 给插件根元素一个唯一 class（如 `my-plugin`），所有选择器都从它开始。
+- 用 Vue SFC 的 `<style scoped>`；纯 JS 插件手写 `style.css` 时自己加前缀。
+- 不要写全局 `*`、`body`、`.ProseMirror` 等宽选择器；会影响宿主和其他插件。
+- 需要覆盖宿主样式时，用 `:deep()` 或提高选择器特异性，不要用 `!important` 大面积覆盖。
+
+### 11.2 主题变量
+
+插件界面应使用宿主 CSS 变量，自动适配浅色/深色和第三方主题。常用：
+
+```css
+color: var(--text-primary);
+color: var(--text-secondary);
+background: var(--bg-primary);
+background: var(--bg-secondary);
+border: 1px solid var(--border-color);
+box-shadow: var(--shadow-md);
+```
+
+完整变量表见 `https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/THEME_README.md`。不要在插件里写死 `#fff` / `#333`，否则深色主题下会刺眼。
+
+### 11.3 层级与浮层
+
+- 插件根容器加 `isolation: isolate`，把自己的浮层关在内部。
+- 不要用 `9999`/`10000`/`99999` 这类 z-index；宿主有统一的层级表。插件内部浮层用 `10`–`60` 这一档，覆盖全窗口的遮罩要谨慎。
+- 需要覆盖全窗口的弹层时，自己处理 Esc/点外部关闭，并在 `registerPluginCleanup` 里移除。
+
+### 11.4 图标
+
+- 16×16 SVG 字符串，`fill="currentColor"`，`viewBox` 必填。
+- 可以从 Bootstrap Icons / Lucide 复制 path，但不要依赖宿主的图标注册表（插件拿不到）。
+- 不要用 emoji 当按钮图标（不同平台字形不一致）。
+
+### 11.5 交互
+
+- 不要用 `window.prompt()`（Electron 会抛错）；`alert`/`confirm` 是阻塞原生框，不推荐。自己画弹层。
+- 长任务给进度/禁用态，不要卡住渲染线程。
+- 面板根元素设置 `box-sizing: border-box`，避免 padding 撑出滚动条。
+
+---
+
+## 12. 调试与热重载
+
+### 12.1 看日志
+
+- 打开 DevTools（`Ctrl+Shift+I`），Console 里搜 `[Plugin]`。
+- 加载成功：`[Plugin] 外部插件加载成功: <id>`。
+- 加载失败：`[Plugin] 加载外部插件失败: <id>`，后面会带错误。
+- 样式加载：`[Plugin] 插件样式加载成功` / `内联注入成功`。
+
+### 12.2 常见问题
+
+| 现象 | 排查 |
+| --- | --- |
+| 集市/已下载里看不到 | `installed.json` 没有登记；或当前空间停用；或目录名不等于 id |
+| 已下载里有，但按钮不出现 | manifest `location` 写错；`category` 不是 `module`；插件注册 key 冲突 |
+| 插件脚本没执行 | `entry` 文件名不对；文件不在插件根目录；manifest JSON 语法错误 |
+| 调用 API 得到 `undefined` | 权限没声明；方法名拼错；该权限副本里没有这个方法 |
+| 样式不生效 | `style.css` 不存在；选择器被宿主覆盖；scoped 样式没编译（纯 JS 插件要自己写前缀） |
+| 改了代码没反应 | 改的是源目录不是安装目录；`dist` 没重新构建；应用没监听到（重启一次） |
+| 深色主题下看不清 | 写死了浅色颜色；改用 `var(--...)` |
+
+### 12.3 开发循环
+
+- 纯 JS 插件：改 `main.js`/`style.css` 后复制到安装目录，或运行 `dev-sync.js` 自动复制。
+- Vite 插件：`npm run build` 产出 `dist/main.js`、`dist/style.css`，再平铺复制到安装目录；`dev-sync.js` 会监听 `dist` 并同步。
+- 应用监听安装目录，保存后约 1 秒自动重载；不需要每次重启。
+
+### 12.4 查看插件是否被注册
+
+Console 里可以执行：
+
+```js
+// 宿主没有暴露注册表，最直接的判断是看 DOM/日志：
+document.getElementById("plugin-style-my-plugin"); // 样式节点是否存在
+```
+
+更可靠的是看 Console 的 `[Plugin]` 日志和界面入口。
+
+---
+
+## 13. 打包与发布
+
+### 13.1 Vite 构建配置
+
+```js
+import { defineConfig } from "vite";
+import vue from "@vitejs/plugin-vue";
+import externalGlobals from "rollup-plugin-external-globals";
+
+export default defineConfig({
+  plugins: [vue()],
+  build: {
+    lib: {
+      entry: "./src/main.js",
+      name: "MyPlugin",
+      fileName: "main",
+      formats: ["iife"],
+    },
+    rollupOptions: {
+      external: ["vue"],
+      plugins: [externalGlobals({ vue: "Vue" })],
+    },
+    cssCodeSplit: false,
+    outDir: "dist",
+  },
+});
+```
+
+关键点：
+
+- `formats: ["iife"]`：输出浏览器可直接执行的 IIFE。
+- `external: ["vue"]` + `externalGlobals({ vue: "Vue" })`：把 `import { ref } from "vue"` 变成 `Vue.ref`，避免打包第二份 Vue。
+- `cssCodeSplit: false`：CSS 输出到 `dist/style.css`。
+- 产物平铺：`dist/main.js`、`dist/style.css`，与 `manifest.json` 一起构成插件包。
+
+### 13.2 发布到官方插件仓
+
+1. 在 `plugins/` 下新建 `<插件ID>/`，放入 `manifest.json`、入口 JS、`style.css`（可选）以及运行所需的其他文件。
+2. 提升 `manifest.json` 的 `version`。
+3. 运行 `node build-manifest.js` 生成 `plugins.json`（带每个文件的 SHA-256）。
+4. 推送到 `Li-Juan-Siwei/Moozi-plugins`，并 purge jsDelivr 清单缓存：
+
+   ```bash
+   curl "https://purge.jsdelivr.net/gh/Li-Juan-Siwei/Moozi-plugins@main/plugins.json"
+   ```
+
+5. 应用端优先走 GitHub Contents API 拉清单、jsDelivr/raw 拉文件；文件哈希不匹配会拒绝安装。
+
+注意事项：
+
+- `build-manifest.js` 会对文本文件做 LF 归一化后再算哈希；不要删掉这段逻辑，否则 Windows 工作区算出的哈希与 git 提交后的字节不一致。
+- 不要手改 `plugins.json`。
+- 新增插件的文件是全新 URL，不需要 purge；只有 `plugins.json` 需要。
+- 第三方投稿流程见 `CONTRIBUTING.md`；当前只接受审核通过的插件进入官方仓。
+
+### 13.3 本地分发
+
+- 直接发插件文件夹 + `installed.json` 登记说明。
+- 或让用户把文件夹放进安装目录并手动登记。
+- 不要把插件打进应用安装包；外部插件和内置模块是两套机制。
+
+---
+
+## 14. 兼容性与升级
+
+- 插件面向当前桌面版 API 编写；宿主升级后请回归测试。
+- 目前 manifest **没有** `apiVersion`/`minAppVersion` 字段，无法声明兼容范围；以实际测试为准。
+- 未知权限 key 会被忽略（前向兼容），但不要依赖这个行为做版本判断。
+- `registerPluginCleanup` 是新宿主提供的；旧版本没有时用特性检测，后台插件至少保证「摘掉 style.css 后无残留视觉」。
+- Vue 版本以宿主为准（Vue 3）；插件不要打包 Vue，也不要用 Vue 2 写法。
+- 插件停用/卸载不会自动删除 `saveModuleData` 的数据；需要清理时由插件在设置里提供「清除数据」入口。
+
+---
+
+## 15. 参考位置
+
+应用源码（开发/排查用）：
+
+- 权限目录：`apps/desktop/pages/utils/plugin-permissions.js`
+- 插件加载与包裹执行：`apps/desktop/pages/render.js`
+- 插件注册表：`apps/desktop/src/pluginRegistry.ts`
+- 卡片存储：`apps/desktop/main/AllCardsStorage.js`
+- 插件数据存储：`apps/desktop/main/storage-manager.js`（`saveModuleData` / `loadModuleData`）
+- 主题变量：`apps/desktop/pages/styles/theme.css`
+
+公开模板与分发：
+
+- 插件模板：`templates/`
+- 插件 manifest schema：`manifest.schema.json`
+- 插件分发说明：`README.md`
+- 主题模板：`themes-repo/templates/`
+- 主题 manifest schema：`themes-repo/manifest.schema.json`
+- 主题开发指南：`https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/THEME_README.md`

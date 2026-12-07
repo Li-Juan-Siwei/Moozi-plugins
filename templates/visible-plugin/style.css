@@ -1,0 +1,32 @@
+.template-plugin {
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 24px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+}
+
+.template-plugin h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.template-plugin-hint {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.template-plugin-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  cursor: pointer;
+}
+
+.template-plugin-btn:hover {
+  background: var(--primary-hover);
+}

@@ -1,0 +1,11 @@
+{
+  "name": "我的后台插件",
+  "version": "1.0.0",
+  "description": "一个后台增强插件模板。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": []
+}

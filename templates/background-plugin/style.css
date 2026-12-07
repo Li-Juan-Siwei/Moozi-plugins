@@ -1,0 +1,18 @@
+/* 只在插件属性存在时生效；停用后属性被移除，视觉自动恢复 */
+html[data-template-bg] .ProseMirror h2::before {
+  content: "◆";
+  margin-right: 4px;
+  color: var(--primary-color);
+}
+
+.template-bg-settings {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.template-bg-settings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
