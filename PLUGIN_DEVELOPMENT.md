@@ -65,6 +65,7 @@
 - **命令**：任何形态的插件都可以用 `window.registerPluginCommand()` 往 Ctrl+K 命令面板加命令。
 - **编辑器读写**：后台插件可以通过 window 事件读取当前选区、在光标处插入纯文本（语音朗读/听写一类功能的落点），见「5.3 编辑器读写」。
 - **音频转写器**：后台插件用 `window.registerAudioTranscriber()` 注册后，编辑器音频块的工具栏会出现「转文字」按钮，见「5.4 音频转写器」。
+- **朗读器（TTS）**：后台插件用 `window.registerTtsProvider()` 注册后，文萃等内置模块的「朗读」按钮优先使用它，见「5.5 TTS 朗读器」。
 
 ### 1.4 能力边界
 
@@ -447,7 +448,28 @@ window.registerAudioTranscriber?.({
 - 失败直接 `throw new Error("给用户看的原因")`，弹窗会原样展示；提到「API Key」时弹窗会追加设置路径提示。
 - 多个转写器同时注册时，宿主暂用第一个（按加载顺序）。
 
-### 5.5 不要依赖的写法
+### 5.5 TTS 朗读器（文萃「朗读」）
+
+后台插件注册朗读器后，文萃（诗词 / 成语 / 名句 / 典故 / 文赋 / 俗语 / 风物）详情右上角的「朗读」按钮会优先使用它；没有注册时退回浏览器自带 `speechSynthesis`。
+
+```js
+window.registerTtsProvider?.({
+  id: "my-tts",
+  label: "我的语音朗读",
+  async speak({ text }) {
+    // …合成并播放；未配置 Key 等无法朗读时抛错或返回 false（宿主不做事）
+  },
+  stop() {
+    // 可选：停止当前朗读
+  },
+});
+```
+
+- 停用/卸载插件时宿主按 `pluginId` 自动注销（注册时由代理注入，无需自己传）。
+- 多个朗读器同时注册时只用第一个（按加载顺序）；再次 `speak` 由 provider 自己保证先停掉上一段。
+- 失败直接 `throw new Error("给用户看的原因")`；调用方（文萃）只做兜底，不会再弹额外提示。
+
+### 5.6 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
 - 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
