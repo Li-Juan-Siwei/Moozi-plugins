@@ -457,8 +457,8 @@ window.registerTtsProvider?.({
   id: "my-tts",
   label: "我的语音朗读",
   isConfigured: () => !!apiKey, // 未配置 Key 时文萃直接跳过，不再弹缺 Key 提示
-  async speak({ text }) {
-    // …合成并播放
+  async speak({ text, anchor }) {
+    // anchor 为朗读按钮的矩形（命令触发时为 null），可把状态提示贴在按钮附近
   },
   stop() {
     // 可选：停止当前朗读
@@ -467,7 +467,10 @@ window.registerTtsProvider?.({
 ```
 
 - 停用/卸载插件时宿主按 `pluginId` 自动注销（注册时由代理注入，无需自己传）。
+- 宿主「设置 → 语音」可按空间选择使用哪个朗读器（`prefs.ttsProviderId`，空 = 自动取第一个已配置的；选中的未配置/未安装时回退）。
 - 多个朗读器同时注册时，按加载顺序选**第一个 `isConfigured()` 为 true** 的；没提供 `isConfigured` 的旧插件视为已配置。再次 `speak` 由 provider 自己保证先停掉上一段。
+- 宿主会把朗读按钮位置作为 `anchor`（`left/top/right/bottom/width/height`）传给 `speak`；Ctrl+K 命令触发时为 `null`，插件可据此把提示贴在按钮附近或回退到底部。
+- `speak` 建议返回一个**播放结束/停止时才 resolve** 的 Promise（宿主据此给喇叭图标播放动画）；失败抛错。
 - 失败直接 `throw new Error("给用户看的原因")`；文萃会弹出「朗读失败」对话框展示原因，并提供「打开插件设置」直接跳到该插件设置。
 
 ### 5.6 公网文件上传（声音复刻等场景）
