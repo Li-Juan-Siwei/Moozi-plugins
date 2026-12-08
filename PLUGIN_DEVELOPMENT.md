@@ -450,14 +450,15 @@ window.registerAudioTranscriber?.({
 
 ### 5.5 TTS 朗读器（文萃「朗读」）
 
-后台插件注册朗读器后，文萃（诗词 / 成语 / 名句 / 典故 / 文赋 / 俗语 / 风物）详情右上角的「朗读」按钮会优先使用它；没有注册时退回浏览器自带 `speechSynthesis`。
+后台插件注册朗读器后，文萃（诗词 / 成语 / 名句 / 典故 / 文赋 / 俗语 / 风物）详情右上角的「朗读」按钮会优先使用它；**全部朗读器都未配置（或没有注册）时退回浏览器自带 `speechSynthesis`**。
 
 ```js
 window.registerTtsProvider?.({
   id: "my-tts",
   label: "我的语音朗读",
+  isConfigured: () => !!apiKey, // 未配置 Key 时文萃直接跳过，不再弹缺 Key 提示
   async speak({ text }) {
-    // …合成并播放；未配置 Key 等无法朗读时抛错或返回 false（宿主不做事）
+    // …合成并播放
   },
   stop() {
     // 可选：停止当前朗读
@@ -466,10 +467,30 @@ window.registerTtsProvider?.({
 ```
 
 - 停用/卸载插件时宿主按 `pluginId` 自动注销（注册时由代理注入，无需自己传）。
-- 多个朗读器同时注册时只用第一个（按加载顺序）；再次 `speak` 由 provider 自己保证先停掉上一段。
+- 多个朗读器同时注册时，按加载顺序选**第一个 `isConfigured()` 为 true** 的；没提供 `isConfigured` 的旧插件视为已配置。再次 `speak` 由 provider 自己保证先停掉上一段。
 - 失败直接 `throw new Error("给用户看的原因")`；调用方（文萃）只做兜底，不会再弹额外提示。
 
-### 5.6 不要依赖的写法
+### 5.6 公网文件上传（声音复刻等场景）
+
+需要把本地文件交给只接受公网 URL 的第三方服务（如百炼声音复刻）时，声明 `storage:upload` 权限后调用：
+
+```js
+const { url, key } = await window.uploadPublicFile({
+  name: file.name,
+  mime: file.type,
+  bytes: new Uint8Array(await file.arrayBuffer()),
+});
+// url：1 小时有效的预签名 GET URL（私有桶也可用）
+// key：对象 key，可传给 deletePublicFile 清理
+await window.deletePublicFile(key);
+```
+
+- 复用「设置 → 云同步 → S3 存储」的配置；用户未配置时调用会报错，请引导去配置。
+- 对象上传到 `moozi-upload/` 前缀；不会自动删除，调用方/用户负责清理或给该前缀配生命周期规则。
+- 单文件上限 20MB；上传后会先 GET 校验链接可访问。
+- 不要用公共图床/临时文件服务传用户录音等敏感文件。
+
+### 5.7 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
 - 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
@@ -723,6 +744,7 @@ window.registerGamePlugin({
 | `files:read` | 敏感 | `readFile`、`readDirectory`、`getFullPath` |
 | `files:write` | 高危 | `writeFile`、`deleteFile`、`ensureDirectory` |
 | `network` | 敏感 | `s3HttpRequest`、`downloadExternalUrl`、`probeUrl`、`captureWebScreenshot` |
+| `storage:upload` | 高危 | `uploadPublicFile`、`deletePublicFile` |
 | `websocket` | 高危 | `pluginWsConnect`、`pluginWsSend`、`pluginWsClose`、`onPluginWsEvent` |
 | `openExternal` | 安全 | `openExternal` |
 | `ai` | 敏感 | `chatWithAI`、`chatWithAIStream`、`onAIStreamResponse`、`offAIStreamResponse`、`testAIConnection`、`loadAIConfig` |
