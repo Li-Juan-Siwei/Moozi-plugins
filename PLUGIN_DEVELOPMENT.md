@@ -18,7 +18,7 @@
 4. [插件包结构与 manifest](#4-插件包结构与-manifest)
 5. [后台插件](#5-后台插件)
 6. [可见插件：标题栏模块](#6-可见插件标题栏模块)
-7. [可见插件：右侧边栏模块](#7-可见插件右侧边栏模块)
+7. [可见插件：右侧边栏模块与主页组件](#7-可见插件右侧边栏模块与主页组件)
 8. [全局 API 参考](#8-全局-api-参考)
 9. [权限与安全](#9-权限与安全)
 10. [读写应用数据](#10-读写应用数据)
@@ -46,17 +46,19 @@
 
 ### 1.2 可见插件
 
-可见插件分两种挂载位置，代码写法相同，只是 manifest 的 `location` 不同。
+可见插件有三种挂载位置，代码写法相同，只是 manifest 的 `location` 不同。
 
 | 形态 | `location` | 入口按钮 | 面板位置 | 组件挂载时机 |
 | --- | --- | --- | --- | --- |
 | 标题栏模块 | `"titleBar"`（默认） | 标题栏模块按钮 | 主面板（替换日记/仓库等主内容） | 应用启动时**全部已启用的标题栏插件都会被挂载**，切换模块只切 `v-show` |
 | 右侧边栏模块 | `"rightPanel"` | 右侧栏顶部按钮条（开启停靠栏后移入窗口右缘） | 右侧边栏面板 | 首次点击该按钮时才挂载，之后保活 |
+| 主页组件 | `"dashboard"` | 主页右上角「组件」菜单里勾选显示 | 主页画布上的一张卡片 | 主页打开时挂载；宿主负责卡片外壳/拖拽/缩放，插件只渲染内容 |
 
-两条重要约束：
+三条重要约束：
 
 - **标题栏插件的组件会在启动时全部挂载**。不要在 `setup`/`onMounted` 里做重活；大数据加载放在按钮首次打开后（例如监听面板激活状态），或按需懒加载。
 - **右侧栏面板宽度有限（约 320–400px）**。根元素要能纵向滚动（`height: 100%; overflow: auto`），不要依赖宽屏布局。
+- **主页组件的尺寸由用户决定**（默认约三分之一宽，可拖动/缩放）。不要假设宽度，也不要写 `position: fixed` 或全屏浮层；主页是启动首屏，刷新间隔建议 ≥ 1 分钟、页面隐藏时暂停。
 
 ### 1.3 其他扩展点
 
@@ -69,7 +71,7 @@
 
 ### 1.4 能力边界
 
-插件可以：加模块面板、加右侧栏面板、加命令、加游戏页、改 CSS、监听数据事件、经权限调用卡片/标签/随记/文件/媒体/AI 等 IPC。
+插件可以：加模块面板、加右侧栏面板、加主页卡片、加命令、加游戏页、改 CSS、监听数据事件、经权限调用卡片/标签/随记/文件/媒体/AI 等 IPC。
 
 插件不能：注册新的编辑器块或卡片类型、往编辑器工具栏/右键菜单塞按钮、改主进程代码、注册全局快捷键（主进程能力不对插件开放）。需要这类能力时应向宿主提需求，而不是用 DOM 注入硬改。
 
@@ -213,13 +215,13 @@ my-plugin/
 | `icon` | 否 | string | 16×16 SVG 字符串；标题栏/右侧栏按钮使用，后台插件可省略 |
 | `entry` | 否 | string | 入口文件名，默认 `main.js` |
 | `category` | 否 | `module` \| `game` \| `theme` | 默认 `module`；`theme` 见主题指南 |
-| `location` | 否 | `titleBar` \| `rightPanel` \| `background` | 默认 `titleBar`；非法值按 `titleBar` |
+| `location` | 否 | `titleBar` \| `rightPanel` \| `dashboard` \| `background` | 默认 `titleBar`；非法值按 `titleBar` |
 | `dependencies` | 否 | string[] | 依赖的插件 ID；市场安装时自动递归安装 |
 | `permissions` | 否 | string[] | 权限 key 列表，见第 9 节；默认 `[]` |
 | `modes` | 否 | string[] | 仅主题：`["light"]` / `["dark"]` / 两者 |
 | `preview` | 否 | object | 仅主题：集市卡片的配色预览 |
 
-`location` 只对 `category: "module"` 有意义。`background` 没有按钮和面板，`titleBar`/`rightPanel` 是两类可见插件。
+`location` 只对 `category: "module"` 有意义。`background` 没有按钮和面板；`titleBar`/`rightPanel`/`dashboard` 是三类可见插件（主页组件挂载在主页画布，见 7.2）。
 
 ### 4.3 manifest 示例
 
@@ -255,6 +257,8 @@ my-plugin/
 ```
 
 右侧栏插件：与标题栏相同，加一行 `"location": "rightPanel"`。
+
+主页组件：与标题栏相同，加一行 `"location": "dashboard"`，描述以「安装后可在主页组件中启用。」结尾（见 7.2）。
 
 `icon` 必须是完整 SVG 字符串（带 `xmlns`、`viewBox`、`width/height`），颜色用 `currentColor` 以跟随主题。空字符串会让按钮图标区域为空。
 
@@ -616,7 +620,9 @@ window.registerPluginModule({
 
 ---
 
-## 7. 可见插件：右侧边栏模块
+## 7. 可见插件：右侧边栏模块与主页组件
+
+### 7.1 右侧边栏模块
 
 与标题栏插件写法相同，区别只有 manifest 的 `location` 和面板尺寸。
 
@@ -657,6 +663,62 @@ window.registerPluginModule({
 - 宽度有限，避免多列大表格；长内容让根元素滚动。
 - 用户开启「停靠栏」偏好后，按钮条会移到窗口右缘，插件不需要关心。
 - 右侧栏插件的启用状态同样按工作空间独立。
+
+### 7.2 主页组件
+
+`manifest.location = "dashboard"`：组件渲染在主页画布的一张卡片里。**宿主负责卡片外壳**（标题、拖拽手柄、缩放手柄、显隐/锁定菜单、布局持久化），插件只渲染卡片内容。
+
+`manifest.json`：
+
+```json
+{
+  "name": "我的天气",
+  "version": "1.0.0",
+  "description": "在主页显示天气。安装后可在主页组件中启用。",
+  "author": "Your Name",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"...\"/></svg>",
+  "entry": "main.js",
+  "location": "dashboard",
+  "permissions": ["network"]
+}
+```
+
+`main.js`：
+
+```js
+const MyWeatherCard = {
+  template: `
+    <div style="height:100%;display:flex;flex-direction:column;">
+      <div style="font-size:28px;font-weight:700;">{{ t }}°</div>
+      <div style="margin-top:auto;font-size:11px;color:var(--text-tertiary);">数据来源：示例</div>
+    </div>`,
+  setup() {
+    const { ref } = window.Vue;
+    const t = ref("--");
+    return { t };
+  },
+};
+
+window.registerPluginModule({
+  key: "my-weather",
+  label: "我的天气",
+  icon: "<svg ...>",
+  location: "dashboard",
+  component: MyWeatherCard,
+  // 可选：声明后卡片右上角出现齿轮，打开该设置面板（也出现在集市「已下载」里）
+  settingsComponent: MyWeatherSettings,
+});
+```
+
+注意点：
+
+- 卡片宽度由用户拖动决定（最小约 180px，默认约三分之一宽），高度最小 80px。用百分比/`flex` 布局，不要写死宽度。
+- 不要在卡片里用 `position: fixed`、全屏遮罩或 `z-index: 9999`；需要弹窗时用宿主事件打开设置/卡片。
+- 主页是启动首屏：数据刷新间隔建议 ≥ 1 分钟，`document.hidden` 时暂停，`onBeforeUnmount` 清理定时器。主页右键「刷新」会广播 `dashboard-refresh` 事件，可监听它一起刷新。
+- 组件抛错会被宿主错误边界捕获，只把这张卡替换成「组件出错/重试」，不影响其他卡片；但异步错误仍要自己 `try/catch`。
+- 与内置卡片一样支持右键「锁定/隐藏组件」和主页设置菜单里的显隐开关；布局按用户拖拽结果保存。
+- 一个插件在主页只显示一张卡（按注册 key）；需要多张请拆成多个插件。
 
 ---
 

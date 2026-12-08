@@ -64,8 +64,8 @@ for (const entry of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
     }
     if (manifest.location !== undefined) {
         check(
-            ['titleBar', 'rightPanel', 'background'].includes(manifest.location),
-            `${id}: location 只能是 titleBar/rightPanel/background`
+            ['titleBar', 'rightPanel', 'dashboard', 'background'].includes(manifest.location),
+            `${id}: location 只能是 titleBar/rightPanel/dashboard/background`
         )
     }
     check(

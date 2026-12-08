@@ -316,6 +316,27 @@
     }
   },
   {
+    "id": "qweather",
+    "name": "和风天气",
+    "version": "0.1.0",
+    "description": "在主页显示和风天气的实时温度、湿度与今日天气，支持拖动和缩放。使用和风天气 API，需在设置里填写 API Host 与 Key。安装后可在主页组件中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm.5-12h-1v2h1V0zm0 14h-1v2h1v-2zM0 7.5h2v1H0v-1zm14 0h2v1h-2v-1zM2.05 2.05l1.414 1.414-.707.707L1.343 2.757l.707-.707zm10.607 10.607 1.414 1.414-.707.707-1.414-1.414.707-.707zM2.757 12.243l.707.707-1.414 1.414-.707-.707 1.414-1.414zm10.607-10.607.707.707-1.414 1.414-.707-.707 1.414-1.414z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "network",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "94e07c99af60e8a5408d0cf5859720119a0a3fc10d7beceaf14a5d9db6186e17",
+      "manifest.json": "27f651b8129627dcbf838eb1d248c34f673033e302ff99aa08335ea090314cc6",
+      "README.md": "1f78044d44efcba8da3046bcff2371948d28304eeb8c0124d981dbd6329e1c07",
+      "style.css": "3de6c4fe90a1dbc2a96844e24021970e115a35a9e9812e8fdfbba316284e6ef1"
+    }
+  },
+  {
     "id": "sudoku",
     "name": "数独",
     "version": "1.0.0",
