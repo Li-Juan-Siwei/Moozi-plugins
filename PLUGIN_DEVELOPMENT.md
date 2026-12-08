@@ -647,6 +647,7 @@ window.registerGamePlugin({
 | `files:read` | 敏感 | `readFile`、`readDirectory`、`getFullPath` |
 | `files:write` | 高危 | `writeFile`、`deleteFile`、`ensureDirectory` |
 | `network` | 敏感 | `s3HttpRequest`、`downloadExternalUrl`、`probeUrl`、`captureWebScreenshot` |
+| `websocket` | 高危 | `pluginWsConnect`、`pluginWsSend`、`pluginWsClose`、`onPluginWsEvent` |
 | `openExternal` | 安全 | `openExternal` |
 | `ai` | 敏感 | `chatWithAI`、`chatWithAIStream`、`onAIStreamResponse`、`offAIStreamResponse`、`testAIConnection`、`loadAIConfig` |
 | `memoria` | 敏感 | `memoriaLoadItems`、`memoriaSaveItem`、`memoriaDeleteItem`、`memoriaLoadTagGroups`、`memoriaCreateTagGroup`、`memoriaDeleteTagGroup`、`memoriaRenameTagGroup`、`memoriaCreateTag`、`memoriaDeleteTag`、`memoriaRenameTag`、`memoriaMoveTag`、`onMemoriaItemsChanged`、`offMemoriaItemsChanged` |
@@ -656,6 +657,7 @@ window.registerGamePlugin({
 补充说明：
 
 - **没有独立的 `capture` 权限**。截图走 `network` 里的 `captureWebScreenshot`。
+- `websocket` 通过主进程桥建立连接（浏览器原生 WebSocket 不能设置 `X-Api-Key` 等请求头）；权限较高，只给确需实时长连接的插件。
 - `tags` 暴露的是当前的标签树接口 `loadTagboardsData` / `saveTagboardsData`。旧接口 `loadTagsData` / `saveTagsData` 操作的是另一种文件结构，已不再对插件开放（读会为空、写会覆盖标签树）。
 - 未知权限 key 会被忽略并在 Console 输出警告，用于前向兼容。
 - 声明了权限的插件，安装时会弹权限清单；依赖插件的权限会一起展示。
@@ -1055,6 +1057,7 @@ export default defineConfig({
 应用源码（开发/排查用）：
 
 - 权限目录：`apps/desktop/pages/utils/plugin-permissions.js`
+- 插件 WebSocket 桥：`apps/desktop/main/plugin-websocket.js`
 - 插件加载与包裹执行：`apps/desktop/pages/render.js`
 - 插件注册表：`apps/desktop/src/pluginRegistry.ts`
 - 卡片存储：`apps/desktop/main/AllCardsStorage.js`
