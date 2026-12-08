@@ -63,6 +63,8 @@
 - **游戏子插件**：`manifest.category = "game"`，通过 `window.registerGamePlugin()` 注册，显示在「益智」模块的标签页里。当前市场不单独上架第三方游戏，属于内置/高级用法。
 - **主题**：`manifest.category = "theme"`，只有 `manifest.json + style.css`，不改 JS，见 `https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/THEME_README.md`。
 - **命令**：任何形态的插件都可以用 `window.registerPluginCommand()` 往 Ctrl+K 命令面板加命令。
+- **编辑器读写**：后台插件可以通过 window 事件读取当前选区、在光标处插入纯文本（语音朗读/听写一类功能的落点），见「5.3 编辑器读写」。
+- **音频转写器**：后台插件用 `window.registerAudioTranscriber()` 注册后，编辑器音频块的工具栏会出现「转文字」按钮，见「5.4 音频转写器」。
 
 ### 1.4 能力边界
 
@@ -393,7 +395,59 @@ html[data-my-plugin] .ProseMirror h1::before {
 - 清理函数后登记的先执行；异步任务请自己保存取消句柄。
 - 如果宿主版本较旧没有 `registerPluginCleanup`，用 `if (window.registerPluginCleanup)` 做特性检测。
 
-### 5.3 不要依赖的写法
+### 5.3 编辑器读写（读选区 / 插入文字）
+
+后台插件不持有编辑器实例，做「朗读选中文字」「语音输入」这类功能时通过两个 window 事件读写**最近聚焦且可见**的编辑器：多实例共存（主面板/右侧栏/白板便签）时只有最后聚焦的那个响应，被 `v-show` / 折叠面板隐藏的编辑器不响应。两个事件都是同步派发，调用方直接从 `detail` 取结果。
+
+| 事件 | `detail` 入参 | 宿主回填 | 说明 |
+| --- | --- | --- | --- |
+| `plugin-editor-selection-text` | 无（传 `{}` 即可） | `text`（string） | 当前选区文字；无选区或编辑器不可用时为空串 |
+| `plugin-editor-insert-text` | `text`（string） | `inserted`（boolean） | 在光标处插入**纯文本**（替换当前选区）；没有可用编辑器/插入位置不接受文本时为 `false` |
+
+```js
+// 读选区
+const selection = { text: "" };
+window.dispatchEvent(new CustomEvent("plugin-editor-selection-text", { detail: selection }));
+console.log("选中了：", selection.text);
+
+// 光标处插入；失败自行回退（例：复制到剪贴板）
+const result = { text: "识别出的文字", inserted: false };
+window.dispatchEvent(new CustomEvent("plugin-editor-insert-text", { detail: result }));
+if (!result.inserted) await navigator.clipboard.writeText(result.text);
+```
+
+- 插入的是纯文本节点，不解析 Markdown/HTML，也不会带格式；需要富文本请走 `cards:write` 自己构造卡片 JSON。
+- 事件不带插件身份，能执行脚本的插件都能用（与现有插件模型一致，软强制而非沙箱）。
+- 只支持文本光标；图片/表格等块级原子被选中时插入可能失败，按 `inserted === false` 处理。
+
+### 5.4 音频转写器（编辑器录音的「转文字」按钮）
+
+后台插件可以注册音频转写器：宿主在有注册时，于**编辑器音频块**的工具栏显示「转文字」图标按钮；点击后把音频地址交给插件，宿主负责弹窗、进度、取消、复制与「插入到笔记」。
+
+```js
+window.registerAudioTranscriber?.({
+  id: "my-asr",
+  label: "我的语音识别",
+  async transcribe({ src, signal, onProgress }) {
+    onProgress?.({ ratio: 0.1, message: "正在读取音频…" });
+    const response = await fetch(src); // app:// 已注册 supportFetchAPI + corsEnabled
+    // …识别；signal.aborted 时尽快放弃并抛 AbortError…
+    return {
+      text: "整段文字",
+      // 可选：分句（单位秒）。弹窗按 [mm:ss] 展示，复制/插入用 text
+      segments: [{ start: 0, end: 3.2, text: "第一句" }],
+    };
+  },
+});
+```
+
+- 没有注册任何转写器时按钮不显示；停用/卸载插件时宿主按 `pluginId` 自动注销（注册时由代理注入，无需自己传）。
+- `src` 是编辑器音频块的 `app://audios/...` 地址，格式可能是 webm/mp3/wav，不要假设一定是某种编码。
+- 关闭弹窗/点「取消」会 abort `signal`；插件应关闭 WebSocket、定时器等资源。
+- 失败直接 `throw new Error("给用户看的原因")`，弹窗会原样展示；提到「API Key」时弹窗会追加设置路径提示。
+- 多个转写器同时注册时，宿主暂用第一个（按加载顺序）。
+
+### 5.5 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
 - 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
