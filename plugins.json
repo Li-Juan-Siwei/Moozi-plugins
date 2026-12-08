@@ -34,6 +34,27 @@
     }
   },
   {
+    "id": "doubao-tts",
+    "name": "豆包语音朗读",
+    "version": "0.4.1",
+    "description": "用豆包 Seed TTS 2.0 朗读选中的笔记文字或剪贴板文字，支持音色选择；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写豆包语音 API Key。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "network",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "b8e76a0f8662044b65053594644d9ba4d11e2911a8ca9273932fc67f5bd3fb7c",
+      "manifest.json": "28e14066408aa944b9acc12c7e5a7051e119eca0bb4acdb0fa3b51e12a819910",
+      "README.md": "8dc782ec8d938ea74201902dfc34d3782b7cf338c3e2afba2d3bb060e5bedd5c",
+      "style.css": "4087d331ca5b3a28c16b834e25f4c62822030385068ae166b19285f5b3dcd37c"
+    }
+  },
+  {
     "id": "drawing",
     "name": "绘制",
     "version": "1.0.1",
@@ -189,6 +210,27 @@
     }
   },
   {
+    "id": "minimax-tts",
+    "name": "MiniMax语音朗读",
+    "version": "0.2.1",
+    "description": "用 MiniMax 朗读选中的笔记文字或剪贴板文字，支持模型、音色选择与本地录音复刻自己的声音；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写 MiniMax API Key。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "network",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "c0ae43927419d7bfb46232d680323830b3d4b16468ffc6ecb26d0b7b26333e28",
+      "manifest.json": "2626b1d3f184657786e8386dd4cfeb759764748282ef96be575a441cd1858e41",
+      "README.md": "a74ad29d31ea1e1da105c8a71164ca5b764b819d16832840b4510fb46714d17a",
+      "style.css": "1e2847616ba9a28ad244789d353786559078e75764920168016781271cc62164"
+    }
+  },
+  {
     "id": "office-viewer",
     "name": "办公",
     "version": "1.0.3",
@@ -289,6 +331,28 @@
     "files": {
       "index.js": "f1e00011062c8727964d7c930aad4a783e11abb7790d47be13b29f066b003d7c",
       "manifest.json": "991ed974489a2b59a06f5c18807be972787f98859cf76f026951c6353c552fcd"
+    }
+  },
+  {
+    "id": "tongyi-tts",
+    "name": "通义语音朗读",
+    "version": "0.2.1",
+    "description": "用阿里云百炼（通义）朗读选中的笔记文字或剪贴板文字，支持音色选择与本地录音复刻自己的声音；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写百炼 API Key。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "network",
+      "openExternal",
+      "storage:upload"
+    ],
+    "files": {
+      "main.js": "31e3a36f6d3b26af91b1e54327f3e8bc77ac25331d96d1c9f65168f3a9bbf79a",
+      "manifest.json": "f26bb3e1886cd08a9e4a496795df4067f8eaa4dd1407ac9754ac98024029ee88",
+      "README.md": "cbb1a4155456b98bc46ad15251c1048aa971f34beb21dc9043528c204dba17d5",
+      "style.css": "65070f5dd3f3fe5719d96bde92c3af353f740d2799dc92d9aa822b3e2d045d32"
     }
   },
   {

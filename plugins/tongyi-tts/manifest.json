@@ -1,0 +1,11 @@
+{
+  "name": "通义语音朗读",
+  "version": "0.2.1",
+  "description": "用阿里云百炼（通义）朗读选中的笔记文字或剪贴板文字，支持音色选择与本地录音复刻自己的声音；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写百炼 API Key。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": ["network", "openExternal", "storage:upload"]
+}
