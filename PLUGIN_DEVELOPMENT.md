@@ -1013,7 +1013,25 @@ export default defineConfig({
 - 新增插件的文件是全新 URL，不需要 purge；只有 `plugins.json` 需要。
 - 第三方投稿流程见 `CONTRIBUTING.md`；当前只接受审核通过的插件进入官方仓。
 
-### 13.3 本地分发
+### 13.3 集市详情页：README 与 CHANGELOG
+
+应用「设置 → 集市」点开插件/主题的详情页时，除 `manifest.json` 外还会**实时读取仓库里该条目目录**（`plugins/<插件ID>/`、`themes-repo/themes/<主题ID>/`）的文档，改完推送即可生效（主进程缓存 10 分钟，重开或重启应用刷新）：
+
+| 仓库文件 | 详情页位置 | 说明 |
+| --- | --- | --- |
+| `README.md` | 「介绍」 | 整篇按 Markdown 渲染（标题/列表/代码块/表格/链接/图片）。**推荐写**：插件做什么、怎么开、有哪些设置项、支持哪些链接/格式、限制与注意事项 |
+| `CHANGELOG.md` | 「更新」的更新记录 | 按 `## 版本号` 分节，节内 `- 条目` 逐条列出；没有这个文件时回退显示该目录的 GitHub 提交记录 |
+| `manifest.json` | 「信息」 | 版本/作者等来自清单；「大小」（仓库文件合计）、「最近更新」（最新提交日期）、「源码」（目录链接）、SHA-256（入口文件哈希）由仓库自动得出 |
+
+约定与注意：
+
+- **文件放在插件根目录**（与 `manifest.json` 同级，即 `plugins-market/<插件ID>/README.md`）。`node plugins-market/tools/publish.js <插件ID>` 会把 `manifest.json`、`dist/*` 和这两个 markdown 一起拷到 `plugins/<插件ID>/`；主题直接在 `themes-repo/themes/<主题ID>/` 里放同名文件。
+- 单仓多目录不影响：应用按「仓库 + 插件目录」取文件（`/repos/<repo>/contents/plugins/<ID>/README.md`），每个插件可以有各自的 README/CHANGELOG。
+- 两个文件都是**纯文档**，不参与加载，也不进 `installed.json`；不写也完全不影响插件运行（详情页会回退为描述 + 按 manifest 生成的基本用法）。
+- README 里的相对图片链接请用仓库可访问的地址（如 `https://raw.githubusercontent.com/...` 或图床）；应用内不解析相对路径。
+- 文档改动不需要提升 `manifest.json` 的 `version`；只有代码/资源变更才需要升版本并重新发布清单。
+
+### 13.4 本地分发
 
 - 直接发插件文件夹 + `installed.json` 登记说明。
 - 或让用户把文件夹放进安装目录并手动登记。
