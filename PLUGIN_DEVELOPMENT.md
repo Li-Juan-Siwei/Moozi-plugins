@@ -814,6 +814,7 @@ window.registerGamePlugin({
 | `files:write` | 高危 | `writeFile`、`deleteFile`、`ensureDirectory` |
 | `network` | 敏感 | `s3HttpRequest`、`downloadExternalUrl`、`probeUrl`、`captureWebScreenshot` |
 | `storage:upload` | 高危 | `uploadPublicFile`、`deletePublicFile` |
+| `storage:shared` | 敏感 | `saveSharedAsset(name, dataUrl)`、`loadSharedAsset(name)`、`deleteSharedAsset(name)`、`listSharedAssets()` |
 | `websocket` | 高危 | `pluginWsConnect`、`pluginWsSend`、`pluginWsClose`、`onPluginWsEvent` |
 | `openExternal` | 安全 | `openExternal` |
 | `ai` | 敏感 | `chatWithAI`、`chatWithAIStream`、`onAIStreamResponse`、`offAIStreamResponse`、`testAIConnection`、`loadAIConfig` |
@@ -824,6 +825,7 @@ window.registerGamePlugin({
 补充说明：
 
 - **没有独立的 `capture` 权限**。截图走 `network` 里的 `captureWebScreenshot`。
+- `storage:shared` 把图片等资源写到 `<存储根>/共享/插件数据/<插件ID>/`（与云端 `_shared` 同步、所有空间共用，文件名和插件 ID 都做了白名单校验，只能访问自己的目录；支持 png/jpeg/webp/gif/svg/json（JSON 用于插件自己的小元数据），单个文件 ≤4MB，接口收发的是 data URL）。它和默认授权的 `saveModuleData` 的区别：后者按空间隔离、适合设置项，前者全局一份、适合插件级共享图片。插件卸载不会自动删除这些文件。
 - `websocket` 通过主进程桥建立连接（浏览器原生 WebSocket 不能设置 `X-Api-Key` 等请求头）；权限较高，只给确需实时长连接的插件。
 - `tags` 暴露的是当前的标签树接口 `loadTagboardsData` / `saveTagboardsData`。旧接口 `loadTagsData` / `saveTagsData` 操作的是另一种文件结构，已不再对插件开放（读会为空、写会覆盖标签树）。
 - 未知权限 key 会被忽略并在 Console 输出警告，用于前向兼容。
