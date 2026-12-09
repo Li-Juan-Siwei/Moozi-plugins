@@ -17,6 +17,24 @@
     }
   },
   {
+    "id": "cloze",
+    "name": "挖空",
+    "version": "0.1.0",
+    "description": "把选中的文字一键变成挖空（遮住原文、悬停或点击显示），支持提示、批量移除与全部显隐。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 4h18v2H3V4zm0 5h4v2H3V9zm6 0h12v2H9V9zM3 14h18v2H3v-2zm0 5h4v2H3v-2zm6 0h12v2H9v-2z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [],
+    "files": {
+      "main.js": "721b64235f68fcbeaa440d23c42d4b01a4f8ad87286801b0a872ba3d9667f6b5",
+      "manifest.json": "ef377ba44c33c90cc3d652b451cb166be0cb5c551ed26e63626af63c0823b37d",
+      "README.md": "090d47926a26aa7974ebf83ed334507ec2b26228da7bdc0fea73b82c878c32b3",
+      "style.css": "98948b54f9122867499b170aa93e1f791d5b39e312d941100418a7a255c791cd"
+    }
+  },
+  {
     "id": "desk-widget",
     "name": "桌面挂件",
     "version": "1.0.0",

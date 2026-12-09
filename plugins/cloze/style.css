@@ -1,0 +1,389 @@
+/* ============================================================
+   挖空：编辑器与静态预览共用外观
+   ============================================================ */
+
+:root {
+  --cloze-underline-color: var(--primary-color, #1890ff);
+  --cloze-hidden-bg: color-mix(in srgb, var(--text-primary, #888) 15%, transparent);
+  --cloze-hint-color: var(--text-secondary, #888);
+  --cloze-revealed-bg: color-mix(in srgb, var(--primary-color, #1890ff) 12%, transparent);
+  --cloze-persistent-bg: color-mix(in srgb, var(--success-color, #52c41a) 12%, transparent);
+}
+
+.blank-content,
+.rich-content .blank-content {
+  border-bottom: 2px solid var(--cloze-underline-color);
+  border-radius: 0;
+}
+
+.blank-content.blank-hidden,
+.rich-content .blank-content.blank-hidden {
+  background-color: var(--cloze-hidden-bg);
+}
+
+.blank-hidden .blank-hint,
+.rich-content .blank-hidden .blank-hint {
+  color: var(--cloze-hint-color);
+}
+
+/* 有提示时只用提示占位，原文不占宽度 */
+.blank-hidden[data-cloze-hint] .blank-text,
+.rich-content .blank-content.blank-hidden[data-cloze-hint] .blank-text {
+  display: none;
+}
+
+.blank-content.blank-revealed,
+.rich-content .blank-content.blank-revealed {
+  background-color: var(--cloze-revealed-bg);
+  color: var(--primary-color, #1890ff);
+}
+
+.blank-content.blank-persistent,
+.rich-content .blank-content.blank-persistent {
+  background-color: var(--cloze-persistent-bg);
+  border-bottom-color: var(--success-color, #52c41a);
+  color: var(--success-color, #52c41a);
+}
+
+/* 静态预览里点击临时翻开 */
+.rich-content .blank-content.blank-hidden.cloze-revealed {
+  background-color: var(--cloze-revealed-bg);
+}
+
+.rich-content .blank-content.blank-hidden.cloze-revealed .blank-text {
+  color: inherit;
+  display: inline;
+}
+
+.rich-content .blank-content.blank-hidden.cloze-revealed .blank-hint {
+  display: none;
+}
+
+/* 静态预览悬停临时显示（可在设置里关闭） */
+html[data-cloze-static-hover] .rich-content .blank-content.blank-hidden:hover .blank-text {
+  color: inherit;
+  display: inline;
+}
+
+html[data-cloze-static-hover] .rich-content .blank-content.blank-hidden:hover .blank-hint {
+  display: none;
+}
+
+/* 设置里关闭「悬停显示」时压过宿主兜底 */
+html:not([data-cloze-static-hover])
+  .rich-content
+  .blank-content.blank-hidden:hover
+  .blank-text {
+  color: transparent !important;
+}
+
+html:not([data-cloze-static-hover])
+  .rich-content
+  .blank-content.blank-hidden[data-cloze-hint]:hover
+  .blank-text {
+  display: none !important;
+}
+
+html:not([data-cloze-static-hover])
+  .rich-content
+  .blank-content.blank-hidden:hover
+  .blank-hint {
+  display: inline !important;
+}
+
+/* 「显示全部挖空」临时翻开（不改文档，重新打开页面恢复隐藏） */
+html[data-cloze-show-all] .blank-content.blank-hidden,
+html[data-cloze-show-all] .rich-content .blank-content.blank-hidden {
+  background-color: transparent;
+}
+
+html[data-cloze-show-all] .blank-hidden .blank-text,
+html[data-cloze-show-all] .rich-content .blank-hidden .blank-text {
+  color: inherit !important;
+  display: inline !important;
+}
+
+html[data-cloze-show-all] .blank-hidden .blank-hint,
+html[data-cloze-show-all] .rich-content .blank-hidden .blank-hint {
+  display: none;
+}
+
+html[data-cloze-show-all][data-cloze-fixed-width] .blank-content.blank-hidden,
+html[data-cloze-show-all][data-cloze-fixed-width] .rich-content .blank-content.blank-hidden {
+  display: inline;
+  width: auto;
+}
+
+/* 固定宽度：不暴露原文长度 */
+html[data-cloze-fixed-width] .blank-content.blank-hidden,
+html[data-cloze-fixed-width] .rich-content .blank-content.blank-hidden {
+  display: inline-block;
+  width: var(--cloze-fixed-width, 64px);
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+html[data-cloze-fixed-width] .blank-content.blank-hidden .blank-text,
+html[data-cloze-fixed-width] .rich-content .blank-content.blank-hidden .blank-text {
+  display: none;
+}
+
+html[data-cloze-fixed-width] .blank-hidden .blank-hint,
+html[data-cloze-fixed-width] .rich-content .blank-hidden .blank-hint {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+/* 翻开时恢复自适应宽度（静态预览的悬停/点击） */
+html[data-cloze-fixed-width] .rich-content .blank-content.blank-hidden.cloze-revealed,
+html[data-cloze-static-hover][data-cloze-fixed-width]
+  .rich-content
+  .blank-content.blank-hidden:hover {
+  display: inline;
+  width: auto;
+  overflow: visible;
+  white-space: normal;
+}
+
+/* ============================================================
+   阅读态自动转换：把高亮 / 下划线 / 加粗临时当作挖空
+   （只作用于 .rich-content 静态预览，不碰编辑器）
+   ============================================================ */
+
+html[data-cloze-auto-highlight] .rich-content mark.highlight,
+html[data-cloze-auto-underline] .rich-content u,
+html[data-cloze-auto-bold] .rich-content strong,
+html[data-cloze-auto-bold] .rich-content b {
+  cursor: pointer;
+  border-bottom: 2px solid var(--cloze-underline-color);
+  border-radius: 0;
+  color: transparent !important;
+  background-color: var(--cloze-hidden-bg) !important;
+}
+
+html[data-cloze-auto-highlight] .rich-content mark.highlight.cloze-auto-revealed,
+html[data-cloze-auto-underline] .rich-content u.cloze-auto-revealed,
+html[data-cloze-auto-bold] .rich-content strong.cloze-auto-revealed,
+html[data-cloze-auto-bold] .rich-content b.cloze-auto-revealed {
+  color: inherit !important;
+  background-color: var(--cloze-revealed-bg) !important;
+}
+
+html[data-cloze-static-hover][data-cloze-auto-highlight] .rich-content mark.highlight:hover,
+html[data-cloze-static-hover][data-cloze-auto-underline] .rich-content u:hover,
+html[data-cloze-static-hover][data-cloze-auto-bold] .rich-content strong:hover,
+html[data-cloze-static-hover][data-cloze-auto-bold] .rich-content b:hover {
+  color: inherit !important;
+}
+
+html[data-cloze-show-all] .rich-content mark.highlight,
+html[data-cloze-show-all] .rich-content u,
+html[data-cloze-show-all] .rich-content strong,
+html[data-cloze-show-all] .rich-content b {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
+/* ============================================================
+   提示输入弹窗 / 轻提示
+   ============================================================ */
+
+.cloze-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+  isolation: isolate;
+}
+
+.cloze-dialog {
+  width: 380px;
+  max-width: calc(100vw - 48px);
+  box-sizing: border-box;
+  padding: 18px 20px 16px;
+  background: var(--bg-primary, #fff);
+  color: var(--text-primary, #222);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 10px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+}
+
+.cloze-dialog h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cloze-dialog-desc {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-secondary, #888);
+}
+
+.cloze-dialog-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--text-primary, #222);
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+  outline: none;
+}
+
+.cloze-dialog-input:focus {
+  border-color: var(--primary-color, #1890ff);
+}
+
+.cloze-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cloze-btn {
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--text-primary, #222);
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cloze-btn:hover {
+  background: var(--bg-hover, #eee);
+}
+
+.cloze-btn-primary {
+  color: #fff;
+  background: var(--primary-color, #1890ff);
+  border-color: var(--primary-color, #1890ff);
+}
+
+.cloze-btn-primary:hover {
+  background: var(--primary-color, #1890ff);
+  filter: brightness(1.08);
+}
+
+.cloze-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.cloze-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  transform: translate(-50%, 8px);
+  z-index: 90;
+  max-width: min(560px, calc(100vw - 48px));
+  box-sizing: border-box;
+  padding: 7px 12px;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 8px;
+  background: var(--bg-secondary, #f5f5f5);
+  color: var(--text-primary, #222);
+  font-size: 12.5px;
+  line-height: 1.5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.cloze-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   设置面板
+   ============================================================ */
+
+.cloze-settings {
+  padding: 4px 2px 8px;
+  color: var(--text-primary, #222);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cloze-settings-section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color, #e5e5e5);
+}
+
+.cloze-settings-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.cloze-settings-section h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cloze-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.cloze-check input {
+  margin: 0;
+}
+
+.cloze-inline-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.cloze-inline-field > span:first-child {
+  min-width: 64px;
+  color: var(--text-secondary, #888);
+}
+
+.cloze-inline-field input,
+.cloze-inline-field select {
+  padding: 5px 8px;
+  font-size: 12.5px;
+  color: var(--text-primary, #222);
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+  outline: none;
+}
+
+.cloze-inline-field input[type="number"] {
+  width: 76px;
+}
+
+.cloze-inline-field input:disabled {
+  opacity: 0.5;
+}
+
+.cloze-unit {
+  color: var(--text-secondary, #888);
+  font-size: 12px;
+}
+/*$vite$:1*/

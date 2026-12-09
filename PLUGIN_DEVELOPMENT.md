@@ -197,10 +197,12 @@ cp manifest.json main.js style.css "$plugins/my-plugin/"
 my-plugin/
 ├── manifest.json   # 必须
 ├── main.js         # 入口，文件名以 manifest.entry 为准，默认 main.js
+├── README.md       # 必须；集市详情「介绍」直接渲染该文件
 └── style.css       # 可选；存在就会被注入
 ```
 
 - 目录名必须等于插件 ID，也是 `installed.json` 里的 `id`。
+- 每个插件目录必须包含 `README.md`：写清用途、命令/入口、设置项与限制。集市详情页「介绍」直接渲染它；缺少时只能回退为自动生成的安装步骤。发布时 `publish.js` 会把它一起拷到分发仓。
 - 一个插件只能有一个入口文件；不要依赖相对路径加载 JS 模块（入口是整段执行的，不是 ES module）。
 - `style.css` 里可以用相对路径引用同目录资源（CSS 由 `file://` 加载）；JS 里没有可靠的自身目录路径，需要图片时用 data URL 或远程 URL。
 
@@ -408,6 +410,12 @@ html[data-my-plugin] .ProseMirror h1::before {
 | --- | --- | --- | --- |
 | `plugin-editor-selection-text` | 无（传 `{}` 即可） | `text`（string） | 当前选区文字；无选区或编辑器不可用时为空串 |
 | `plugin-editor-insert-text` | `text`（string） | `inserted`（boolean） | 在光标处插入**纯文本**（替换当前选区）；没有可用编辑器/插入位置不接受文本时为 `false` |
+| `plugin-editor-create-blank` | `hint`（string，可选）、`revealed`（boolean，可选） | `created`（boolean）、`count`（number）、`reason`（string） | 把当前选区文字包成挖空节点（隐藏原文，点击/悬停显示）；`hint` 为隐藏时显示的提示 |
+| `plugin-editor-remove-blank` | `all`（boolean，可选） | `removed`（number）、`reason`（string） | 把选区里的挖空还原为文字；`all: true` 时还原全篇 |
+
+- 挖空只在**同一段文字内**创建：空选区、跨段落或选区包含公式/提及等行内节点时不会改动文档，`created` 为 `false`，`reason` 为 `empty-selection` / `cross-block` / `unsupported-content`；没有可用编辑器时为 `no-editor`。
+- 挖空是 `blank` 节点，随笔记 JSON 保存与同步；隐藏/显示是编辑器节点视图与 `.blank-*` 样式的行为，插件只需要调用上面两个事件，不要直接改编辑器 DOM。
+- 两次事件同样只作用于「最近聚焦且可见」的编辑器，结果同步写回 `detail`。
 
 ```js
 // 读选区

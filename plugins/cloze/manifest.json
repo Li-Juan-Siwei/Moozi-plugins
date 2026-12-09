@@ -1,0 +1,11 @@
+{
+  "name": "挖空",
+  "version": "0.1.0",
+  "description": "把选中的文字一键变成挖空（遮住原文、悬停或点击显示），支持提示、批量移除与全部显隐。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 4h18v2H3V4zm0 5h4v2H3V9zm6 0h12v2H9V9zM3 14h18v2H3v-2zm0 5h4v2H3v-2zm6 0h12v2H9v-2z\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": []
+}
