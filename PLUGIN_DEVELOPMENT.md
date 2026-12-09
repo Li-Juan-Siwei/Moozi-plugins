@@ -68,6 +68,7 @@
 - **编辑器读写**：后台插件可以通过 window 事件读取当前选区、在光标处插入纯文本（语音朗读/听写一类功能的落点），见「5.3 编辑器读写」。
 - **音频转写器**：后台插件用 `window.registerAudioTranscriber()` 注册后，编辑器音频块的工具栏会出现「转文字」按钮，见「5.4 音频转写器」。
 - **朗读器（TTS）**：后台插件用 `window.registerTtsProvider()` 注册后，文萃等内置模块的「朗读」按钮优先使用它，见「5.5 TTS 朗读器」。
+- **化学结构编辑器**：宿主内置「化学结构」块和 `/化学结构` 斜杠菜单；后台插件用 `window.registerChemistryEditor()` 注册可视化编辑器（如 Ketcher），见「5.7 化学结构编辑器」。
 
 ### 1.4 能力边界
 
@@ -509,7 +510,33 @@ await window.deletePublicFile(key);
 - 单文件上限 20MB；上传后会先 GET 校验链接可访问。
 - 不要用公共图床/临时文件服务传用户录音等敏感文件。
 
-### 5.7 不要依赖的写法
+### 5.7 化学结构编辑器（chemBlock）
+
+宿主内置「化学结构」块和 `/化学结构` 斜杠菜单项，默认用 SMILES 输入 + SmilesDrawer 预览。插件可以注册一个更完整的可视化编辑器，双击化学块时宿主优先使用第一个已注册的 provider：
+
+```js
+window.registerChemistryEditor?.({
+  id: "ketcher",
+  label: "Ketcher",
+  async edit({ source, format, theme }) {
+    // source/format：化学块当前值；theme："light" | "dark"
+    // 打开自己的弹窗；用户取消返回 null
+    return {
+      source: "CCO",
+      format: "smiles", // "smiles" | "mol"
+      svgLight: "<svg …>",
+      svgDark: "<svg …>",
+    };
+  },
+});
+```
+
+- `id` 必须小写字母开头，仅含小写字母/数字/中划线；停用/卸载/热重载时宿主按插件自动注销。
+- `svgLight` / `svgDark` 可选：`format: "smiles"` 且没提供时宿主用 SmilesDrawer 生成；`format: "mol"` 建议由 provider 自己提供 SVG。
+- provider 抛错时宿主回退到内置 SMILES 编辑器；返回 `null` 视为用户取消，不修改块。
+- provider 只负责编辑 UI；化学块的 schema、斜杠菜单、持久化、导出仍由宿主负责，不要用 DOM 注入修改编辑器。
+
+### 5.8 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
 - 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
