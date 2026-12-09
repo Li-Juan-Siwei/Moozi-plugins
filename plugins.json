@@ -416,5 +416,28 @@
       "README.md": "761d7f9f665e1040451ed40a7335bf31e42b9342cb77c3cad6d4f3275b1ca8b9",
       "style.css": "f7daa19a57b034506d088599e030a37d1e70d908db5c189eca309d391f20108c"
     }
+  },
+  {
+    "id": "wucai",
+    "name": "五彩",
+    "version": "0.1.0",
+    "description": "把五彩（WuCai）的网页划线、想法批注和页面笔记同步成笔记卡片，按页面自动新建或更新。需要五彩 PRO 会员的同步 Token。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "network",
+      "cards:read",
+      "cards:write",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "ec212bb3a111ffa3a699ea9a622a810d9c4224ab017899c4f033e364e161af6d",
+      "manifest.json": "53a0a76e7fb15fbb88394cb58ab173c3b58f2e8c51709cdadf3b6f6f6a96bccd",
+      "README.md": "9f4c75781a092b430fecddb6a6c1d6ab827b252f36175d6ddc4323918b83c61b",
+      "style.css": "660bf4624466012144a9a3dd41599b3898059fe27af93ee612ed7909c687b0d8"
+    }
   }
 ]

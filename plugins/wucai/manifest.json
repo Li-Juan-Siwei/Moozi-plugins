@@ -1,0 +1,16 @@
+{
+  "name": "五彩",
+  "version": "0.1.0",
+  "description": "把五彩（WuCai）的网页划线、想法批注和页面笔记同步成笔记卡片，按页面自动新建或更新。需要五彩 PRO 会员的同步 Token。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": [
+    "network",
+    "cards:read",
+    "cards:write",
+    "openExternal"
+  ]
+}
