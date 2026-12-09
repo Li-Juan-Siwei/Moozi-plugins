@@ -65,6 +65,7 @@
 - **游戏子插件**：`manifest.category = "game"`，通过 `window.registerGamePlugin()` 注册，显示在「益智」模块的标签页里。当前市场不单独上架第三方游戏，属于内置/高级用法。
 - **主题**：`manifest.category = "theme"`，只有 `manifest.json + style.css`，不改 JS，见 `https://github.com/Li-Juan-Siwei/Moozi-themes/blob/main/THEME_README.md`。
 - **命令**：任何形态的插件都可以用 `window.registerPluginCommand()` 往 Ctrl+K 命令面板加命令。
+- **自定义卡片类型**：插件可以用 `window.registerCardType()` 注册自己的卡片类型（宿主不再内置该类型），见「8.5 registerCardType」。
 - **编辑器读写**：后台插件可以通过 window 事件读取当前选区、在光标处插入纯文本（语音朗读/听写一类功能的落点），见「5.3 编辑器读写」。
 - **音频转写器**：后台插件用 `window.registerAudioTranscriber()` 注册后，编辑器音频块的工具栏会出现「转文字」按钮，见「5.4 音频转写器」。
 - **朗读器（TTS）**：后台插件用 `window.registerTtsProvider()` 注册后，文萃等内置模块的「朗读」按钮优先使用它，见「5.5 TTS 朗读器」。
@@ -72,9 +73,9 @@
 
 ### 1.4 能力边界
 
-插件可以：加模块面板、加右侧栏面板、加主页卡片、加命令、加游戏页、改 CSS、监听数据事件、经权限调用卡片/标签/随记/文件/媒体/AI 等 IPC。
+插件可以：加模块面板、加右侧栏面板、加主页卡片、加命令、加游戏页、注册自定义卡片类型（`registerCardType`）、改 CSS、监听数据事件、经权限调用卡片/标签/随记/文件/媒体/AI 等 IPC。
 
-插件不能：注册新的编辑器块或卡片类型、往编辑器工具栏/右键菜单塞按钮、改主进程代码、注册全局快捷键（主进程能力不对插件开放）。需要这类能力时应向宿主提需求，而不是用 DOM 注入硬改。
+插件不能：注册新的编辑器块、往编辑器工具栏/右键菜单塞按钮、改主进程代码、注册全局快捷键（主进程能力不对插件开放）。卡片类型只能走 `registerCardType` 注册，不能用 DOM 注入伪造类型；需要编辑器块这类能力时应向宿主提需求。
 
 ---
 
@@ -512,15 +513,20 @@ await window.deletePublicFile(key);
 
 ### 5.7 化学结构编辑器（chemBlock）
 
-宿主内置「化学结构」块和 `/化学结构` 斜杠菜单项，默认用 SMILES 输入 + SmilesDrawer 预览。插件可以注册一个更完整的可视化编辑器，双击化学块时宿主优先使用第一个已注册的 provider：
+宿主内置「化学结构」块和 `/化学结构` 斜杠菜单项，默认用 SMILES 输入 + SmilesDrawer 预览。插件可以注册一个更完整的可视化编辑器（provider）。双击化学块时打开**上次使用过的那个窗口**（按空间存在偏好设置 `chemEditorMode`，首次默认内置），两个窗口底部都有切换按钮：
+
+- 内置输入框底部左侧「用 X 编辑」→ 调用 provider（带上当前草稿 SMILES）。
+- provider 可以返回 `{ switchTo: "builtin", source }` 请求切回内置输入框，`source` 为 SMILES，宿主用它预填内置编辑器（不写回块）。在内置输入框切去 provider 后取消，会回到内置输入框。
 
 ```js
 window.registerChemistryEditor?.({
   id: "ketcher",
   label: "Ketcher",
   async edit({ source, format, theme }) {
-    // source/format：化学块当前值；theme："light" | "dark"
+    // source/format：宿主传入的继续编辑值；theme："light" | "dark"
     // 打开自己的弹窗；用户取消返回 null
+    // 想切回内置输入框时返回：
+    //   { switchTo: "builtin", source: "CCO" }
     return {
       source: "CCO",
       format: "smiles", // "smiles" | "mol"
@@ -531,7 +537,7 @@ window.registerChemistryEditor?.({
 });
 ```
 
-- `id` 必须小写字母开头，仅含小写字母/数字/中划线；停用/卸载/热重载时宿主按插件自动注销。
+- `id` 必须小写字母开头，仅含小写字母/数字/中划线；停用/卸载/热重载时宿主按插件自动注销。偏好里记的是 provider 的 `id`，插件被停用后打开化学块会回落到内置输入框。
 - `svgLight` / `svgDark` 可选：`format: "smiles"` 且没提供时宿主用 SmilesDrawer 生成；`format: "mol"` 建议由 provider 自己提供 SVG。
 - provider 抛错时宿主回退到内置 SMILES 编辑器；返回 `null` 视为用户取消，不修改块。
 - provider 只负责编辑 UI；化学块的 schema、斜杠菜单、持久化、导出仍由宿主负责，不要用 DOM 注入修改编辑器。
@@ -770,6 +776,7 @@ window.registerPluginModule({
 | `window.unregisterGamePlugin(key)` | 注销益智子游戏 |
 | `window.registerPluginCommand(config)` | 注册 Ctrl+K 命令 |
 | `window.unregisterPluginCommand(key)` | 注销命令 |
+| `window.registerCardType(config)` | 注册自定义卡片类型（见 8.5） |
 | `window.registerPluginCleanup(fn)` | 登记停用/卸载/热重载时执行的清理函数（新宿主提供，建议特性检测） |
 | `window.electronAPI` / 裸写 `electronAPI` | 按 `manifest.permissions` 过滤后的 IPC 副本 |
 | `window.addEventListener("workspace-changed", fn)` | 工作空间切换事件，`event.detail = { id, name }` |
@@ -823,6 +830,55 @@ window.registerGamePlugin({
 游戏组件会渲染在「益智」模块的标签页里。第三方游戏目前不通过集市上架，需要手动安装；没有特殊需求不建议使用。
 
 ---
+
+### 8.5 `registerCardType(config)`（自定义卡片类型）
+
+插件可以注册一种宿主不内置的卡片类型。类型 id 由宿主规范为 `plugin:<插件ID>:<name>`，卡片数据存到 `<工作空间>/数据/插件卡片/<安全化类型>/<id>.json`，随工作空间同步/备份。
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `name` | 是 | 类型短名，小写字母开头，仅小写字母/数字/中划线（如 `counter`）；最终 id = `plugin:<插件ID>:<name>` |
+| `label` | 是 | 仓库分类/筛选与卡片里显示的名称 |
+| `icon` | 否 | 16×16 SVG 字符串 |
+| `cardType` | 否 | 卡片 JSON 里实际存储的 `type` 值，默认等于上面的规范 id。仅用于**第一方插件沿用历史类型**（如 `drawing` / `map`，已有卡片与旧筛选配置不变）；不能占用内置类型，同一 `cardType` 只能被一个插件注册 |
+| `previewComponent` | 否 | 仓库卡面预览组件（Vue 组件，接收 `card` prop）；不提供时由宿主按卡片类型走内置渲染（绘图/地图的编辑器由宿主内建） |
+
+```js
+import CounterPreview from "./CounterPreview.vue";
+
+const cardType = window.registerCardType({
+  name: "counter",
+  label: "计数器卡",
+  icon: '<svg ...></svg>',
+  previewComponent: CounterPreview,
+});
+// cardType.id === "plugin:<插件ID>:counter"
+
+window.registerPluginCommand({
+  key: "new-counter",
+  label: "新建计数器卡",
+  run: async () => {
+    const generated = await electronAPI.generateCardId(); // 注意返回 { success, id }
+    await electronAPI.saveCard({
+      id: generated.id,
+      type: cardType.id,
+      title: "我的计数器",
+      count: 0,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    });
+  },
+});
+```
+
+说明：
+
+- 注册本身不需要额外权限；创建/修改卡片需要 `cards:write`；`generateCardId` 是默认授权。
+- 卡片的数据形状由插件定义；宿主会原样保留 `plugin:` 类型的自定义字段（不会被内置类型白名单裁掉），但 `id/type/fileName/title/tags/createdAt/updatedAt` 仍由宿主维护。用 `cardType` 沿用历史类型（如 `drawing`）时，卡片仍存放在该历史类型的目录里。
+- 预览组件运行在宿主渲染进程里，使用方法与其他插件组件相同；组件里可以用 `window.electronAPI`（按权限过滤）。保存成功后仓库列表会自动刷新。
+- 插件停用/卸载时类型注销，卡片数据保留；分类/筛选里按「未知类型 → 附件」显示，重新启用后恢复。不要删除/迁移用户数据。宿主内置的绘图/地图模块就是这套机制的第一方示例：模块启用时注册 `drawing` / `map` 卡片类型（`cardType` 沿用历史值，卡片 JSON 不变），停用时注销、卡片归附件。
+- 首版限制：预览组件可选，但打开页签/独立编辑组件、按卡型的搜索文本提取、插件卡片目录的文件监视器（外部同步写入需重启或重载界面后可见）尚未开放给外部插件；搜索使用通用的标题 + `content` 纯文本索引。后续版本再扩展。
+- 内置类型不允许被插件占用（`cardType` 与内置类型冲突会被拒绝）；`drawing` / `map` 已从内置类型表移除，由各自的第一方插件认领。
 
 ## 9. 权限与安全
 
@@ -927,7 +983,7 @@ const settings = res.success ? res.data : null;
 ```
 
 - `id`：用 `electronAPI.generateCardId()` 生成，不要自己拼；前 13 位是创建时间戳，`createdAt`/版本历史/媒体引用都依赖它。
-- `type`：`note`、`journal`、`highlight`、`cardbox`、`image`、`video`、`audio`、`ebook`、`attachment`、`drawing`、`map` 等；不同卡片还有各自字段，**不要凭空构造不熟悉的类型**。
+- `type`：内置类型有 `note`、`journal`、`highlight`、`cardbox`、`image`、`video`、`audio`、`ebook`、`attachment` 等；**不要凭空构造不熟悉的内置类型**。`drawing` / `map` 由各自的插件注册（本应用自带模块在启用时注册，`cardType` 沿用历史值），未启用时分类归附件。需要自己的卡片类型时，先用 `registerCardType` 注册（见 8.5），再使用它返回的 `plugin:<插件ID>:<name>` id；插件卡型的自定义字段会被原样保留。
 - `content`：ProseMirror JSON（`{ type: "doc", content: [...] }`），笔记/日记的正文真相源；`html` 只是派生缓存，不要只改 `html`。
 - `tags`：标签名数组（也兼容 `{ name, status }` 对象，但新插件建议只用字符串）。
 
