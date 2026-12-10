@@ -74,18 +74,25 @@
   },
   {
     "id": "drawing",
-    "name": "绘制",
-    "version": "1.0.1",
-    "description": "绘制模块，提供画图板功能，安装后可在模块自定义显示中启用。",
+    "name": "绘图",
+    "version": "2.0.0",
+    "description": "绘图模块：Excalidraw、Draw.io、Mermaid、D2、D3、Graphviz、PlantUML、TikZ 八种画板；绘图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"40\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708l-3-3zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207l6.5-6.5zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.499.499 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11l.178-.178z\"/></svg>",
-    "entry": "index.js",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
+    "entry": "main.js",
     "category": "module",
     "dependencies": [],
-    "permissions": [],
+    "permissions": [
+      "cards:read",
+      "cards:write",
+      "network",
+      "diagram:render"
+    ],
     "files": {
-      "index.js": "988283acb0b4f750fb3edadcb8f0972b4c72edbb83f7b7506896db3344382f0f",
-      "manifest.json": "dd0699e443b61bc04829bc2ddb8d7e47121fd0dc7df8340db8543903bb726642"
+      "main.js": "718486446fd528ed0e08d4e9def9fb399c5fc772d6b18d3590f143e11596a36e",
+      "manifest.json": "857d3bdfe29656e3037aae695edc3b7dfe1e904e6724e8e23d3e83944bf3dce2",
+      "README.md": "48b97c3398bd247451fd70fb312fce2e9317e2cdbfd9d4574f32f367674e4a34",
+      "style.css": "b6407b6adb91755b2d0b8d641bffb30318f46fb5186647c85417ea35cada24e9"
     }
   },
   {
