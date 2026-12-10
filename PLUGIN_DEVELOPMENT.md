@@ -992,6 +992,7 @@ const settings = res.success ? res.data : null;
 - 实际文件：`<空间>/数据/plugins/<插件ID>/<type>.json`。
 - 写入时宿主会追加 `updatedAt`。
 - 读取隔离键为空时会回退读旧的原始 `type`，兼容隔离机制上线前的数据。
+- 插件的 API Key / Token 等本机凭证建议存 `localStorage`，并让键名以 `moozi:` 开头（如 `moozi:doubao-tts:config`，值用 JSON 字符串）。「设置 → 配置迁移」的本地导出与云备份会把所有 `moozi:` 前缀的键整组带上，换设备导入即免重配；其它前缀不会被收集。
 
 ### 10.2 卡片
 
