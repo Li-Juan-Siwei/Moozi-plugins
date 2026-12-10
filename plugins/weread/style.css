@@ -635,7 +635,7 @@
     font-size: 11px;
 }
 
-.wr-settings[data-v-88f4f511] {
+.wr-settings[data-v-edae6070] {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -644,29 +644,29 @@
     font-size: 13px;
     line-height: 1.55;
 }
-.wr-settings-head[data-v-88f4f511] {
+.wr-settings-head[data-v-edae6070] {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 10px;
 }
-.wr-settings-title[data-v-88f4f511] {
+.wr-settings-title[data-v-edae6070] {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
 }
-.wr-settings-sub[data-v-88f4f511] {
+.wr-settings-sub[data-v-edae6070] {
     margin: 3px 0 0;
     color: var(--text-tertiary);
     font-size: 11.5px;
 }
-.wr-error[data-v-88f4f511] {
+.wr-error[data-v-edae6070] {
     margin: 0;
     color: var(--error-color);
     font-size: 12px;
     word-break: break-word;
 }
-.wr-message[data-v-88f4f511] {
+.wr-message[data-v-edae6070] {
     margin: 0;
     padding: 6px 8px;
     border-radius: 7px;
@@ -674,13 +674,13 @@
     color: var(--text-secondary);
     font-size: 12px;
 }
-.wr-message.is-success[data-v-88f4f511] {
+.wr-message.is-success[data-v-edae6070] {
     color: var(--success-color);
 }
-.wr-message.is-error[data-v-88f4f511] {
+.wr-message.is-error[data-v-edae6070] {
     color: var(--error-color);
 }
-.wr-steps[data-v-88f4f511] {
+.wr-steps[data-v-edae6070] {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -690,7 +690,7 @@
     color: var(--text-secondary);
     font-size: 12px;
 }
-.wr-link[data-v-88f4f511] {
+.wr-link[data-v-edae6070] {
     padding: 0;
     border: 0;
     background: none;
@@ -700,11 +700,11 @@
     text-decoration: underline;
     text-underline-offset: 2px;
 }
-.wr-form[data-v-88f4f511] {
+.wr-form[data-v-edae6070] {
     display: flex;
     gap: 8px;
 }
-.wr-form input[data-v-88f4f511] {
+.wr-form input[data-v-edae6070] {
     flex: 1;
     min-width: 0;
     height: 30px;
@@ -716,10 +716,10 @@
     font-size: 12.5px;
     outline: none;
 }
-.wr-form input[data-v-88f4f511]:focus {
+.wr-form input[data-v-edae6070]:focus {
     border-color: var(--primary-color);
 }
-.wr-btn[data-v-88f4f511] {
+.wr-btn[data-v-edae6070] {
     flex: none;
     height: 30px;
     padding: 0 10px;
@@ -731,29 +731,29 @@
     cursor: pointer;
     white-space: nowrap;
 }
-.wr-btn-primary[data-v-88f4f511] {
+.wr-btn-primary[data-v-edae6070] {
     border-color: var(--btn-primary-bg);
     background: var(--btn-primary-bg);
     color: var(--btn-primary-text);
 }
-.wr-btn-danger[data-v-88f4f511] {
+.wr-btn-danger[data-v-edae6070] {
     border-color: var(--error-color);
     color: var(--error-color);
 }
-.wr-btn[data-v-88f4f511]:hover:not(:disabled) {
+.wr-btn[data-v-edae6070]:hover:not(:disabled) {
     filter: brightness(1.05);
 }
-.wr-btn[data-v-88f4f511]:disabled {
+.wr-btn[data-v-edae6070]:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
-.wr-key-row[data-v-88f4f511] {
+.wr-key-row[data-v-edae6070] {
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
 }
-.wr-key[data-v-88f4f511] {
+.wr-key[data-v-edae6070] {
     flex: 1;
     min-width: 0;
     padding: 4px 8px;
@@ -765,28 +765,28 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-.wr-location[data-v-88f4f511] {
+.wr-location[data-v-edae6070] {
     padding-top: 10px;
     border-top: 1px solid var(--border-color);
 }
-.wr-location-title[data-v-88f4f511] {
+.wr-location-title[data-v-edae6070] {
     margin: 0 0 6px;
     font-size: 13px;
     font-weight: 600;
 }
-.wr-location-options[data-v-88f4f511] {
+.wr-location-options[data-v-edae6070] {
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
 }
-.wr-location-option[data-v-88f4f511] {
+.wr-location-option[data-v-edae6070] {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     color: var(--text-secondary);
     cursor: pointer;
 }
-.wr-settings-foot[data-v-88f4f511] {
+.wr-settings-foot[data-v-edae6070] {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -794,11 +794,11 @@
     padding-top: 10px;
     border-top: 1px solid var(--border-color);
 }
-.wr-hint[data-v-88f4f511] {
+.wr-hint[data-v-edae6070] {
     color: var(--text-tertiary);
     font-size: 11px;
 }
-.wr-hint-block[data-v-88f4f511] {
+.wr-hint-block[data-v-edae6070] {
     margin: 0;
 }
 /*$vite$:1*/

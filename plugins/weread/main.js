@@ -1651,34 +1651,30 @@
 							onClick: _cache[3] || (_cache[3] = ($event) => Vue.unref(store).disconnect())
 						}, " 断开 ")
 					])),
-					Vue.createElementVNode("div", _hoisted_12, [
-						_cache[6] || (_cache[6] = Vue.createElementVNode("p", { class: "wr-location-title" }, "显示位置", -1)),
-						Vue.createElementVNode("div", _hoisted_13, [(Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList(Vue.unref(LOCATION_OPTIONS), (option) => {
-							return Vue.openBlock(), Vue.createElementBlock("label", {
-								key: option.value,
-								class: "wr-location-option"
-							}, [Vue.createElementVNode("input", {
-								type: "radio",
-								name: "weread-location",
-								value: option.value,
-								checked: location.value === option.value,
-								onChange: ($event) => onLocationChange(option.value)
-							}, null, 40, _hoisted_14), Vue.createElementVNode("span", null, Vue.toDisplayString(option.label), 1)]);
-						}), 128))]),
-						_cache[7] || (_cache[7] = Vue.createElementVNode("p", { class: "wr-hint" }, " 可只放一处，也可两处同时显示；同时显示时共享登录与数据，标题栏为双栏、右侧栏为单栏。 切换后入口立即更新，当前正在查看的面板需从新位置重新打开。 ", -1))
-					]),
+					Vue.createElementVNode("div", _hoisted_12, [_cache[6] || (_cache[6] = Vue.createElementVNode("p", { class: "wr-location-title" }, "显示位置", -1)), Vue.createElementVNode("div", _hoisted_13, [(Vue.openBlock(true), Vue.createElementBlock(Vue.Fragment, null, Vue.renderList(Vue.unref(LOCATION_OPTIONS), (option) => {
+						return Vue.openBlock(), Vue.createElementBlock("label", {
+							key: option.value,
+							class: "wr-location-option"
+						}, [Vue.createElementVNode("input", {
+							type: "radio",
+							name: "weread-location",
+							value: option.value,
+							checked: location.value === option.value,
+							onChange: ($event) => onLocationChange(option.value)
+						}, null, 40, _hoisted_14), Vue.createElementVNode("span", null, Vue.toDisplayString(option.label), 1)]);
+					}), 128))])]),
 					Vue.createElementVNode("div", _hoisted_15, [Vue.createElementVNode("button", {
 						type: "button",
 						class: Vue.normalizeClass(["wr-btn", { "wr-btn-danger": confirmClear.value }]),
 						onClick: onClear
-					}, Vue.toDisplayString(confirmClear.value ? "确认清空书架与笔记缓存" : "清空本地缓存"), 3), _cache[8] || (_cache[8] = Vue.createElementVNode("span", { class: "wr-hint" }, "不会删除已导入的笔记卡片", -1))]),
-					_cache[9] || (_cache[9] = Vue.createElementVNode("p", { class: "wr-hint wr-hint-block" }, " API Key 等同于账号凭证，只保存在本机；书架与笔记缓存在当前工作空间，离线可看。 ", -1))
+					}, Vue.toDisplayString(confirmClear.value ? "确认清空书架与笔记缓存" : "清空本地缓存"), 3), _cache[7] || (_cache[7] = Vue.createElementVNode("span", { class: "wr-hint" }, "不会删除已导入的笔记卡片", -1))]),
+					_cache[8] || (_cache[8] = Vue.createElementVNode("p", { class: "wr-hint wr-hint-block" }, " API Key 等同于账号凭证，只保存在本机；书架与笔记缓存在当前工作空间，离线可看。 ", -1))
 				]);
 			};
 		}
-	}, [["__scopeId", "data-v-88f4f511"]]);
+	}, [["__scopeId", "data-v-edae6070"]]);
 	// src/main.js
-	var ICON = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.88 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z\"/></svg>";
+	var ICON = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>";
 	var store = useWeReadStore();
 	var MODULES = {
 		titleBar: {

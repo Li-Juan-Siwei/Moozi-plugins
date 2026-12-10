@@ -54,10 +54,10 @@
   {
     "id": "doubao-tts",
     "name": "豆包语音朗读",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "description": "用豆包 Seed TTS 2.0 朗读选中的笔记文字或剪贴板文字，支持音色选择；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写豆包语音 API Key。作为后台增强模块运行，安装启用后自动生效。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
@@ -66,8 +66,8 @@
       "openExternal"
     ],
     "files": {
-      "main.js": "b8e76a0f8662044b65053594644d9ba4d11e2911a8ca9273932fc67f5bd3fb7c",
-      "manifest.json": "28e14066408aa944b9acc12c7e5a7051e119eca0bb4acdb0fa3b51e12a819910",
+      "main.js": "d88ce52658f1bbe3b7a8d1f38a126ba3c62e724b6ce43ab116d5a24c96dd0c16",
+      "manifest.json": "c4ea7ad28fa889c6295ae0318b9e2f6018ff1cdb83374c521f663f5b4cdc14d4",
       "README.md": "8dc782ec8d938ea74201902dfc34d3782b7cf338c3e2afba2d3bb060e5bedd5c",
       "style.css": "4087d331ca5b3a28c16b834e25f4c62822030385068ae166b19285f5b3dcd37c"
     }
@@ -230,10 +230,10 @@
   {
     "id": "minimax-tts",
     "name": "MiniMax语音朗读",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "用 MiniMax 朗读选中的笔记文字或剪贴板文字，支持模型、音色选择与本地录音复刻自己的声音；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写 MiniMax API Key。作为后台增强模块运行，安装启用后自动生效。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
@@ -242,8 +242,8 @@
       "openExternal"
     ],
     "files": {
-      "main.js": "c0ae43927419d7bfb46232d680323830b3d4b16468ffc6ecb26d0b7b26333e28",
-      "manifest.json": "2626b1d3f184657786e8386dd4cfeb759764748282ef96be575a441cd1858e41",
+      "main.js": "d9c26201c1d5c82d74d10a346d9177ec9afdad08fdaa71f4a517f0828372b5a8",
+      "manifest.json": "1f623d99bda7ea4045d06503ad0ba946124a0a842a68ae1a46586529877ee1c6",
       "README.md": "a74ad29d31ea1e1da105c8a71164ca5b764b819d16832840b4510fb46714d17a",
       "style.css": "1e2847616ba9a28ad244789d353786559078e75764920168016781271cc62164"
     }
@@ -251,18 +251,18 @@
   {
     "id": "office-viewer",
     "name": "办公",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "办公文档查看器，支持预览 Word（docx）、Excel（xlsx/xls）、PowerPoint（pptx）文件。作为隐藏模块运行：仓库中的办公附件卡片点击即可预览。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5z\"/><path d=\"M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5L9.5 0zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
     "permissions": [],
     "files": {
-      "main.js": "6ce5bc2214d87158ac3fcf6e620af7d1920dcc720c754b84382cf238a0d8fea7",
-      "manifest.json": "97df61593c6c88cb580f21c659a649d15ec327bc706dd16df315774834e27585",
-      "style.css": "0dc858eb1c0e88d79f32c9e044b35966dcf5985423b49bea788e9e58a90b12df"
+      "main.js": "8892e5f8da39288619277513e877a0377c0b94e0356749ce335011c563341f62",
+      "manifest.json": "5604f40ff415f9a6ce3c83c2f18b8c66b9b5292e8e22f808b58d4d7dc9dd5c34",
+      "style.css": "57796f7041fe5d2a922a95c746a9ca3097f6bffc1e93ac44bd82eba4790e770b"
     }
   },
   {
@@ -303,17 +303,17 @@
   {
     "id": "pomodoro",
     "name": "番茄钟",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "description": "番茄工作法计时器，支持自定义时长、完成声音提醒与近 7 日专注统计。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8.5 5.6a.5.5 0 1 0-1 0v2.9h-3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5V5.6z\"/><path d=\"M6.5 1A.5.5 0 0 1 7 .5h2a.5.5 0 0 1 0 1v.57c1.36.196 2.594.78 3.584 1.64a.715.715 0 0 1 .012-.013l.354-.354-.354-.353a.5.5 0 0 1 .707-.708l1.414 1.415a.5.5 0 1 1-.707.707l-.353-.354-.354.354a.512.512 0 0 1-.013.012A7 7 0 1 1 7 2.071V1.728a.5.5 0 0 1-.5-.5V1z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><path d=\"M8 4.9c3.05 0 5.5 2.05 5.5 4.95S11.05 15 8 15 2.5 12.8 2.5 9.85 4.95 4.9 8 4.9z\" fill=\"#e0472f\"/><path d=\"M4.1 8.3c.15 2.75 1.7 4.55 4 5.1\" stroke=\"#f07a63\" stroke-width=\".75\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M8 5c-.85-.85-2.05-1.25-3.05-1.05.35.8 1.1 1.4 2.05 1.6-.95.5-1.65 1.3-1.95 2.2 1.15-.05 2.2-.6 2.95-1.45.75.85 1.8 1.4 2.95 1.45-.3-.9-1-1.7-1.95-2.2.95-.2 1.7-.8 2.05-1.6-1-.2-2.2.2-3.05 1.05z\" fill=\"#3f9a4a\"/><path d=\"M8 4.95V3.1\" stroke=\"#2f7d3a\" stroke-width=\".9\" stroke-linecap=\"round\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
     "permissions": [],
     "files": {
-      "main.js": "9096b24a8faba74febce2b441f17963dd29caf8e6ce01f795385e4119e8a022a",
-      "manifest.json": "e06926de6e2a9f8a64bd0eccdb2fdfec8ccb790f7e2c1f9da356efbc52ada599",
+      "main.js": "4b0b6e7cdbc5c2782fe1cea045d9ff72abcf8626758a2950a0994d4395102295",
+      "manifest.json": "848ccc365b41c4128986f86ee15b31d22a0db2e0868511abfae932f4aa6a8037",
       "style.css": "e57ab3f6f368564008c9e9a0d9344d42aaca7f4ffa43f770f5a637e7f0cf514b"
     }
   },
@@ -336,10 +336,10 @@
   {
     "id": "qweather",
     "name": "和风天气",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "在主页显示和风天气的实时温度、湿度与今日天气，支持拖动和缩放。使用和风天气 API，需在设置里填写 API Host 与 Key。安装后可在主页组件中启用。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm.5-12h-1v2h1V0zm0 14h-1v2h1v-2zM0 7.5h2v1H0v-1zm14 0h2v1h-2v-1zM2.05 2.05l1.414 1.414-.707.707L1.343 2.757l.707-.707zm10.607 10.607 1.414 1.414-.707.707-1.414-1.414.707-.707zM2.757 12.243l.707.707-1.414 1.414-.707-.707 1.414-1.414zm10.607-10.607.707.707-1.414 1.414-.707-.707 1.414-1.414z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
@@ -348,8 +348,8 @@
       "openExternal"
     ],
     "files": {
-      "main.js": "94e07c99af60e8a5408d0cf5859720119a0a3fc10d7beceaf14a5d9db6186e17",
-      "manifest.json": "27f651b8129627dcbf838eb1d248c34f673033e302ff99aa08335ea090314cc6",
+      "main.js": "db6cb15d37f61195bbab67b427be5f48059ce94c332997748a13d615ac18856d",
+      "manifest.json": "78390dafb3cfba135e54e6bdefdd94b2d23c274f55bc9352da6bef417b34dc20",
       "README.md": "1f78044d44efcba8da3046bcff2371948d28304eeb8c0124d981dbd6329e1c07",
       "style.css": "3de6c4fe90a1dbc2a96844e24021970e115a35a9e9812e8fdfbba316284e6ef1"
     }
@@ -375,10 +375,10 @@
   {
     "id": "tongyi-tts",
     "name": "通义语音朗读",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "用阿里云百炼（通义）朗读选中的笔记文字或剪贴板文字，支持音色选择与本地录音复刻自己的声音；语速/音量/音调在「设置 → 语音」统一调节。需在设置里填写百炼 API Key。作为后台增强模块运行，安装启用后自动生效。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
@@ -388,8 +388,8 @@
       "storage:upload"
     ],
     "files": {
-      "main.js": "31e3a36f6d3b26af91b1e54327f3e8bc77ac25331d96d1c9f65168f3a9bbf79a",
-      "manifest.json": "f26bb3e1886cd08a9e4a496795df4067f8eaa4dd1407ac9754ac98024029ee88",
+      "main.js": "609018fe7b2dacd616c8d4db78543e0566bc858d9c637e94c8475e7f9b01241b",
+      "manifest.json": "f0a4a60ee638e754498b0dde5b788209c981cab51e5cf86f188cf8c926fb2083",
       "README.md": "cbb1a4155456b98bc46ad15251c1048aa971f34beb21dc9043528c204dba17d5",
       "style.css": "65070f5dd3f3fe5719d96bde92c3af353f740d2799dc92d9aa822b3e2d045d32"
     }
@@ -397,10 +397,10 @@
   {
     "id": "weread",
     "name": "微信读书",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "同步微信读书书架、划线与想法，可在标题栏或右侧栏打开，并可一键导入为笔记卡片。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M1 2.828c.885-.37 2.154-.769 3.388-.893 1.33-.134 2.458.063 3.112.752v9.746c-.935-.53-2.12-.603-3.213-.493-1.18.12-2.37.461-3.287.811V2.828zm7.5-.141c.654-.689 1.782-.886 3.112-.752 1.234.124 2.503.523 3.388.893v9.923c-.918-.35-2.107-.692-3.287-.81-1.094-.111-2.278-.039-3.213.492V2.687zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.88 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
@@ -411,19 +411,19 @@
       "cards:write"
     ],
     "files": {
-      "main.js": "7c214f6945b5d856ec96e97e63e61a9e26f1344691097c6cb69562dc710d6dca",
-      "manifest.json": "224e484c2d21f90cc46c89f8e9c7c3e93f7fe187d6802b7aa37e8c8da5f06d53",
+      "main.js": "f425e8485926cb72d57df6b0bd4855fdde6aeed48b47b04ce76a25f259570e27",
+      "manifest.json": "511c301a9f753a05eb50758e44e1b142843e7be70f50d35bc6f2e97e9269e36e",
       "README.md": "761d7f9f665e1040451ed40a7335bf31e42b9342cb77c3cad6d4f3275b1ca8b9",
-      "style.css": "f7daa19a57b034506d088599e030a37d1e70d908db5c189eca309d391f20108c"
+      "style.css": "88b3976dcebf0f77afaa5d855aaf7c1be8f064bbdddb290d962e9ce7d696bb58"
     }
   },
   {
     "id": "wucai",
     "name": "五彩",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "把五彩（WuCai）的网页划线、想法批注和页面笔记同步成笔记卡片，按页面自动新建或更新。需要五彩 PRO 会员的同步 Token。作为后台增强模块运行，安装启用后自动生效。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAADAFBMVEX+/v762QH62AD+//////+E0OiF0OeE0Of62QD+/vyFzeL62QP62QL61wD52QL8/f6F0OaD0Of+/fj/2QD+/v2F0OX+//qF0ef+/vZ/0PGGzOH9/vl+zub9/vj9/fP+/vv9/v5/zub42QOG0OX92gD9/fT+/O/+//uGzOKI0ejb8fj+/vf+/vr9///+/feE0eaBz+b72QD52QD9/fX//vSD0el+0PP+/PD/2gCEzeSl3O2GzeKI0ujd8vmG0ef///7+//iF0OX62gT+2QD+/fb+/Ov9/fL51wD//vX9/fh+zuZ9zeb//v/+/O7+/fGd2uyC0OeF0Oj64juC0Oz9/v7///3+/Ov82QGD0Or+/fL+/O6G0OOFz+KFzuSg2uz+/O33/P38///9//n88aP+/PL65lzZ1kKc0riA0O9+0PH9/PH65E271X37/f762xLl1yl80PX75FD22QqJ0d2B0O389bz99LfS10742QKG0Oej0qz8+uHi8vmi0q6Q0dH41wCI0eH/+/H74kKGyd2E0ejT1k6F0eaFzOCh2+2X1+r77Ij62AP9//r88qT9/vz87pL52gz9/vX87YX62wz88Jr76nOj3Oz8/f377H3863vH6fP+/fz76GfZ7/e55PH75Ffu2Br02Q3740j62gXN6/OL0Nic2ev+/fmO0NXr2Bz53B/89sTJ6fT16YT72xXb7/jr1yD53yv/2ACW0cX64DX9+NnU10qF0OPd1jz88Jz63Sa504HA5/X52QT56G362gzB1HGA0O6t1JiK0Nvj1y2v05TQ7fb88qyZ2ez9++r998+K0+ik0qnB1XDH1GWZ0bX76GTv2BbY1kKM0+j/++n64kez04v+/e/53yb73B387o79/ff9/PP+++b9++363ieB0OuQ1Oj9+tv99b/9+NL64DH+++mx04/99sr63SP9/O3b10F5zu/m9Pn11wL9+uTl9v/D25f84DX/+dh8z/fo2Cb9/fyV1uii0rH52QeFzuCAzOyG0OKk0aiGyN6EzeL5CiEmAAAACXBIWXMAAAsTAAALEwEAmpwYAAAD5ElEQVR42pWWd3DaVhzHn/SEHookTMBngzng7BrsGpuCKYHGrV1ig1snd3FcfB40dZo0g+y9dy5Jp7ubdO893J3uvfd2Z+KudO896ZMM6AnEhX7/hO9Hv6X3ewL//vnXP9UGfdECqfLezV+Zq4oHxugSP3/W00j9D8CoW7bIrJmUMIGfQGkAicXzqzUiUHqxvV2kKSoHMEZQ8OrL/HmEQPOvrFzx7tt0LjAFIeOc+XllU/TDMyBoKP1gCS2ogCYdQpHlG29tVVfB0wufZuyBvphp7zyRJ4FaDKDE4vvVZfP0LSugZ7rda5nbtn+rKOQCxt7HF5HTE8QbboT1zjKb6T3XlrZ1XQQBKiQA7Rn3WHUj8fz7noP1HFdj83hcfV+2ffQpzStFo7RmZZPi6dvugh6O45xldm/A0TfQ9sm+bB0gbY88OnupvzHdzzvXQScny3atJRALRQ/9/ItMVhkARZIvyiEoXux6FjoBkIGyoz0W15ZQ9KiP30kTCjCy7AncWkoQr4hCDgBQKgP1Jovr/ZA76lq5cHSCWQDtsW6o8ut5cYmDkfzpENNNXosj5na/4bo3JyUcw/pI+EF6ZmDSqH+UqLGbPK7YsHtgf7RLDkEAxuDme25/yAsyfjmpGpvJgxsV6o+6d8udIgCUSL58c/fghQCQBB6exTEXA6GzcgEW+R44HpQCoCJqbLhRjmF3f988+S1UANbXeVM3B9TCRJkdNyo2MHgary6a7VxzVQso0QBONZnOHJ4042y9uq2s7wImHgd5kobnDTSccwatHhxbedK0Fg0/kDobYE7nMwcvA5RPHM+UAC1xziMbTj6FEnJePrajIMDB84lNcMAIXCk8lxaURaAA52kCHKy/iOaJxaEAJzK7NP0zRdKvAB3HaURwwhMubRfUe4kA4vnP739zE09pAmzHZAbm+Afhd1vb+dzdSgJq4lfmpx83CfqCwDUtDMMQ/nj39z98GzYUBCqfWQAhQcSZb377eu0vYYOhAND5/HpmQTweL0mLWf9h5UHJjatae9RrGkxNE80d46cxOMSoIDP0um8NSowc89arZkMjCezUZZOa/NQRWHV1dUNDF1/S7GOlc86Ou+PunmoCUQBMVB6OdbAkNHEsm94+c3RPXm/uqaLyAdRcPjYj1MxmVwOyXvfS5WHDauJCUc51VsSPxkhvcvaqK1spA5W5sg6ohHVk7Sy/2Y8Tky/FIghkDb7w2tKwsBpfu4cUAeC8kHX5hu1/mDGAilQkkgz+vl0GjMaiguz4G1kPA6mgToe/HiQV9kr/TsEmtCMFtqXGSGraWVsxtZD/2Ira2ibZltr2H63k+47RzdIgAAAAAElFTkSuQmCC\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
@@ -434,8 +434,8 @@
       "openExternal"
     ],
     "files": {
-      "main.js": "ec212bb3a111ffa3a699ea9a622a810d9c4224ab017899c4f033e364e161af6d",
-      "manifest.json": "53a0a76e7fb15fbb88394cb58ab173c3b58f2e8c51709cdadf3b6f6f6a96bccd",
+      "main.js": "28f8f54f1f774afe3884720d191e9738f6e91dfb45c7237edfb0b51584022639",
+      "manifest.json": "1ba1a635ff939478c6d49c639d55a29c78943072e36082bf0de9bf60b7be7413",
       "README.md": "9f4c75781a092b430fecddb6a6c1d6ab827b252f36175d6ddc4323918b83c61b",
       "style.css": "660bf4624466012144a9a3dd41599b3898059fe27af93ee612ed7909c687b0d8"
     }
