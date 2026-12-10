@@ -70,6 +70,7 @@
 - **音频转写器**：后台插件用 `window.registerAudioTranscriber()` 注册后，编辑器音频块的工具栏会出现「转文字」按钮，见「5.4 音频转写器」。
 - **朗读器（TTS）**：后台插件用 `window.registerTtsProvider()` 注册后，文萃等内置模块的「朗读」按钮优先使用它，见「5.5 TTS 朗读器」。
 - **化学结构编辑器**：宿主内置「化学结构」块和 `/化学结构` 斜杠菜单；后台插件用 `window.registerChemistryEditor()` 注册可视化编辑器（如 Ketcher），见「5.7 化学结构编辑器」。
+- **附件预览器**：后台插件用 `window.registerAttachmentPreviewer()` 注册后，附件卡片遇到 `extensions` 里的扩展名就用插件组件渲染（如 DXF / DWG 图纸），见「5.8 附件预览器」。
 
 ### 1.4 能力边界
 
@@ -542,7 +543,29 @@ window.registerChemistryEditor?.({
 - provider 抛错时宿主回退到内置 SMILES 编辑器；返回 `null` 视为用户取消，不修改块。
 - provider 只负责编辑 UI；化学块的 schema、斜杠菜单、持久化、导出仍由宿主负责，不要用 DOM 注入修改编辑器。
 
-### 5.8 不要依赖的写法
+### 5.8 附件预览器（DXF / DWG 等）
+
+附件卡片默认只显示文件信息。后台插件可以注册预览器接管某类扩展名的附件内容：仓库里的附件卡片（弹窗、主面板页签、右侧栏）打开后，宿主读取文件并把 `File` 传给插件组件的 `openFile(file)` 方法。
+
+```js
+import CadViewer from "./CadViewer.vue"; // 组件内 defineExpose({ openFile })
+
+window.registerAttachmentPreviewer?.({
+  id: "cad-viewer",
+  label: "CAD 图纸",
+  extensions: ["dxf", "dwg"], // 小写、不带点
+  component: CadViewer,
+});
+```
+
+- 组件通过 `defineExpose({ openFile })` 暴露 `openFile(file)`；宿主在预览器组件挂载后调用一次，传入 `File`（文件名保留原始扩展名）。
+- 组件负责自己的加载态、错误提示与撤销副作用（`onBeforeUnmount` 停掉 Worker / 定时器）。
+- 停用/卸载/热重载时宿主按 `pluginId` 自动注销（注册时由代理注入，无需自己传）；注销后附件卡片回退到普通附件视图。
+- 一个扩展名只应由一个预览器认领，按注册顺序取第一个命中；不要接管 `doc/docx/xls/xlsx/ppt/pptx`（由内置的 office-viewer 处理）。
+- 预览器属于后台能力，不需要 `registerPluginModule`，也没有标题栏按钮。
+- 插件资源不能用 `file://` 直接创建 Worker（Chromium 阻止），需要把 Worker 源码内联成 Blob URL；Web Worker 内同样不能 `fetch(file://)` / `blob:` / `data:`，WASM 等二进制要内联进 Worker 脚本（可 gzip + `DecompressionStream` 减小体积）。
+
+### 5.9 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
 - 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
@@ -777,6 +800,8 @@ window.registerPluginModule({
 | `window.registerPluginCommand(config)` | 注册 Ctrl+K 命令 |
 | `window.unregisterPluginCommand(key)` | 注销命令 |
 | `window.registerCardType(config)` | 注册自定义卡片类型（见 8.5） |
+| `window.registerMapService(service)` | 注册地图数据服务（见 8.6）：仓库「挂到地图」、标注卡定位、位置补全经它取数 |
+| `window.registerAttachmentPreviewer(config)` | 注册附件预览器（见 5.8）：附件卡片按扩展名交给插件组件渲染 |
 | `window.registerPluginCleanup(fn)` | 登记停用/卸载/热重载时执行的清理函数（新宿主提供，建议特性检测） |
 | `window.electronAPI` / 裸写 `electronAPI` | 按 `manifest.permissions` 过滤后的 IPC 副本 |
 | `window.addEventListener("workspace-changed", fn)` | 工作空间切换事件，`event.detail = { id, name }` |
@@ -841,7 +866,8 @@ window.registerGamePlugin({
 | `label` | 是 | 仓库分类/筛选与卡片里显示的名称 |
 | `icon` | 否 | 16×16 SVG 字符串 |
 | `cardType` | 否 | 卡片 JSON 里实际存储的 `type` 值，默认等于上面的规范 id。仅用于**第一方插件沿用历史类型**（如 `drawing` / `map`，已有卡片与旧筛选配置不变）；不能占用内置类型，同一 `cardType` 只能被一个插件注册 |
-| `previewComponent` | 否 | 仓库卡面预览组件（Vue 组件，接收 `card` prop）；不提供时由宿主按卡片类型走内置渲染（绘图/地图的编辑器由宿主内建） |
+| `previewComponent` | 否 | 仓库卡面预览组件（Vue 组件，接收 `card` prop）；不提供时仓库显示「该卡片类型没有提供预览」只读兜底 |
+| `openComponent` | 否 | 卡片打开时的编辑器组件（宿主弹窗/页签里渲染，接收 `cardId` 与 `card` prop）；不提供时由宿主按类型决定打开方式（如打开插件模块） |
 
 ```js
 import CounterPreview from "./CounterPreview.vue";
@@ -875,9 +901,9 @@ window.registerPluginCommand({
 
 - 注册本身不需要额外权限；创建/修改卡片需要 `cards:write`；`generateCardId` 是默认授权。
 - 卡片的数据形状由插件定义；宿主会原样保留 `plugin:` 类型的自定义字段（不会被内置类型白名单裁掉），但 `id/type/fileName/title/tags/createdAt/updatedAt` 仍由宿主维护。用 `cardType` 沿用历史类型（如 `drawing`）时，卡片仍存放在该历史类型的目录里。
-- 预览组件运行在宿主渲染进程里，使用方法与其他插件组件相同；组件里可以用 `window.electronAPI`（按权限过滤）。保存成功后仓库列表会自动刷新。
-- 插件停用/卸载时类型注销，卡片数据保留；分类/筛选里按「未知类型 → 附件」显示，重新启用后恢复。不要删除/迁移用户数据。宿主内置的绘图/地图模块就是这套机制的第一方示例：模块启用时注册 `drawing` / `map` 卡片类型（`cardType` 沿用历史值，卡片 JSON 不变），停用时注销、卡片归附件。
-- 首版限制：预览组件可选，但打开页签/独立编辑组件、按卡型的搜索文本提取、插件卡片目录的文件监视器（外部同步写入需重启或重载界面后可见）尚未开放给外部插件；搜索使用通用的标题 + `content` 纯文本索引。后续版本再扩展。
+- 预览/打开组件运行在宿主渲染进程里，使用方法与其他插件组件相同；组件里可以用 `window.electronAPI`（按权限过滤）。保存成功后仓库列表会自动刷新（宿主派发 `plugin-cards-changed`）。
+- 插件停用/卸载时类型注销，卡片数据保留；分类/筛选里按「未知类型 → 附件」显示，重新启用后恢复。不要删除/迁移用户数据。第一方示例：`plugins-market/drawing` 与 `plugins-market/map` 用 `cardType` 沿用 `drawing` / `map` 历史类型，并提供 `previewComponent` / `openComponent`（绘图）或 `previewComponent` + `registerMapService`（地图）。
+- 首版限制：预览/打开组件均已开放；按卡型的搜索文本提取、插件卡片目录的文件监视器（外部同步写入需重启或重载界面后可见）尚未接入；搜索使用通用的标题 + `content` 纯文本索引。后续版本再扩展。
 - 内置类型不允许被插件占用（`cardType` 与内置类型冲突会被拒绝）；`drawing` / `map` 已从内置类型表移除，由各自的第一方插件认领。
 
 ## 9. 权限与安全
@@ -897,13 +923,14 @@ window.registerPluginCommand({
 | 权限 | 级别 | 解锁的方法 |
 | --- | --- | --- |
 | `cards:read` | 敏感 | `loadCard`、`loadCards`、`trashList` |
-| `cards:write` | 高危 | `saveCard`、`saveCards`、`deleteCard`、`sendCardContentChanging`、`onCardContentSync`、`offCardContentSync` |
+| `cards:write` | 高危 | `saveCard`、`saveCards`、`deleteCard`、`sendCardContentChanging`、`onCardContentSync`、`offCardContentSync`、`trashRestore` |
 | `tags` | 敏感 | `loadTagboardsData`、`saveTagboardsData` |
 | `media:read` | 敏感 | `getImagePath`、`getEbookPath`、`readEbookFile`、`getMediaThumbnail`、`existsThumbnail`、`loadImageWarehouseIndex`、`listUnmanagedMedia` |
 | `media:write` | 高危 | `saveImage`、`saveVideo`、`saveEbook`、`saveAudio`、`saveAttachment`、`downloadImage`、`dropFileToWarehouse`、`saveThumbnail`、`addAudioToWarehouse`、`updateImageWarehouseIndex`、`image-add`、`video-add`、`audio-add`、`ebook-add`、`attachment-add`、`image-rename`、`video-rename`、`audio-rename`、`ebook-rename`、`attachment-rename`、`addUnmanagedMediaToWarehouse` |
-| `files:read` | 敏感 | `readFile`、`readDirectory`、`getFullPath` |
+| `files:read` | 敏感 | `readFile`、`readDirectory`、`getFullPath`、`getPathForFile`、`selectPhotoPaths` |
 | `files:write` | 高危 | `writeFile`、`deleteFile`、`ensureDirectory` |
 | `network` | 敏感 | `s3HttpRequest`、`downloadExternalUrl`、`probeUrl`、`captureWebScreenshot` |
+| `diagram:render` | 敏感 | `renderPlantuml`、`renderD2`、`checkD2Available`、`downloadD2`、`onD2DownloadProgress`、`getDrawioPreloadPath` |
 | `storage:upload` | 高危 | `uploadPublicFile`、`deletePublicFile` |
 | `storage:shared` | 敏感 | `saveSharedAsset(name, dataUrl)`、`loadSharedAsset(name)`、`deleteSharedAsset(name)`、`listSharedAssets()` |
 | `websocket` | 高危 | `pluginWsConnect`、`pluginWsSend`、`pluginWsClose`、`onPluginWsEvent` |
