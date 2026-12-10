@@ -411,7 +411,7 @@ html[data-my-plugin] .ProseMirror h1::before {
 
 | 事件 | `detail` 入参 | 宿主回填 | 说明 |
 | --- | --- | --- | --- |
-| `plugin-editor-selection-text` | 无（传 `{}` 即可） | `text`（string） | 当前选区文字；无选区或编辑器不可用时为空串 |
+| `plugin-editor-selection-text` | 无（传 `{}` 即可） | `text`（string）、`cardId`（string/number/null）、`blockText`（string）、`start`/`end`（number）、`rect`（`{left,top,right,bottom}` 或 null） | 当前选区文字；`blockText` + `start/end` 是选区所在文本块的上下文（跨块选区时为空），`rect` 是选区在视口中的矩形，供查词弹窗定位 |
 | `plugin-editor-insert-text` | `text`（string） | `inserted`（boolean） | 在光标处插入**纯文本**（替换当前选区）；没有可用编辑器/插入位置不接受文本时为 `false` |
 | `plugin-editor-create-blank` | `hint`（string，可选）、`revealed`（boolean，可选） | `created`（boolean）、`count`（number）、`reason`（string） | 把当前选区文字包成挖空节点（隐藏原文，点击/悬停显示）；`hint` 为隐藏时显示的提示 |
 | `plugin-editor-remove-blank` | `all`（boolean，可选） | `removed`（number）、`reason`（string） | 把选区里的挖空还原为文字；`all: true` 时还原全篇 |
@@ -939,6 +939,8 @@ window.registerPluginCommand({
 | `memoria` | 敏感 | `memoriaLoadItems`、`memoriaSaveItem`、`memoriaDeleteItem`、`memoriaLoadTagGroups`、`memoriaCreateTagGroup`、`memoriaDeleteTagGroup`、`memoriaRenameTagGroup`、`memoriaCreateTag`、`memoriaDeleteTag`、`memoriaRenameTag`、`memoriaMoveTag`、`onMemoriaItemsChanged`、`offMemoriaItemsChanged` |
 | `uiState` | 安全 | `loadUIState`、`reloadUIState`、`saveUIState`、`updateUIState`、`batchUpdateUIState`、`getUIStateValue` |
 | `events` | 安全 | `onFileSystemChange`、`offFileSystemChange`、`onWarehouseCardsUpdated`、`offWarehouseCardsUpdated` |
+| `dictionary:mdx` | 敏感 | `pickDictionaryFiles`、`readDictionaryFile`（系统文件选择框选 `.mdx/.mdd`，读取只允许 `.mdx/.mdd/.css`） |
+| `export:file` | 敏感 | `saveExportedFile`、`printCardPdf`（走保存对话框导出 HTML / PDF） |
 
 补充说明：
 
