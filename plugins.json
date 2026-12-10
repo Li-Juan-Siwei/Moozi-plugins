@@ -110,18 +110,18 @@
   {
     "id": "flashcards",
     "name": "闪卡",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "description": "间隔重复记忆卡片（SM-2 算法），支持牌组管理、批量导入、每日新卡限额与复习统计。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
-    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z\"/><path d=\"M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z\"/></svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.4\" y=\"2.4\" width=\"11.2\" height=\"11.2\" rx=\"1.7\"/><path d=\"M4.6 10.8c1.1 0 1.2-5.2 2.4-5.2s1.3 3.1 2.4 3.1 1.1-1.7 2.4-1.7\" stroke-width=\"1.1\"/></svg>",
     "entry": "main.js",
     "category": "module",
     "dependencies": [],
     "permissions": [],
     "files": {
-      "main.js": "7c12d2c5fb736c173280af310b4f84be42855391410fc80ba37eb6de9eca07bc",
-      "manifest.json": "b1288fc4f983d3536da57cb0008cd887eafe448c0154a153e1bd7fa4dcc09d0f",
-      "style.css": "44d537957c2102e32333868a682ddaa4c31a9182c685016a5a395fd29e491e01"
+      "main.js": "153e292c778658a5dec69397ccee935d63833a5a5c3c052a0fd550bbcdda0b12",
+      "manifest.json": "d5c69e886c2798bbb0e8934c0b8df83ad2d3fdb3c4129e62e8a6c114fae8a69a",
+      "style.css": "3e719b4e4fdf14e4ae5859b1c248234d674a4567b5a5b3ff10ebf9f6dc2ff38c"
     }
   },
   {
