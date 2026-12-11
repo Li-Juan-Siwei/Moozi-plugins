@@ -929,11 +929,49 @@ const result = await window.getContentViewItems({ type: "tag", tag: "科幻" });
 | 事件 | 方向 | 说明 |
 | --- | --- | --- |
 | `open-card-in-tab` | 插件派发 | `detail = { cardId }`，宿主按卡片类型在页签中打开 |
-| `open-book-meta-dialog` | 插件派发 | `detail = { cardId? }`；不带 `cardId` 为新建书目，带则为编辑。宿主打开现有的书目弹窗（ISBN / 豆瓣查询、封面、保存），保存后派发 `warehouse-cards-updated` |
+| `open-book-in-modal` | 插件派发 | `detail = { cardId }` 打开仓库书籍弹窗；`detail = { card }` 打开临时卡片（素材库/本地 PDF，`card.media.url` 可为 `app://` 或 `blob:`）；`detail = { url, title }` 打开内嵌浏览器弹窗（微信读书等） |
+| `open-book-meta-dialog` | 插件派发 | `detail = { cardId? }`；不带 `cardId` 为新建书目卡片，带则为编辑。宿主打开现有的书目弹窗（ISBN / 豆瓣查询、封面、保存），保存后派发 `warehouse-cards-updated`。`detail = { record: true, requestId, editing?, title?, book? }` 为**记录模式**：只打开表单、不创建卡片，保存后宿主派发 `book-meta-record-saved`（`{ requestId, title, book, mode }`），供书架这类插件保存为插件自己的书目记录 |
 | `warehouse-cards-updated` | 宿主派发 | 卡片新增/修改后通知插件刷新；也可用 `events` 权限的 `onWarehouseCardsUpdated` |
 | `open-plugin-card` | 插件派发 | `detail = { pluginId }`，打开对应插件的标题栏模块（不带卡片时用于「打开模块」命令） |
 
-参考实现：`plugins-market/bookshelf/`（标题栏模块 + 最近阅读 / 书籍 / 自定义书架），可作为第三方书架/画廊类插件的起点。
+参考实现：`plugins-market/bookshelf/`（标题栏模块，手动书架 + 多选/拖拽加入 + 最近阅读），可作为第三方书架/画廊类插件的起点。注意：`getContentViewItems` 只返回仓库卡片；插件自己的「没有文件的书目记录」应存在插件数据里，点击时在插件内部详情展示，不要调用 `open-card-in-tab`（那会变成仓库页签）。给书目记录导入文件时，用 `media:write` 的 `dropFileToWarehouse` 建真卡，再用 `cards:write` 的 `loadCard` / `saveCard` 把书目写进新卡。
+
+### 8.7 书籍来源（`registerBookSource` / `listBookSourceBooks`）
+
+「书籍来源」让一个插件把自有书单交给宿主，书架等聚合视图按来源 id 读取（例如微信读书插件提供书架，书架插件把微信读书的书与仓库书放在一起）。
+
+提供方注册（无需额外权限，停用/卸载时宿主按插件自动注销）：
+
+```js
+window.registerBookSource({
+  id: "weread",
+  label: "微信读书",
+  // 可选：未配置（如没填 API Key）时返回 false，消费方看到空来源
+  isConfigured: () => Boolean(apiKey),
+  // 返回书籍数组；id 在同一来源内唯一
+  listBooks: async () => [
+    {
+      id: "3300031364",
+      title: "书名",
+      author: "作者",
+      cover: "https://…/cover.jpg",
+      webUrl: "https://…/reader/…", // 可选：外部阅读地址
+      progress: 12, // 可选：0~100
+      status: "reading", // 可选：reading / finished / unread
+    },
+  ],
+});
+```
+
+消费方读取（需要在 manifest 声明 `books:sources` 权限）：
+
+```js
+const books = await window.listBookSourceBooks("weread");
+```
+
+来源不存在、未配置或 `listBooks` 抛错时都返回空数组。来源注册/注销、以及提供方主动更新数据时，宿主会派发 `plugin-book-sources-changed`（`detail.id` 为来源 id，可空），消费方可据此重新拉取；同一 id 重复注册按原位替换（热重载）。
+
+参考实现：`plugins-market/weread/`（提供方）与 `plugins-market/bookshelf/`（消费方，「微信读书」来源）。
 
 ## 9. 权限与安全
 
@@ -952,6 +990,7 @@ const result = await window.getContentViewItems({ type: "tag", tag: "科幻" });
 | 权限 | 级别 | 解锁的方法 |
 | --- | --- | --- |
 | `cards:read` | 敏感 | `loadCard`、`loadCards`、`trashList`、`getContentViewItems`（窗口级数据源，不是 electronAPI 方法） |
+| `books:sources` | 敏感 | `listBookSourceBooks`（窗口级，读取其它插件注册的书籍来源） |
 | `cards:write` | 高危 | `saveCard`、`saveCards`、`deleteCard`、`sendCardContentChanging`、`onCardContentSync`、`offCardContentSync`、`trashRestore` |
 | `tags` | 敏感 | `loadTagboardsData`、`saveTagboardsData` |
 | `media:read` | 敏感 | `getImagePath`、`getEbookPath`、`readEbookFile`、`getMediaThumbnail`、`existsThumbnail`、`loadImageWarehouseIndex`、`listUnmanagedMedia` |
