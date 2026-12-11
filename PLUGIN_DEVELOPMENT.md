@@ -802,6 +802,7 @@ window.registerPluginModule({
 | `window.registerCardType(config)` | 注册自定义卡片类型（见 8.5） |
 | `window.registerMapService(service)` | 注册地图数据服务（见 8.6）：仓库「挂到地图」、标注卡定位、位置补全经它取数 |
 | `window.registerAttachmentPreviewer(config)` | 注册附件预览器（见 5.8）：附件卡片按扩展名交给插件组件渲染 |
+| `window.getContentViewItems({ type, tag?, cardId? })` | 内容视图数据源（需 `cards:read`）：返回标签 / 卡盒 / 全部书籍的归一化 items（含 `coverUrl`），见 8.6 |
 | `window.registerPluginCleanup(fn)` | 登记停用/卸载/热重载时执行的清理函数（新宿主提供，建议特性检测） |
 | `window.electronAPI` / 裸写 `electronAPI` | 按 `manifest.permissions` 过滤后的 IPC 副本 |
 | `window.addEventListener("workspace-changed", fn)` | 工作空间切换事件，`event.detail = { id, name }` |
@@ -906,6 +907,34 @@ window.registerPluginCommand({
 - 首版限制：预览/打开组件均已开放；按卡型的搜索文本提取、插件卡片目录的文件监视器（外部同步写入需重启或重载界面后可见）尚未接入；搜索使用通用的标题 + `content` 纯文本索引。后续版本再扩展。
 - 内置类型不允许被插件占用（`cardType` 与内置类型冲突会被拒绝）；`drawing` / `map` 已从内置类型表移除，由各自的第一方插件认领。
 
+### 8.6 内容视图数据与书目弹窗（书架类插件）
+
+`window.getContentViewItems(source)` 由宿主统一计算「某个来源里有哪些书」，插件不要自己复制标签/卡盒成员逻辑（卡盒的 types/tags/boards/rules 条件、白板归属、规则卡盒自定义字段都在宿主里）。需要 `cards:read` 权限。
+
+```js
+const result = await window.getContentViewItems({ type: "tag", tag: "科幻" });
+// { success: true, items: [...], total: 12 }
+```
+
+来源：
+
+- `{ type: "all" }`：全部书籍卡片（`type` 为 `ebook` 或历史 `pdf`）。
+- `{ type: "tag", tag: "科幻" }`：带该标签的书籍卡片。
+- `{ type: "cardbox", cardId: "..." }`：卡盒成员里的书籍卡片（与卡盒详情同一口径）。
+
+每个 item 的字段：`id`、`type`、`title`、`tags`、`book`、`media`、`createdAt`、`updatedAt`、`coverUrl`。`book` 是书目元数据（作者/出版社/ISBN/简介/封面/阅读状态）；`coverUrl` 已按「书目封面 → 媒体缩略图 → 卡片缩略图缓存」解析好，插件直接当 `<img src>` 用，加载失败时自己回落占位即可。
+
+与书籍相关的 DOM 事件：
+
+| 事件 | 方向 | 说明 |
+| --- | --- | --- |
+| `open-card-in-tab` | 插件派发 | `detail = { cardId }`，宿主按卡片类型在页签中打开 |
+| `open-book-meta-dialog` | 插件派发 | `detail = { cardId? }`；不带 `cardId` 为新建书目，带则为编辑。宿主打开现有的书目弹窗（ISBN / 豆瓣查询、封面、保存），保存后派发 `warehouse-cards-updated` |
+| `warehouse-cards-updated` | 宿主派发 | 卡片新增/修改后通知插件刷新；也可用 `events` 权限的 `onWarehouseCardsUpdated` |
+| `open-plugin-card` | 插件派发 | `detail = { pluginId }`，打开对应插件的标题栏模块（不带卡片时用于「打开模块」命令） |
+
+参考实现：`plugins-market/bookshelf/`（标题栏模块 + 最近阅读 / 书籍 / 自定义书架），可作为第三方书架/画廊类插件的起点。
+
 ## 9. 权限与安全
 
 ### 9.1 默认授权（无需声明）
@@ -922,7 +951,7 @@ window.registerPluginCommand({
 
 | 权限 | 级别 | 解锁的方法 |
 | --- | --- | --- |
-| `cards:read` | 敏感 | `loadCard`、`loadCards`、`trashList` |
+| `cards:read` | 敏感 | `loadCard`、`loadCards`、`trashList`、`getContentViewItems`（窗口级数据源，不是 electronAPI 方法） |
 | `cards:write` | 高危 | `saveCard`、`saveCards`、`deleteCard`、`sendCardContentChanging`、`onCardContentSync`、`offCardContentSync`、`trashRestore` |
 | `tags` | 敏感 | `loadTagboardsData`、`saveTagboardsData` |
 | `media:read` | 敏感 | `getImagePath`、`getEbookPath`、`readEbookFile`、`getMediaThumbnail`、`existsThumbnail`、`loadImageWarehouseIndex`、`listUnmanagedMedia` |
