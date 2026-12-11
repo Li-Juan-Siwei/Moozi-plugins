@@ -926,7 +926,7 @@ window.registerPluginCommand({
 | `cards:write` | 高危 | `saveCard`、`saveCards`、`deleteCard`、`sendCardContentChanging`、`onCardContentSync`、`offCardContentSync`、`trashRestore` |
 | `tags` | 敏感 | `loadTagboardsData`、`saveTagboardsData` |
 | `media:read` | 敏感 | `getImagePath`、`getEbookPath`、`readEbookFile`、`getMediaThumbnail`、`existsThumbnail`、`loadImageWarehouseIndex`、`listUnmanagedMedia` |
-| `media:write` | 高危 | `saveImage`、`saveVideo`、`saveEbook`、`saveAudio`、`saveAttachment`、`downloadImage`、`dropFileToWarehouse`、`saveThumbnail`、`addAudioToWarehouse`、`updateImageWarehouseIndex`、`image-add`、`video-add`、`audio-add`、`ebook-add`、`attachment-add`、`image-rename`、`video-rename`、`audio-rename`、`ebook-rename`、`attachment-rename`、`addUnmanagedMediaToWarehouse` |
+| `media:write` | 高危 | `saveImage`、`saveVideo`、`saveEbook`、`saveAudio`、`saveAttachment`、`downloadImage`、`dropFileToWarehouse`、`importFileToMediaLibrary`、`saveThumbnail`、`addAudioToWarehouse`、`updateImageWarehouseIndex`、`image-add`、`video-add`、`audio-add`、`ebook-add`、`attachment-add`、`image-rename`、`video-rename`、`audio-rename`、`ebook-rename`、`attachment-rename`、`addUnmanagedMediaToWarehouse` |
 | `files:read` | 敏感 | `readFile`、`readDirectory`、`getFullPath`、`getPathForFile`、`selectPhotoPaths` |
 | `files:write` | 高危 | `writeFile`、`deleteFile`、`ensureDirectory` |
 | `network` | 敏感 | `s3HttpRequest`、`downloadExternalUrl`、`probeUrl`、`captureWebScreenshot` |
