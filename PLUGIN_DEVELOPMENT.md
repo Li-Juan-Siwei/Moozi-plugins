@@ -565,7 +565,32 @@ window.registerAttachmentPreviewer?.({
 - 预览器属于后台能力，不需要 `registerPluginModule`，也没有标题栏按钮。
 - 插件资源不能用 `file://` 直接创建 Worker（Chromium 阻止），需要把 Worker 源码内联成 Blob URL；Web Worker 内同样不能 `fetch(file://)` / `blob:` / `data:`，WASM 等二进制要内联进 Worker 脚本（可 gzip + `DecompressionStream` 减小体积）。
 
-### 5.9 不要依赖的写法
+### 5.9 轻量富文本编辑器（与注释窗口共用）
+
+需要「带格式的短文本输入」（词笔记、批注、指令模板等），又不想把 Tiptap 打进插件时，用宿主提供的轻量富文本编辑器：`window.MooziEditorKit`。它与卡片「注释 / 词条解释」窗口共用同一个编辑器组件，工具栏与格式能力完全一致（加粗/斜体/下划线/删除线/行内代码/链接、无序/有序列表、代码块、行内/块级公式），因此插件里的输入体验与注释窗口没有差别。
+
+```js
+const handle = window.MooziEditorKit?.mountRichTextEditor(el, {
+  doc,            // 可选：ProseMirror JSON（再次打开时回填）
+  html,           // 可选：旧 HTML（没有 doc 时按它迁移，可只传这个）
+  autofocus: true,
+  placeholder: "写点笔记…",
+  onChange(doc) { latest = doc; },   // 每次编辑回调
+});
+
+const doc = handle.getDoc();        // ProseMirror JSON
+const html = handle.getHtml();      // 序列化成 HTML（公式已渲染成 KaTeX DOM）
+const empty = handle.isEmpty();
+handle.destroy();                   // 关闭弹层时调用，卸载内部编辑器
+```
+
+- `htmlToRichTextDoc(html)` 可单独把旧 HTML 转成文档 JSON；`docToHtml(doc)` / `docToPlainText(doc)` / `isDocEmpty(doc)` 是配套纯函数。
+- 文档结构固定为这套轻量 schema；不要往 `doc` 里塞图片、表格、提及等节点（编辑器不认，会被丢弃）。
+- 编辑器是独立挂载的 Vue 应用，插件只需给它一个容器元素并保证容器有高度；工具栏由编辑器自己渲染，不要另做一套按钮。
+- 停用插件时记得 `destroy()`（通常在弹层关闭/组件卸载时调用），否则监听器与编辑器实例会留在页面里。
+- 宿主版本较旧没有该 API 时做特性检测，给一个纯文本 `contenteditable` 兜底即可。
+
+### 5.10 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
 - 不要在后台插件里长期 `setInterval` 轮询数据；用 `onWarehouseCardsUpdated` / `onFileSystemChange` / `workspace-changed` 等事件。
