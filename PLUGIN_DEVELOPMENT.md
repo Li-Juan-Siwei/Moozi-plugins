@@ -1033,6 +1033,7 @@ const books = await window.listBookSourceBooks("weread");
 | `uiState` | 安全 | `loadUIState`、`reloadUIState`、`saveUIState`、`updateUIState`、`batchUpdateUIState`、`getUIStateValue` |
 | `events` | 安全 | `onFileSystemChange`、`offFileSystemChange`、`onWarehouseCardsUpdated`、`offWarehouseCardsUpdated` |
 | `dictionary:mdx` | 敏感 | `pickDictionaryFiles`、`readDictionaryFile`（系统文件选择框选 `.mdx/.mdd`，读取只允许 `.mdx/.mdd/.css`） |
+| `asr:text` | 敏感 | `asrStatus`、`asrDownloadModel`、`asrTranscribeAudio(fileName)`（只接受当前空间 audios 目录下的文件名）、`onAsrDownloadProgress`、`offAsrDownloadProgress` |
 | `export:file` | 敏感 | `saveExportedFile`、`printCardPdf`（走保存对话框导出 HTML / PDF） |
 
 补充说明：
