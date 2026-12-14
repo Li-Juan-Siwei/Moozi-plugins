@@ -203,17 +203,25 @@
   {
     "id": "map",
     "name": "地图",
-    "version": "1.0.1",
-    "description": "扫描照片 EXIF GPS 信息，在地图上聚类展示拍摄位置，支持日期筛选与照片预览。",
+    "version": "2.0.0",
+    "description": "扫描照片 EXIF GPS 信息，在地图上聚类展示拍摄位置，支持日期筛选、照片预览与标记/路线管理；地图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10\"/><path d=\"M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6\"/></svg>",
-    "entry": "index.js",
+    "entry": "main.js",
     "category": "module",
     "dependencies": [],
-    "permissions": [],
+    "permissions": [
+      "cards:read",
+      "cards:write",
+      "files:read",
+      "media:read",
+      "media:write"
+    ],
     "files": {
-      "index.js": "39a5fa696b7377454b04bef3456d48171193d0bbc0001ebb2b01d69abf01581c",
-      "manifest.json": "8d6705a3a7911ac8db83bbb578ae33ebb04525ed03c4185da7721bc5535d7628"
+      "main.js": "108a7ba574cab9a8f7f23fda6f4bd3197de44be28172618bd292e5c8b4e9c7fb",
+      "manifest.json": "534981bf077c75b9a8ff8628a9267ad9e78e2d98bc8df6c4bae9a3f0da4069cb",
+      "README.md": "b287a657692dbf699e7bc763fccb2d4c06536ab7c243145ba156207f76661faa",
+      "style.css": "5a4d6b8e2e14debde1c3fa895189e3790ec35548e2993aa2142e42a2ef464440"
     }
   },
   {
