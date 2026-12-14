@@ -893,7 +893,7 @@ window.registerGamePlugin({
 | `icon` | 否 | 16×16 SVG 字符串 |
 | `cardType` | 否 | 卡片 JSON 里实际存储的 `type` 值，默认等于上面的规范 id。仅用于**第一方插件沿用历史类型**（如 `drawing` / `map`，已有卡片与旧筛选配置不变）；不能占用内置类型，同一 `cardType` 只能被一个插件注册 |
 | `previewComponent` | 否 | 仓库卡面预览组件（Vue 组件，接收 `card` prop）；不提供时仓库显示「该卡片类型没有提供预览」只读兜底 |
-| `openComponent` | 否 | 卡片打开时的编辑器组件（宿主弹窗/页签里渲染，接收 `cardId` 与 `card` prop）；不提供时由宿主按类型决定打开方式（如打开插件模块） |
+| `openComponent` | 否 | 卡片打开时的编辑器组件（接收 `cardId` 与 `card` prop）。提供后宿主**自动**接入卡盒内嵌预览/编辑、通用卡片弹窗（仓库/搜索/标签视图点击）、主面板页签（`tab-plugin-card`）以及「在页签中打开 / 弹窗打开」菜单，无需在宿主里按卡型写适配代码；不提供时沿用旧约定（派发 `open-plugin-card` 事件，由插件自行打开，如切到自己的标题栏模块） |
 
 ```js
 import CounterPreview from "./CounterPreview.vue";
@@ -928,6 +928,7 @@ window.registerPluginCommand({
 - 注册本身不需要额外权限；创建/修改卡片需要 `cards:write`；`generateCardId` 是默认授权。
 - 卡片的数据形状由插件定义；宿主会原样保留 `plugin:` 类型的自定义字段（不会被内置类型白名单裁掉），但 `id/type/fileName/title/tags/createdAt/updatedAt` 仍由宿主维护。用 `cardType` 沿用历史类型（如 `drawing`）时，卡片仍存放在该历史类型的目录里。
 - 预览/打开组件运行在宿主渲染进程里，使用方法与其他插件组件相同；组件里可以用 `window.electronAPI`（按权限过滤）。保存成功后仓库列表会自动刷新（宿主派发 `plugin-cards-changed`）。
+- **自定义卡片自动接入契约**：`previewComponent` 负责仓库/卡盒列表的卡面；`openComponent` 负责完整编辑（卡盒右侧、弹窗、页签）。两者都提供后，卡片在仓库点击、搜索/标签视图点击、卡盒内嵌、卡盒/页签「在页签中打开 / 弹窗打开」、标题栏双击重命名（组件通过 `defineExpose({ rename(title) })` 可选实现）都由宿主自动走通用链路；插件不需要监听 `open-plugin-card`，宿主也不会为某个插件卡型单独写分支。只提供 `previewComponent` 时卡片可展示但不可打开；都不提供时显示「插件未启用 / 没有提供预览」兜底。
 - 插件停用/卸载时类型注销，卡片数据保留；分类/筛选里按「未知类型 → 附件」显示，重新启用后恢复。不要删除/迁移用户数据。第一方示例：`plugins-market/drawing` 与 `plugins-market/map` 用 `cardType` 沿用 `drawing` / `map` 历史类型，并提供 `previewComponent` / `openComponent`（绘图）或 `previewComponent` + `registerMapService`（地图）。
 - 首版限制：预览/打开组件均已开放；按卡型的搜索文本提取、插件卡片目录的文件监视器（外部同步写入需重启或重载界面后可见）尚未接入；搜索使用通用的标题 + `content` 纯文本索引。后续版本再扩展。
 - 内置类型不允许被插件占用（`cardType` 与内置类型冲突会被拒绝）；`drawing` / `map` 已从内置类型表移除，由各自的第一方插件认领。
