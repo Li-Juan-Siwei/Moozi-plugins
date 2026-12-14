@@ -590,6 +590,10 @@ handle.destroy();                   // 关闭弹层时调用，卸载内部编�
 - 停用插件时记得 `destroy()`（通常在弹层关闭/组件卸载时调用），否则监听器与编辑器实例会留在页面里。
 - 宿主版本较旧没有该 API 时做特性检测，给一个纯文本 `contenteditable` 兜底即可。
 
+### 5.9.1 完整卡片内嵌编辑器（仓库卡片直接显示与编辑）
+
+需要在插件面板里直接显示并编辑一张仓库卡片（笔记/日记）的完整正文（支持全部块类型、拖拽、斜杠菜单等）时，用 `window.MooziNoteEditor.mountNoteEditor(el, { cardId, card?, readonly?, onChange? })`。它挂载宿主完整 `EditorSelfManaged`，直接读写仓库卡片（自动保存/跨窗口同步），返回 `{ getContent, flushSave, destroy }`（卡片不存在时返回 `null`）。`card` 可传入插件侧卡片快照（宿主内存索引没有该卡时用于补齐）；组件卸载/关闭时调用 `destroy()` 会冲刷未保存修改。需要 `cards:read` / `cards:write` 权限。
+
 ### 5.10 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
