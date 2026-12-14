@@ -1,5 +1,5 @@
 (function() {
-	// src/md5.js
+	//#region src/md5.js
 	/**
 	* Minimal MD5（基于 blueimp-md5，MIT License）
 	* https://github.com/blueimp/JavaScript-MD5
@@ -37,9 +37,9 @@
 		let oldb;
 		let oldc;
 		let oldd;
-		let a = 0x67452301;
+		let a = 1732584193;
 		let b = -271733879;
-		let c = -0x67452302;
+		let c = -1732584194;
 		let d = 271733878;
 		for (i = 0; i < x.length; i += 16) {
 			olda = a;
@@ -49,21 +49,21 @@
 			a = md5ff(a, b, c, d, x[i], 7, -680876936);
 			d = md5ff(d, a, b, c, x[i + 1], 12, -389564586);
 			c = md5ff(c, d, a, b, x[i + 2], 17, 606105819);
-			b = md5ff(b, c, d, a, x[i + 3], 22, -0x3e423112);
-			a = md5ff(a, b, c, d, x[i + 4], 7, -0xa83f051);
-			d = md5ff(d, a, b, c, x[i + 5], 12, 0x4787c62a);
-			c = md5ff(c, d, a, b, x[i + 6], 17, -0x57cfb9ed);
+			b = md5ff(b, c, d, a, x[i + 3], 22, -1044525330);
+			a = md5ff(a, b, c, d, x[i + 4], 7, -176418897);
+			d = md5ff(d, a, b, c, x[i + 5], 12, 1200080426);
+			c = md5ff(c, d, a, b, x[i + 6], 17, -1473231341);
 			b = md5ff(b, c, d, a, x[i + 7], 22, -45705983);
-			a = md5ff(a, b, c, d, x[i + 8], 7, 0x698098d8);
-			d = md5ff(d, a, b, c, x[i + 9], 12, -0x74bb0851);
+			a = md5ff(a, b, c, d, x[i + 8], 7, 1770035416);
+			d = md5ff(d, a, b, c, x[i + 9], 12, -1958414417);
 			c = md5ff(c, d, a, b, x[i + 10], 17, -42063);
-			b = md5ff(b, c, d, a, x[i + 11], 22, -0x76a32842);
-			a = md5ff(a, b, c, d, x[i + 12], 7, 0x6b901122);
+			b = md5ff(b, c, d, a, x[i + 11], 22, -1990404162);
+			a = md5ff(a, b, c, d, x[i + 12], 7, 1804603682);
 			d = md5ff(d, a, b, c, x[i + 13], 12, -40341101);
-			c = md5ff(c, d, a, b, x[i + 14], 17, -0x5986bc72);
-			b = md5ff(b, c, d, a, x[i + 15], 22, 0x49b40821);
-			a = md5gg(a, b, c, d, x[i + 1], 5, -0x9e1da9e);
-			d = md5gg(d, a, b, c, x[i + 6], 9, -0x3fbf4cc0);
+			c = md5ff(c, d, a, b, x[i + 14], 17, -1502002290);
+			b = md5ff(b, c, d, a, x[i + 15], 22, 1236535329);
+			a = md5gg(a, b, c, d, x[i + 1], 5, -165796510);
+			d = md5gg(d, a, b, c, x[i + 6], 9, -1069501632);
 			c = md5gg(c, d, a, b, x[i + 11], 14, 643717713);
 			b = md5gg(b, c, d, a, x[i], 20, -373897302);
 			a = md5gg(a, b, c, d, x[i + 5], 5, -701558691);
@@ -71,21 +71,21 @@
 			c = md5gg(c, d, a, b, x[i + 15], 14, -660478335);
 			b = md5gg(b, c, d, a, x[i + 4], 20, -405537848);
 			a = md5gg(a, b, c, d, x[i + 9], 5, 568446438);
-			d = md5gg(d, a, b, c, x[i + 14], 9, -0x3cc8f82a);
-			c = md5gg(c, d, a, b, x[i + 3], 14, -0xb2af279);
-			b = md5gg(b, c, d, a, x[i + 8], 20, 0x455a14ed);
-			a = md5gg(a, b, c, d, x[i + 13], 5, -0x561c16fb);
+			d = md5gg(d, a, b, c, x[i + 14], 9, -1019803690);
+			c = md5gg(c, d, a, b, x[i + 3], 14, -187363961);
+			b = md5gg(b, c, d, a, x[i + 8], 20, 1163531501);
+			a = md5gg(a, b, c, d, x[i + 13], 5, -1444681467);
 			d = md5gg(d, a, b, c, x[i + 2], 9, -51403784);
-			c = md5gg(c, d, a, b, x[i + 7], 14, 0x676f02d9);
-			b = md5gg(b, c, d, a, x[i + 12], 20, -0x72d5b376);
+			c = md5gg(c, d, a, b, x[i + 7], 14, 1735328473);
+			b = md5gg(b, c, d, a, x[i + 12], 20, -1926607734);
 			a = md5hh(a, b, c, d, x[i + 5], 4, -378558);
-			d = md5hh(d, a, b, c, x[i + 8], 11, -0x788e097f);
-			c = md5hh(c, d, a, b, x[i + 11], 16, 0x6d9d6122);
+			d = md5hh(d, a, b, c, x[i + 8], 11, -2022574463);
+			c = md5hh(c, d, a, b, x[i + 11], 16, 1839030562);
 			b = md5hh(b, c, d, a, x[i + 14], 23, -35309556);
-			a = md5hh(a, b, c, d, x[i + 1], 4, -0x5b4115bc);
-			d = md5hh(d, a, b, c, x[i + 4], 11, 0x4bdecfa9);
-			c = md5hh(c, d, a, b, x[i + 7], 16, -0x944b4a0);
-			b = md5hh(b, c, d, a, x[i + 10], 23, -0x41404390);
+			a = md5hh(a, b, c, d, x[i + 1], 4, -1530992060);
+			d = md5hh(d, a, b, c, x[i + 4], 11, 1272893353);
+			c = md5hh(c, d, a, b, x[i + 7], 16, -155497632);
+			b = md5hh(b, c, d, a, x[i + 10], 23, -1094730640);
 			a = md5hh(a, b, c, d, x[i + 13], 4, 681279174);
 			d = md5hh(d, a, b, c, x[i], 11, -358537222);
 			c = md5hh(c, d, a, b, x[i + 3], 16, -722521979);
@@ -94,20 +94,20 @@
 			d = md5hh(d, a, b, c, x[i + 12], 11, -421815835);
 			c = md5hh(c, d, a, b, x[i + 15], 16, 530742520);
 			b = md5hh(b, c, d, a, x[i + 2], 23, -995338651);
-			a = md5ii(a, b, c, d, x[i], 6, -0xbd6ddbc);
-			d = md5ii(d, a, b, c, x[i + 7], 10, 0x432aff97);
-			c = md5ii(c, d, a, b, x[i + 14], 15, -0x546bdc59);
+			a = md5ii(a, b, c, d, x[i], 6, -198630844);
+			d = md5ii(d, a, b, c, x[i + 7], 10, 1126891415);
+			c = md5ii(c, d, a, b, x[i + 14], 15, -1416354905);
 			b = md5ii(b, c, d, a, x[i + 5], 21, -57434055);
-			a = md5ii(a, b, c, d, x[i + 12], 6, 0x655b59c3);
-			d = md5ii(d, a, b, c, x[i + 3], 10, -0x70f3336e);
+			a = md5ii(a, b, c, d, x[i + 12], 6, 1700485571);
+			d = md5ii(d, a, b, c, x[i + 3], 10, -1894986606);
 			c = md5ii(c, d, a, b, x[i + 10], 15, -1051523);
-			b = md5ii(b, c, d, a, x[i + 1], 21, -0x7a7ba22f);
-			a = md5ii(a, b, c, d, x[i + 8], 6, 0x6fa87e4f);
+			b = md5ii(b, c, d, a, x[i + 1], 21, -2054922799);
+			a = md5ii(a, b, c, d, x[i + 8], 6, 1873313359);
 			d = md5ii(d, a, b, c, x[i + 15], 10, -30611744);
-			c = md5ii(c, d, a, b, x[i + 6], 15, -0x5cfebcec);
-			b = md5ii(b, c, d, a, x[i + 13], 21, 0x4e0811a1);
-			a = md5ii(a, b, c, d, x[i + 4], 6, -0x8ac817e);
-			d = md5ii(d, a, b, c, x[i + 11], 10, -0x42c50dcb);
+			c = md5ii(c, d, a, b, x[i + 6], 15, -1560198380);
+			b = md5ii(b, c, d, a, x[i + 13], 21, 1309151649);
+			a = md5ii(a, b, c, d, x[i + 4], 6, -145523070);
+			d = md5ii(d, a, b, c, x[i + 11], 10, -1120210379);
 			c = md5ii(c, d, a, b, x[i + 2], 15, 718787259);
 			b = md5ii(b, c, d, a, x[i + 9], 21, -343485551);
 			a = safeAdd(a, olda);
@@ -151,7 +151,8 @@
 	function md5(str) {
 		return rstr2hex(binl2rstr(binlMD5(rstr2binl(str2rstrUTF8(str)), str.length * 8)));
 	}
-	// src/api.js
+	//#endregion
+	//#region src/api.js
 	var API_KEY_URL = "https://weread.qq.com/r/weread-skills";
 	var GATEWAY_URL = "https://i.weread.qq.com/api/agent/gateway";
 	var SKILL_VERSION = "1.0.6";
@@ -481,7 +482,8 @@
 		const chapters = (Array.isArray(chapterInfo?.chapters) && chapterInfo.chapters.length ? chapterInfo.chapters : bookmark.chapters) || [];
 		return buildNotes(bookId, bookmark.book, chapters, bookmark.updated || [], reviews);
 	}
-	// src/model.js
+	//#endregion
+	//#region src/model.js
 	/** 微信读书笔记 → Markdown / ProseMirror JSON 的纯函数，便于单测。 */
 	var textNode = (text) => ({
 		type: "text",
@@ -587,7 +589,8 @@
 		const date = new Date(timestamp);
 		return `${date.getMonth() + 1} 月 ${date.getDate()} 日同步`;
 	}
-	// src/store.js
+	//#endregion
+	//#region src/store.js
 	var API_KEY_STORAGE = "moozi:weread:apiKey";
 	var SHELF_TYPE = "shelf";
 	var NOTES_TYPE = "notes";
@@ -795,6 +798,9 @@
 			state.connection = "valid";
 			state.connectionError = "";
 			await saveModule(SHELF_TYPE, shelf);
+			try {
+				window.dispatchEvent(new CustomEvent("plugin-book-sources-changed", { detail: { id: "weread" } }));
+			} catch {}
 			setSyncMessage(`已同步 ${shelf.books.length} 本书`);
 			return true;
 		} catch (error) {
@@ -886,7 +892,7 @@
 			} catch {}
 			const now = Date.now();
 			const title = `${book.title || "微信读书"} - 微信读书笔记`;
-			const tags = Array.from(/* @__PURE__ */ new Set([
+			const tags = Array.from(new Set([
 				...(existing?.tags || []).map(tagName).filter(Boolean),
 				"微信读书",
 				"读书笔记"
@@ -1013,13 +1019,15 @@
 			API_KEY_URL
 		};
 	}
-	// \0plugin-vue:export-helper
+	//#endregion
+	//#region \0plugin-vue:export-helper
 	var _plugin_vue_export_helper_default = (sfc, props) => {
 		const target = sfc.__vccOpts || sfc;
 		for (const [key, val] of props) target[key] = val;
 		return target;
 	};
-	// src/WeReadBookDetail.vue
+	//#endregion
+	//#region src/WeReadBookDetail.vue
 	var _hoisted_1$3 = { class: "wr-detail" };
 	var _hoisted_2$3 = {
 		key: 0,
@@ -1075,7 +1083,7 @@
 		class: "wr-empty"
 	};
 	var _hoisted_25 = ["disabled"];
-	var WeReadBookDetail_default = /*#__PURE__*/ _plugin_vue_export_helper_default({
+	var WeReadBookDetail_default = /* @__PURE__ */ _plugin_vue_export_helper_default({
 		__name: "WeReadBookDetail",
 		props: {
 			showBack: {
@@ -1206,7 +1214,8 @@
 			};
 		}
 	}, [["__scopeId", "data-v-544f4f5d"]]);
-	// src/WeReadShelf.vue
+	//#endregion
+	//#region src/WeReadShelf.vue
 	var _hoisted_1$2 = { class: "wr-shelf" };
 	var _hoisted_2$2 = { class: "wr-tools" };
 	var _hoisted_3$2 = {
@@ -1233,7 +1242,7 @@
 	var _hoisted_15$2 = { key: 0 };
 	var _hoisted_16$1 = { key: 1 };
 	var _hoisted_17$1 = { class: "wr-progress" };
-	var WeReadShelf_default = /*#__PURE__*/ _plugin_vue_export_helper_default({
+	var WeReadShelf_default = /* @__PURE__ */ _plugin_vue_export_helper_default({
 		__name: "WeReadShelf",
 		setup(__props) {
 			const store = useWeReadStore();
@@ -1290,7 +1299,8 @@
 			};
 		}
 	}, [["__scopeId", "data-v-b3c0e6bd"]]);
-	// src/WeReadPanel.vue
+	//#endregion
+	//#region src/WeReadPanel.vue
 	var _hoisted_1$1 = {
 		key: 0,
 		class: "wr-center"
@@ -1346,7 +1356,7 @@
 		key: 1,
 		class: "wr-body wr-single"
 	};
-	var WeReadPanel_default = /*#__PURE__*/ _plugin_vue_export_helper_default({
+	var WeReadPanel_default = /* @__PURE__ */ _plugin_vue_export_helper_default({
 		__name: "WeReadPanel",
 		props: { mode: {
 			type: String,
@@ -1372,7 +1382,7 @@
 				activated = true;
 				await store.load();
 				const ok = await store.ensureConnection();
-				const stale = !state.lastSyncedAt || Date.now() - Number(state.lastSyncedAt) > 18e5;
+				const stale = !state.lastSyncedAt || Date.now() - Number(state.lastSyncedAt) > 1800 * 1e3;
 				if (ok && stale && !state.syncing) store.sync();
 			}
 			async function connect() {
@@ -1460,7 +1470,8 @@
 			};
 		}
 	}, [["__scopeId", "data-v-a3346abe"]]);
-	// src/location.js
+	//#endregion
+	//#region src/location.js
 	var STORAGE_KEY = "moozi:weread:location";
 	var LOCATION_OPTIONS = [
 		{
@@ -1503,7 +1514,8 @@
 		window.dispatchEvent(new CustomEvent("weread:location-changed", { detail: { location } }));
 		return location;
 	}
-	// src/WeReadSettings.vue
+	//#endregion
+	//#region src/WeReadSettings.vue
 	var _hoisted_1 = { class: "wr-settings" };
 	var _hoisted_2 = { class: "wr-settings-head" };
 	var _hoisted_3 = { class: "wr-settings-sub" };
@@ -1532,7 +1544,7 @@
 		"onChange"
 	];
 	var _hoisted_15 = { class: "wr-settings-foot" };
-	var WeReadSettings_default = /*#__PURE__*/ _plugin_vue_export_helper_default({
+	var WeReadSettings_default = /* @__PURE__ */ _plugin_vue_export_helper_default({
 		__name: "WeReadSettings",
 		setup(__props) {
 			const store = useWeReadStore();
@@ -1673,9 +1685,27 @@
 			};
 		}
 	}, [["__scopeId", "data-v-edae6070"]]);
-	// src/main.js
+	//#endregion
+	//#region src/main.js
 	var ICON = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>";
 	var store = useWeReadStore();
+	if (typeof window.registerBookSource === "function") window.registerBookSource({
+		id: "weread",
+		label: "微信读书",
+		listBooks: async () => {
+			await store.load();
+			if (!store.state.apiKey) return [];
+			return store.state.books.map((book) => ({
+				id: book.id,
+				title: book.title,
+				author: book.author,
+				cover: book.cover,
+				webUrl: book.webUrl,
+				progress: book.progress,
+				status: book.status
+			}));
+		}
+	});
 	var MODULES = {
 		titleBar: {
 			key: "weread",
@@ -1735,4 +1765,5 @@
 		store.cleanup();
 	});
 	console.log(`[WeRead] 插件已注册（${currentLocation}）`);
+	//#endregion
 })();

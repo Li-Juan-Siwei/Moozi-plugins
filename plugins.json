@@ -2,7 +2,7 @@
   {
     "id": "bullet-threading",
     "name": "列表穿线",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "为编辑器嵌套列表绘制树状穿线：从父项标记向下延伸竖线并以圆角弯头连接到每个子项，支持全部四种列表类型，颜色粗细跟随缩进参考线设置。作为后台增强模块运行，安装启用后自动生效。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M3.5 1.5v13\"/><path d=\"M3.5 4.5q0 2.5 2.5 2.5H9\"/><path d=\"M3.5 9q0 2.5 2.5 2.5H9\"/><circle cx=\"10.5\" cy=\"7\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.5\" cy=\"11.5\" r=\"1.3\" fill=\"currentColor\" stroke=\"none\"/></svg>",
@@ -11,9 +11,10 @@
     "dependencies": [],
     "permissions": [],
     "files": {
-      "main.js": "74ea4206b843940c22c73fff373c2489bd337118530b749dea1ce87d7306bc8a",
-      "manifest.json": "ce4ae1aa5e69d360ae9dd721f539537adeb350a7e269c90ea1e8c1c7eacd2f03",
-      "style.css": "33d8fe351c864ba06f8f57591cea4fba910b1f6335def87af657d08514b3b2f1"
+      "main.js": "98e4e156a7576abd0513d45bf0d6ab44a728cd3b3d5be1294ac9616b168a9e21",
+      "manifest.json": "79493d2f282585032bbfa29fdf43f8ce67f549ff1e58e4fc2092eb01c17fe8a6",
+      "README.md": "272269e08da6afdca4b134cd59dec3dced8662f162804755def4eb468aeec4eb",
+      "style.css": "866a7a757529a9cf00d0f2a3ff1fc711cf8817deff62fd5ed76bc1a8f265372d"
     }
   },
   {
@@ -75,8 +76,8 @@
   {
     "id": "drawing",
     "name": "绘图",
-    "version": "2.0.0",
-    "description": "绘图模块：Excalidraw、Draw.io、Mermaid、D2、D3、Graphviz、PlantUML、TikZ 八种画板；绘图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
+    "version": "2.2.0",
+    "description": "绘图模块：Excalidraw、Draw.io、Mermaid（支持 Mermaid/Pele 双渲染引擎）、D2、D3、Graphviz、PlantUML、TikZ 八个画板；绘图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
@@ -89,10 +90,10 @@
       "diagram:render"
     ],
     "files": {
-      "main.js": "718486446fd528ed0e08d4e9def9fb399c5fc772d6b18d3590f143e11596a36e",
-      "manifest.json": "857d3bdfe29656e3037aae695edc3b7dfe1e904e6724e8e23d3e83944bf3dce2",
-      "README.md": "48b97c3398bd247451fd70fb312fce2e9317e2cdbfd9d4574f32f367674e4a34",
-      "style.css": "b6407b6adb91755b2d0b8d641bffb30318f46fb5186647c85417ea35cada24e9"
+      "main.js": "922c21ce4b812445333ef5f4ef3abda9f40feda640df5501468081548327e360",
+      "manifest.json": "3656a32e4baa33c3d93a0fb0a1263cd8740e7c3218b0c6f5ad98d16f282c6628",
+      "README.md": "feada4968cee7b0c4820078a2c22c3b37a1ab28a65ad8913e023a920d2a5eb49",
+      "style.css": "0ec20d0fc3d18af5b88b1ffb3525e658194ea467337addb0940ce8f472f26689"
     }
   },
   {
@@ -412,8 +413,8 @@
   {
     "id": "weread",
     "name": "微信读书",
-    "version": "0.1.1",
-    "description": "同步微信读书书架、划线与想法，可在标题栏或右侧栏打开，并可一键导入为笔记卡片。安装后可在模块自定义显示中启用。",
+    "version": "0.1.2",
+    "description": "同步微信读书书架、划线与想法，可在标题栏或右侧栏打开，并向书架插件提供「微信读书」书籍来源；也可一键导入为笔记卡片。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
@@ -426,9 +427,9 @@
       "cards:write"
     ],
     "files": {
-      "main.js": "f425e8485926cb72d57df6b0bd4855fdde6aeed48b47b04ce76a25f259570e27",
-      "manifest.json": "511c301a9f753a05eb50758e44e1b142843e7be70f50d35bc6f2e97e9269e36e",
-      "README.md": "761d7f9f665e1040451ed40a7335bf31e42b9342cb77c3cad6d4f3275b1ca8b9",
+      "main.js": "946448da21d6308f7e4a4fecb0f783c22fef7477e07f5f65217af4bb3fb9d297",
+      "manifest.json": "88b77aaa559c03db7e55087687c8ee5b9c5baf9613fc1f31b88e0e7f4d12d894",
+      "README.md": "a111c6aa886ddfaa9ba1143783436b1f8b07269f1c28ee264b50aa7b275adb17",
       "style.css": "88b3976dcebf0f77afaa5d855aaf7c1be8f064bbdddb290d962e9ce7d696bb58"
     }
   },

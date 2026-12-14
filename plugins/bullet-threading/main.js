@@ -6,11 +6,17 @@
    * 原理：纯 CSS 增强——复用内置缩进参考线（.indent-line）作竖向轨道，
    * 用 gutter::before 补画圆角弯头连接子项标记；不写入文档正文，
    * 停用插件（宿主移除 style.css）即恢复原样。
+   * hover 模式的「聚焦链」类名（.bt-focus）由宿主 listThreadFocus 扩展经
+   * ProseMirror decoration 管道打/摘，本插件不触碰编辑器 DOM（旧实现
+   * selectionchange + classList 会让 PM 把列表项整块重建：划选高亮闪烁、
+   * 拖拽手柄菜单失效）；旧版宿主无该扩展时聚焦链不生效、仅悬停路径可用，
+   * 属优雅降级。
    * 显示模式经「设置 → 插件 → 已下载 → 设置」调整，
    * 存储走插件隔离存储（plugin/bullet-threading/settings）。
    */
   const PLUGIN_ID = 'bullet-threading';
   const SETTINGS_EVENT = 'bullet-threading:settings-changed';
+  const MODE_APPLIED_EVENT = 'bullet-threading:mode-applied';
   const DEFAULTS = { mode: 'hover' };
 
   const { h, ref, onMounted } = window.Vue;
@@ -24,10 +30,13 @@
   }
 
   // 规则全部由 style.css 按属性选择器决定，这里只负责把模式写到文档根；
-  // 属性缺失时 style.css 全部规则不生效（等于关闭）
+  // 属性缺失时 style.css 全部规则不生效（等于关闭）。
+  // 写完后广播 mode-applied：宿主 listThreadFocus 扩展监听该事件重算聚焦链装饰
+  //（模式切换本身不产生编辑器事务，不重算则聚焦链要等下一次光标移动才更新）
   function applySettings(settings) {
     const s = normalizeSettings(settings);
     document.documentElement.setAttribute('data-bt-mode', s.mode);
+    window.dispatchEvent(new CustomEvent(MODE_APPLIED_EVENT));
   }
 
   // 先用默认值立即生效，避免等待 IPC 期间没有连线
@@ -45,51 +54,11 @@
   // 设置面板保存后广播，主逻辑即时重载（两个组件同窗口，经 window 事件通信）
   window.addEventListener(SETTINGS_EVENT, loadAndApply);
 
-  // ===== 光标链路跟踪（hover 模式的「聚焦」路径） =====
-  // contenteditable 中 DOM focus 只落在 .ProseMirror 根元素上，列表项是其后代而非祖先，
-  // CSS :focus-within 永远匹配不到列表项——必须经 selectionchange 手动给光标所在
-  // 列表项及其各级祖先打 .bt-focus 类（类名只被 hover 模式的 CSS 消费，常驻模式无副作用）。
-  let caretChain = [];
-  let caretScheduled = false;
-
-  function updateCaretChain() {
-    caretScheduled = false;
-    const sel = window.getSelection();
-    const anchor = sel && sel.anchorNode;
-    let el = anchor ? (anchor.nodeType === 1 ? anchor : anchor.parentElement) : null;
-    let item = null;
-    if (el) {
-      const pm = el.closest('.ProseMirror');
-      if (pm) {
-        const cand = el.closest('.flat-list-item');
-        if (cand && pm.contains(cand)) item = cand;
-      }
-    }
-    const chain = [];
-    while (item) {
-      chain.push(item);
-      item = item.parentElement ? item.parentElement.closest('.flat-list-item') : null;
-    }
-    // 链没变就不碰 DOM，避免 selectionchange 高频抖动
-    if (chain.length === caretChain.length && chain.every((c, i) => c === caretChain[i])) return;
-    caretChain.forEach((c) => c.classList.remove('bt-focus'));
-    chain.forEach((c) => c.classList.add('bt-focus'));
-    caretChain = chain;
-  }
-
-  // 用 setTimeout 而不是 requestAnimationFrame 合并抖动：
-  // rAF 依赖帧产出，静态/隐藏窗口下可能长时间不触发（类名更新被饿死）
-  document.addEventListener('selectionchange', () => {
-    if (caretScheduled) return;
-    caretScheduled = true;
-    setTimeout(updateCaretChain, 0);
-  });
-
   // ===== 设置面板（在设置弹窗的插件弹层中渲染） =====
 
   const MODE_OPTIONS = [
-    { key: 'always', label: '常驻显示', desc: '所有嵌套列表的穿线始终可见' },
-    { key: 'hover', label: '悬停或聚焦时显示', desc: '平时隐藏，鼠标悬停或光标进入列表项时淡出其所在链路' }
+    { key: 'hover', label: '悬停或选中时显示', desc: '只有鼠标悬停或光标进入的列表块（含其整个子树）显示穿线，其余区域不显示任何连线' },
+    { key: 'always', label: '常驻显示', desc: '所有嵌套列表的穿线弯头始终可见；缩进参考线保持编辑器原生形态，不受插件影响' }
   ];
 
   const BulletThreadingSettings = {

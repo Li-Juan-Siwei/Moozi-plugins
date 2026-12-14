@@ -2,9 +2,13 @@
  * 为编辑器嵌套列表绘制树状连接线：
  *   1. 复用内置 .indent-line 作为每层的竖向轨道（颜色/粗细/线型全部跟随
  *      「设置 → 编辑器 → 缩进参考线」注入的 --indent-guide-* 变量）；
- *   2. 在每个嵌套列表项的 gutter 上用 ::before 补画圆角弯头（└ 形），
+ *   2. 在每个嵌套列表项的 gutter 上用 ::before 补画水平段 + 圆角上挑，
  *      从父级轨道水平连到本项标记（圆点/序号/复选框/三角）中心；
- *   3. 隐藏无子级列表项的短截线（:not(.has-children)），让线只服务于"连接"。
+ *      竖向不重复绘制——绝对定位伪元素与 flex 轨道的 1px 竖线走不同
+ *      像素对齐管线，平行重绘会在半像素边界错开成双线，竖线只由轨道画；
+ *   3. 不碰缩进参考线：.indent-line 的显隐/透明度/颜色完全归 editor.css 与
+ *      编辑器设置管，插件在任何模式下都不改写；插件唯一的可视化是
+ *      gutter::before 弯头（hover 模式仅激活路径淡入，always 模式常驻）。
  *
  * 几何依据（editor.css，勿随意改动，改动需同步本文件）：
  *   - gutter 宽 24px，标记水平居中 → 标记中心 = gutter 左缘 + 12px；
@@ -19,22 +23,38 @@
  * 属性缺失（脚本未运行）时本文件全部规则不生效，等于插件关闭。
  */
 
-/* ---------- 弯头基础几何（所有直接嵌套项共用，深度 ≥2） ---------- */
+/* ---------- 弯头基础几何（所有直接嵌套项共用，深度 ≥2） ----------
+ * 弯头只画水平段（底边框）+ 左端上挑的圆角；竖向段完全不画，由父级轨道
+ * （.indent-line）贯穿提供。原因：轨道是 flex 内联元素、弯头是绝对定位
+ * 伪元素，两条 1px 竖线走不同的像素对齐管线——gutter 中心落在整数像素
+ * 时重合，落在半像素时错开 0.5~1px，重叠区呈现"双线/台阶"（实测深度 2
+ * 重合、深度 3 错开）。改成 T 形汇合后交界处不再有两条平行线，亚像素
+ * 抖动不可见。
+ * 几何（editor.css，勿随意改动，改动需同步本文件）：
+ *   - gutter 宽 24px，标记水平居中 → 标记中心 = gutter 左缘 + 12px；
+ *   - 子项缩进 margin-left: calc(var(--list-indent, 28px) - 28px)，
+ *     即子项左缘距父项左缘恰为 var(--list-indent)；
+ *   - 父级轨道在父 gutter 内居中（宽 0 + border-left），相对子 gutter 左缘的
+ *     横坐标 = 12px - var(--list-indent)。
+ *   - 因此弯头只匹配直接嵌套（.flat-list-item > .flat-list-content > .flat-list-item）；
+ *     跨引用块/提示块/多栏的间接嵌套偏移不同，不画弯头（该层仅剩轨道，干净降级）。
+ *   - 轨道底部裁剪 0.5em（clip-path），末端始终低于子项首行标记中心
+ *     （子项高度 ≥ 标记行 1.8em > 0.95em + 0.5em），水平段与轨道必然相交。 */
 html[data-bt-mode] .editor-content .ProseMirror :where(.flat-list-item > .flat-list-content > .flat-list-item) > .list-gutter::before {
   content: "";
   position: absolute;
   pointer-events: none;
-  /* 左缘与父级轨道重合：轨道中心 = 12px - I，轨道宽 --btw → 左缘 = 中心 - 宽/2 */
+  /* 水平段左缘对齐父级轨道左缘：轨道中心 = 12px - I，轨道宽 --btw → 左缘 = 中心 - 宽/2 */
   left: calc(12px - var(--list-indent, 28px) - var(--btw, 1px) / 2);
   top: 0;
-  /* 右缘抵到本 gutter 中心（标记中心 x=12px）：宽 = I + 轨道宽/2（border-box 含左边框） */
+  /* 右缘抵到本 gutter 中心（标记中心 x=12px）：宽 = I + 轨道宽/2（border-box 含左边框占位） */
   width: calc(var(--list-indent, 28px) + var(--btw, 1px) / 2);
   /* 下边框纵坐标 = 标记中心 + 线宽/2（线中心对准标记中心） */
   height: calc(var(--bt-my, 0.9em) + var(--btw, 1px) / 2);
-  border-left: var(--btw, 1px) var(--indent-guide-style, solid)
-    var(--indent-guide-color, var(--border-color, rgba(200, 200, 200, 0.5)));
+  /* 只留底边框：竖向由父级轨道贯穿，此处 T 形汇合，不做第二条平行竖线 */
   border-bottom: var(--btw, 1px) var(--indent-guide-style, solid)
     var(--indent-guide-color, var(--border-color, rgba(200, 200, 200, 0.5)));
+  /* 左端圆角上挑接入轨道：轨道中心距盒左缘 --btw/2，正好落在弧线扫掠范围内 */
   border-bottom-left-radius: 7px;
 }
 
@@ -116,13 +136,10 @@ html[data-bt-mode] .editor-content .ProseMirror :where(.flat-list-item > .flat-l
   );
 }
 
-/* ---------- 隐藏无子级项的短截线：穿线模式下竖线只用于连接父项与子项 ---------- */
-html[data-bt-mode] .editor-content .ProseMirror .flat-list-item:not(.has-children) > .list-gutter > .indent-line {
-  display: none;
-}
-/* 穿线依赖轨道线：用户在设置里"隐藏缩进参考线"时仍保留有子级项的轨道，否则穿线残缺 */
-html[data-bt-mode] .hide-indent-guides .editor-content .ProseMirror .flat-list-item.has-children > .list-gutter > .indent-line {
-  display: block;
+/* ---------- 全局隐藏参考线时：弯头失去竖向轨道，一并收起 ----------
+ * 只影响插件自己的弯头，不碰参考线本身 */
+html[data-bt-mode] .hide-indent-guides .editor-content .ProseMirror .flat-list-item > .list-gutter::before {
+  content: none;
 }
 
 /* ---------- 浮动块（float-block）里 gutter 被隐藏/浮动化，几何不成立，禁用弯头 ---------- */
@@ -139,25 +156,21 @@ html[data-bt-mode] .editor-content .ProseMirror .flat-list-item.flat-list-item.f
 }
 html[data-bt-mode] .editor-content .ProseMirror .flat-list-item:has(> .list-gutter > .indent-line:hover) > .flat-list-content > .flat-list-item > .list-gutter::before {
   border-color: rgba(255, 0, 0, 0.3);
-  border-left-width: calc(var(--btw, 1px) + 1px);
+  /* 弯头只剩底边框，同步加粗底边即可（无左侧竖边可再加粗） */
   border-bottom-width: calc(var(--btw, 1px) + 1px);
 }
 
-/* ---------- 显示模式：hover = 仅悬停/光标进入时显示（opacity 渐变） ----------
- * 「聚焦」由 main.js 的 selectionchange 跟踪打上 .bt-focus 类实现：
- * contenteditable 的 focus 只在 .ProseMirror 根上，:focus-within 匹配不到列表项。 */
-html[data-bt-mode="hover"] .editor-content .ProseMirror .flat-list-item > .list-gutter > .indent-line,
+/* ---------- 显示模式：hover = 仅激活路径上的弯头淡入 ----------
+ * 激活路径 = 悬停项（:hover）、聚焦链项（.bt-focus，光标所在项及各级祖先）、
+ * 选中块（.bt-select，NodeSelection 选中的列表项）——即"那个块前面每个层级
+ * 的弯头"。只门控插件自己的 ::before 弯头：缩进参考线（.indent-line）的
+ * 显隐/透明度完全归 editor.css 与编辑器设置管，本文件在任何模式下都不改写。
+ * always 模式无本节规则：弯头常驻叠加（参考线保持原生形态）。 */
 html[data-bt-mode="hover"] .editor-content .ProseMirror .flat-list-item > .list-gutter::before {
   opacity: 0;
   transition: opacity 0.15s ease;
 }
-/* 悬停项 / 聚焦链项：自身轨道与弯头显示 */
-html[data-bt-mode="hover"] .editor-content .ProseMirror .flat-list-item:is(:hover, .bt-focus) > .list-gutter > .indent-line,
-html[data-bt-mode="hover"] .editor-content .ProseMirror .flat-list-item:is(:hover, .bt-focus) > .list-gutter::before {
-  opacity: 1;
-}
-/* 聚焦链项的直下子项（光标所在兄弟链）的弯头一并显示，构成完整分支 */
-html[data-bt-mode="hover"] .editor-content .ProseMirror .flat-list-item.bt-focus > .flat-list-content > .flat-list-item > .list-gutter::before {
+html[data-bt-mode="hover"] .editor-content .ProseMirror .flat-list-item:is(:hover, .bt-focus, .bt-select) > .list-gutter::before {
   opacity: 1;
 }
 
