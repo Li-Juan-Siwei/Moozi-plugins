@@ -825,7 +825,7 @@ window.registerPluginModule({
 | `window.registerPluginCommand(config)` | 注册 Ctrl+K 命令 |
 | `window.unregisterPluginCommand(key)` | 注销命令 |
 | `window.registerCardType(config)` | 注册自定义卡片类型（见 8.5） |
-| `window.registerMapService(service)` | 注册地图数据服务（见 8.6）：仓库「挂到地图」、标注卡定位、位置补全经它取数 |
+| `window.registerMapService(service)` | 注册地图数据服务：存量地图标注卡定位、卡片信息位置补全经它取数（新标记不再绑定地图标注卡） |
 | `window.registerAttachmentPreviewer(config)` | 注册附件预览器（见 5.8）：附件卡片按扩展名交给插件组件渲染 |
 | `window.getContentViewItems({ type, tag?, cardId? })` | 内容视图数据源（需 `cards:read`）：返回标签 / 卡盒 / 全部书籍的归一化 items（含 `coverUrl`），见 8.6 |
 | `window.registerPluginCleanup(fn)` | 登记停用/卸载/热重载时执行的清理函数（新宿主提供，建议特性检测） |
@@ -955,6 +955,7 @@ const result = await window.getContentViewItems({ type: "tag", tag: "科幻" });
 | 事件 | 方向 | 说明 |
 | --- | --- | --- |
 | `open-card-in-tab` | 插件派发 | `detail = { cardId }`，宿主按卡片类型在页签中打开 |
+| `open-note-card-modal` | 插件派发 | `detail = { cardId, card? }`，在全局卡片弹窗中打开指定笔记卡片（宿主会把卡片回源并补进仓库内存索引，如地图插件双击标记） |
 | `open-book-in-modal` | 插件派发 | `detail = { cardId }` 打开仓库书籍弹窗；`detail = { card }` 打开临时卡片（素材库/本地 PDF，`card.media.url` 可为 `app://` 或 `blob:`）；`detail = { url, title }` 打开内嵌浏览器弹窗（微信读书等） |
 | `open-book-meta-dialog` | 插件派发 | `detail = { cardId? }`；不带 `cardId` 为新建书目卡片，带则为编辑。宿主打开现有的书目弹窗（ISBN / 豆瓣查询、封面、保存），保存后派发 `warehouse-cards-updated`。`detail = { record: true, requestId, editing?, title?, book? }` 为**记录模式**：只打开表单、不创建卡片，保存后宿主派发 `book-meta-record-saved`（`{ requestId, title, book, mode }`），供书架这类插件保存为插件自己的书目记录 |
 | `warehouse-cards-updated` | 宿主派发 | 卡片新增/修改后通知插件刷新；也可用 `events` 权限的 `onWarehouseCardsUpdated` |
