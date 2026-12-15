@@ -829,7 +829,7 @@ window.registerPluginModule({
 | `window.registerPluginCommand(config)` | 注册 Ctrl+K 命令 |
 | `window.unregisterPluginCommand(key)` | 注销命令 |
 | `window.registerCardType(config)` | 注册自定义卡片类型（见 8.5） |
-| `window.registerMapService(service)` | 注册地图数据服务：存量地图标注卡定位、卡片信息位置补全经它取数（新标记不再绑定地图标注卡） |
+| `window.registerMapService(service)` | 注册地图数据服务：卡片信息位置补全经它取数 |
 | `window.registerAttachmentPreviewer(config)` | 注册附件预览器（见 5.8）：附件卡片按扩展名交给插件组件渲染 |
 | `window.getContentViewItems({ type, tag?, cardId? })` | 内容视图数据源（需 `cards:read`）：返回标签 / 卡盒 / 全部书籍的归一化 items（含 `coverUrl`），见 8.6 |
 | `window.registerPluginCleanup(fn)` | 登记停用/卸载/热重载时执行的清理函数（新宿主提供，建议特性检测） |
