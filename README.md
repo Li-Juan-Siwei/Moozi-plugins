@@ -61,8 +61,8 @@ node ../../plugins-repo/templates/dev-sync.js
 ```json
 [
   {
-    "id": "hello-world",
-    "name": "Hello World",
+    "id": "heading-numbers",
+    "name": "标题序号",
     "version": "1.0.0",
     "description": "……",
     "author": "Moozi Team",
