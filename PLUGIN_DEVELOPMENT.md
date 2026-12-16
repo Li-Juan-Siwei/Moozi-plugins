@@ -1034,6 +1034,7 @@ const books = await window.listBookSourceBooks("weread");
 | `storage:shared` | 敏感 | `saveSharedAsset(name, dataUrl)`、`loadSharedAsset(name)`、`deleteSharedAsset(name)`、`listSharedAssets()` |
 | `websocket` | 高危 | `pluginWsConnect`、`pluginWsSend`、`pluginWsClose`、`onPluginWsEvent` |
 | `openExternal` | 安全 | `openExternal` |
+| `fonts:list` | 安全 | `listSystemFonts`（枚举本机系统字体，返回 `{ success, fonts: [{ css, label }] }`，非 Windows 返回失败） |
 | `ai` | 敏感 | `chatWithAI`、`chatWithAIStream`、`onAIStreamResponse`、`offAIStreamResponse`、`testAIConnection`、`loadAIConfig` |
 | `memoria` | 敏感 | `memoriaLoadItems`、`memoriaSaveItem`、`memoriaDeleteItem`、`memoriaLoadTagGroups`、`memoriaCreateTagGroup`、`memoriaDeleteTagGroup`、`memoriaRenameTagGroup`、`memoriaCreateTag`、`memoriaDeleteTag`、`memoriaRenameTag`、`memoriaMoveTag`、`onMemoriaItemsChanged`、`offMemoriaItemsChanged` |
 | `uiState` | 安全 | `loadUIState`、`reloadUIState`、`saveUIState`、`updateUIState`、`batchUpdateUIState`、`getUIStateValue` |
