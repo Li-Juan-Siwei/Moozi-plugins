@@ -118,7 +118,7 @@
   {
     "id": "flashcards",
     "name": "闪卡",
-    "version": "1.5.1",
+    "version": "1.5.2",
     "description": "间隔重复记忆卡片（SM-2 / FSRS 算法），支持挖空与反向卡、子牌组与标签分组、笔记导入同步与冲突处理、最近删除恢复、学习步骤、暂停/撤销、复习日志与统计、导入导出。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.4\" y=\"2.4\" width=\"11.2\" height=\"11.2\" rx=\"1.7\"/><path d=\"M4.6 10.8c1.1 0 1.2-5.2 2.4-5.2s1.3 3.1 2.4 3.1 1.1-1.7 2.4-1.7\" stroke-width=\"1.1\"/></svg>",
@@ -130,10 +130,10 @@
       "export:file"
     ],
     "files": {
-      "main.js": "8e51e750e3fae59db0246a21cd66dba0c4a20109faaaea723780e780bd0a44b1",
-      "manifest.json": "e0655c131dbc85360fc41e7d67469911a12725633adc1e3741218b46d5b2124d",
+      "main.js": "617915683c771c10c0f0700c38dd87cce5fad22d57cb763f24d39f178a440ef9",
+      "manifest.json": "884a5e71a28dcce6818c076541f88a386c26cd1f339ff582e78fda8c9101e904",
       "README.md": "ff145064235488aba0a4e1a142c4fc5225fef24c97457b869c2e7568ff98eaf0",
-      "style.css": "279d8cc062a1df84cd63dbf9b02513bbb8e620221c6fde148d909bfba30572a4"
+      "style.css": "3481a2590dfe0a6ae8e12c6e55fbae7bbd0980ecec37b0d8956d73bc0576b84c"
     }
   },
   {
