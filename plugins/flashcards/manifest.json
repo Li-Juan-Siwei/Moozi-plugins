@@ -1,10 +1,13 @@
 {
   "name": "闪卡",
-  "version": "1.0.3",
-  "description": "间隔重复记忆卡片（SM-2 算法），支持牌组管理、批量导入、每日新卡限额与复习统计。安装后可在模块自定义显示中启用。",
+  "version": "1.5.0",
+  "description": "间隔重复记忆卡片（SM-2 / FSRS 算法），支持挖空与反向卡、子牌组与标签分组、笔记导入同步与冲突处理、最近删除恢复、学习步骤、暂停/撤销、复习日志与统计、导入导出。安装后可在模块自定义显示中启用。",
   "author": "Moozi Team",
   "category": "module",
   "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.4\" y=\"2.4\" width=\"11.2\" height=\"11.2\" rx=\"1.7\"/><path d=\"M4.6 10.8c1.1 0 1.2-5.2 2.4-5.2s1.3 3.1 2.4 3.1 1.1-1.7 2.4-1.7\" stroke-width=\"1.1\"/></svg>",
   "entry": "main.js",
-  "permissions": []
+  "permissions": [
+    "cards:read",
+    "export:file"
+  ]
 }
