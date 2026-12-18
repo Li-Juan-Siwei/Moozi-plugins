@@ -594,6 +594,30 @@ handle.destroy();                   // 关闭弹层时调用，卸载内部编�
 
 需要在插件面板里直接显示并编辑一张仓库卡片（笔记/日记）的完整正文（支持全部块类型、拖拽、斜杠菜单等）时，用 `window.MooziNoteEditor.mountNoteEditor(el, { cardId, card?, readonly?, onChange? })`。它挂载宿主完整 `EditorSelfManaged`，直接读写仓库卡片（自动保存/跨窗口同步），返回 `{ getContent, flushSave, destroy }`（卡片不存在时返回 `null`）。`card` 可传入插件侧卡片快照（宿主内存索引没有该卡时用于补齐）；组件卸载/关闭时调用 `destroy()` 会冲刷未保存修改。需要 `cards:read` / `cards:write` 权限。
 
+### 5.9.2 @ 提及（纯文本字段 / 自定义输入控件）
+
+纯文本字段（`<textarea>`/`<input>`，如时间线事件、地图标记备注）或自绘编辑器需要「@ 提及笔记中的其他内容」时，用宿主提供的 `window.MooziMentionKit`，与编辑器 @ 提及共用同一条全局搜索（卡片 / 白板 / 随记 / 标签 / 剪藏）与点击打开逻辑；无需额外权限。
+
+```js
+// 1) 普通输入框 / 文本域：挂上后输入 @ 弹出候选，选中自动写入 token 并派发 input 事件（v-model 自动同步）
+const mention = window.MooziMentionKit?.attachTextInput(textareaEl);
+// 组件卸载时 mention?.destroy()
+
+// 2) 自绘编辑器：自己处理触发串，复用宿主候选弹层与 token 编解码
+const picker = window.MooziMentionKit?.createPicker({
+  onPick(item) { /* 用 window.MooziMentionKit.encodeToken(item) 写入文本或自定义节点 */ },
+});
+picker.update("查询词", { left, top, bottom, right }); // 锚点矩形（视口坐标）
+if (picker.handleKeydown(event)) { event.preventDefault(); /* ... */ }
+picker.close(); picker.destroy();
+```
+
+- token 是纯文本：`@[标题](moozi-card://<id>)`（白板/随记/标签/剪藏等使用 `moozi-whiteboard://`、`moozi-memoria://`、`moozi-card-tag://`、`moozi-clip://` 等 scheme），`parseTokens(text)` 拆片段、`mentionPlainText(text)` 转 `@标题` 纯文本。
+- 展示成可点击 chip：`renderTextHtml(text)` 输出转义后的 `<span class="moozi-mention" data-kind data-id data-label>`（样式由宿主统一注入），点击时调 `handleClick(event)` 即可打开目标（与编辑器 mention 同通道）。`open(item)` 可直接打开某个候选。
+- 空查询候选 = 今天的日记 + 最近修改卡片；无结果时返回「创建卡片：关键词」项，选中后宿主自动建卡；`ensureJournal` 的日期候选选中后宿主先补建日记卡。
+- 编辑器里的 Quill / ProseMirror 自定义节点若直接把 HTML 设成 `<span class="moozi-mention" data-kind data-id data-label contenteditable="false">@标题</span>`，再注册对应解析即可与宿主样式与点击共用。
+- 旧宿主可能没有 `window.MooziMentionKit`（插件与宿主版本独立发布），做特性检测并退化为普通文本。
+
 ### 5.10 不要依赖的写法
 
 - 不要用 `selectionchange` + `classList` 直接改编辑器 DOM（会让 ProseMirror 标脏重建，表现为闪烁、拖拽菜单失效）。优先用 CSS 属性选择器；必须打类时只改宿主明确放行的容器类名。
