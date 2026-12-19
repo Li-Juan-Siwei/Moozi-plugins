@@ -732,7 +732,7 @@ window.registerPluginModule({
 
 - `key` 建议等于插件 ID；宿主会自动注入 `pluginId` 用于停用清理和设置入口查找，自定义 key 也能正常工作。
 - `component` 必填；后台插件传空壳组件。
-- `settingsComponent` 会在「设置 → 集市 → 已下载」的插件卡片上生成齿轮按钮，点击后在弹层里渲染。插件自己负责界面和 `saveModuleData` 存储。
+- `settingsComponent` 会在「设置 → 集市 → 已下载」的插件卡片上生成齿轮按钮，点击后在弹层里渲染。插件自己负责界面和 `saveModuleData` 存储；保存成功后派发 `window.dispatchEvent(new CustomEvent("close-plugin-settings"))` 可关闭设置弹层。
 - `hidden` 一般只给内置模块使用；外部插件不要用。
 
 ---
