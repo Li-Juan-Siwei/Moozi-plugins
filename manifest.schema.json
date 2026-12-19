@@ -34,9 +34,9 @@
     },
     "category": {
       "type": "string",
-      "enum": ["module", "game"],
+      "enum": ["module", "game", "css"],
       "default": "module",
-      "description": "插件类别；主题请使用 themes 仓"
+      "description": "插件类别；theme 请使用 themes 仓，css 为只含 style.css 的 CSS 片段"
     },
     "location": {
       "type": "string",

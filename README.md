@@ -3,17 +3,18 @@
 Moozi 桌面端的公开插件分发仓。应用通过 GitHub Contents API / jsDelivr / raw 拉取清单与插件文件，下载后逐文件 SHA-256 校验，再安装到本地用户目录（与主题仓库 [Moozi-themes](https://github.com/Li-Juan-Siwei/Moozi-themes) 同一套机制）。
 
 - **完整开发指南**：[`PLUGIN_DEVELOPMENT.md`](./PLUGIN_DEVELOPMENT.md)（由主项目同步生成，包含插件形态、manifest、API、权限、数据读写、调试、发布）
-- **最小模板**：[`templates/visible-plugin/`](./templates/visible-plugin/)（标题栏/右侧栏）、[`templates/background-plugin/`](./templates/background-plugin/)（后台插件）
+- **最小模板**：[`templates/visible-plugin/`](./templates/visible-plugin/)（标题栏/右侧栏）、[`templates/background-plugin/`](./templates/background-plugin/)（后台插件）、[`templates/css-snippet/`](./templates/css-snippet/)（CSS 片段）
 - **manifest schema**：[`manifest.schema.json`](./manifest.schema.json)
 - **投稿/审核**：[`CONTRIBUTING.md`](./CONTRIBUTING.md)
 
 ## 插件形态
 
-| 形态 | manifest `location` | 入口 | 面板 |
+| 形态 | manifest 字段 | 入口 | 面板 |
 | --- | --- | --- | --- |
-| 后台插件 | `background` | 无按钮无面板，脚本启用即生效 | 可选设置面板（`settingsComponent`） |
-| 可见插件 · 标题栏 | `titleBar`（默认） | 标题栏模块按钮 | 主面板 |
-| 可见插件 · 右侧栏 | `rightPanel` | 右侧栏按钮条 | 右侧边栏面板 |
+| 后台插件 | `location: "background"` | 无按钮无面板，脚本启用即生效 | 可选设置面板（`settingsComponent`） |
+| 可见插件 · 标题栏 | `location: "titleBar"`（默认） | 标题栏模块按钮 | 主面板 |
+| 可见插件 · 右侧栏 | `location: "rightPanel"` | 右侧栏按钮条 | 右侧边栏面板 |
+| CSS 片段 | `category: "css"` | 只有 `manifest.json` + `style.css`，无需 `main.js`，启用后叠加在主题之上 | — |
 
 主题不放这里，请去 [Moozi-themes](https://github.com/Li-Juan-Siwei/Moozi-themes)。
 
@@ -29,6 +30,7 @@ plugins-repo/
 ├── templates/                # 插件模板（不参与清单生成）
 │   ├── visible-plugin/
 │   ├── background-plugin/
+│   ├── css-snippet/
 │   └── dev-sync.js
 └── plugins/
     └── <plugin-id>/          # 每个插件一个目录，plugin-id 即目录名

@@ -1,0 +1,8 @@
+{
+  "name": "CSS 片段示例",
+  "version": "1.0.0",
+  "description": "只修改界面样式的 CSS 片段，无需 main.js",
+  "author": "Your Name",
+  "icon": "",
+  "category": "css"
+}

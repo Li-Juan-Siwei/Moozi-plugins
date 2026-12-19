@@ -1,0 +1,5 @@
+/* CSS 片段：只写样式覆盖，不能使用 @import 或远程 url() 资源 */
+/* 示例：给主面板加一层细边框 */
+.mainArea {
+  box-shadow: inset 0 0 0 1px var(--primary-color);
+}

@@ -52,14 +52,15 @@ for (const entry of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
     }
 
     const before = problems.length
-    const entryFile = manifest.entry || 'main.js'
+    const isCss = manifest.category === 'css'
+    const entryFile = isCss ? 'style.css' : manifest.entry || 'main.js'
     check(/^[a-z0-9][a-z0-9-]*$/.test(id), `${id}: 目录名必须是 kebab-case（小写字母/数字/连字符）`)
     check(!!manifest.name, `${id}: 缺少 name`)
     check(!!manifest.version, `${id}: 缺少 version`)
     if (manifest.category !== undefined) {
         check(
-            manifest.category === 'module' || manifest.category === 'game',
-            `${id}: category 只能是 module/game（主题请放 themes 仓）`
+            manifest.category === 'module' || manifest.category === 'game' || manifest.category === 'css',
+            `${id}: category 只能是 module/game/css（主题请放 themes 仓）`
         )
     }
     if (manifest.location !== undefined) {
@@ -70,7 +71,7 @@ for (const entry of fs.readdirSync(pluginsDir, { withFileTypes: true })) {
     }
     check(
         fs.existsSync(path.join(dir, entryFile)),
-        `${id}: 入口文件不存在（entry=${entryFile}）`
+        `${id}: ${isCss ? '样式文件不存在（style.css）' : `入口文件不存在（entry=${entryFile}）`}`
     )
     if (manifest.dependencies !== undefined) {
         check(Array.isArray(manifest.dependencies), `${id}: dependencies 必须是数组`)
