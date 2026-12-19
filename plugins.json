@@ -18,6 +18,24 @@
     }
   },
   {
+    "id": "card-info-style",
+    "name": "卡片信息样式",
+    "version": "1.0.0",
+    "description": "调整日记/笔记卡片底部「卡片信息」折叠标题的位置与样式：顶部/底部、居中/左胶囊/右胶囊，可在插件设置中切换。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><rect x=\"1\" y=\"2\" width=\"14\" height=\"3\" rx=\"1\"/><rect x=\"1\" y=\"7\" width=\"14\" height=\"3\" rx=\"1\"/><rect x=\"1\" y=\"12\" width=\"14\" height=\"2\" rx=\"1\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [],
+    "files": {
+      "main.js": "ef58dfe3ec65315371a36b38734ee374b3c209daeb216893e0d2d107675a2882",
+      "manifest.json": "f2d27a0a9fac815ea2ec8bc7b812c10e26393f139da6be8c740c786ba5acfc7b",
+      "README.md": "520bb9a9ccd890c142948310711cec89629d9b8c183a26ad32401e272cde06d2",
+      "style.css": "e4a3b4b09085f6ab821ce06cbb48ba2ff2e538b0468f53d63e906aaed1a0694c"
+    }
+  },
+  {
     "id": "cloze",
     "name": "挖空",
     "version": "0.1.0",

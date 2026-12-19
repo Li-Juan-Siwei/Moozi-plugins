@@ -1,0 +1,11 @@
+{
+  "name": "卡片信息样式",
+  "version": "1.0.0",
+  "description": "调整日记/笔记卡片底部「卡片信息」折叠标题的位置与样式：顶部/底部、居中/左胶囊/右胶囊，可在插件设置中切换。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><rect x=\"1\" y=\"2\" width=\"14\" height=\"3\" rx=\"1\"/><rect x=\"1\" y=\"7\" width=\"14\" height=\"3\" rx=\"1\"/><rect x=\"1\" y=\"12\" width=\"14\" height=\"2\" rx=\"1\"/></svg>",
+  "category": "module",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": []
+}
