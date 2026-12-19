@@ -1,0 +1,28 @@
+/* ===== 编辑器：正文霞鹜文楷，标题保持原样 ===== */
+.editor-content .ProseMirror {
+  font-family:
+    "LXGW WenKai", "霞鹜文楷", "Twemoji Country Flags", "Source Han Serif SC",
+    "Source Han Serif CN", "Noto Serif SC", "Noto Serif CJK SC", Georgia,
+    "Times New Roman", SimSun, "宋体", serif !important;
+}
+
+.editor-content .ProseMirror :is(h1, h2, h3, h4, h5, h6) {
+  font-family:
+    "Twemoji Country Flags", "Source Han Serif SC", "Source Han Serif CN",
+    "Noto Serif SC", "Noto Serif CJK SC", Georgia, "Times New Roman", SimSun,
+    "宋体", serif;
+}
+
+/* ===== 只读预览（随记列表、白板卡等） ===== */
+.rich-content {
+  font-family:
+    "LXGW WenKai", "霞鹜文楷", "Twemoji Country Flags", "Source Han Serif SC",
+    "Noto Serif SC", Georgia, "Times New Roman", SimSun, serif !important;
+}
+
+.rich-content :is(h1, h2, h3, h4, h5, h6) {
+  font-family:
+    "Twemoji Country Flags", "Source Han Serif SC", "Source Han Serif CN",
+    "Noto Serif SC", "Noto Serif CJK SC", Georgia, "Times New Roman", SimSun,
+    "宋体", serif;
+}

@@ -36,6 +36,23 @@
     }
   },
   {
+    "id": "css-lxgw-wenkai",
+    "name": "正文霞鹜文楷",
+    "version": "1.0.0",
+    "description": "编辑器正文与只读预览使用霞鹜文楷，标题保持原有衬线字体。",
+    "author": "Moozi Team",
+    "icon": "",
+    "entry": "style.css",
+    "category": "css",
+    "dependencies": [],
+    "permissions": [],
+    "files": {
+      "manifest.json": "301f672a52157307b19c3bcaa269ba9065152022f7ca2effe82cdecbc2f98c38",
+      "README.md": "5406a9eb41522fb8f5274455e85c8218854682a71dedd77384a0adb9435afb2b",
+      "style.css": "68c4cc1f81f180c4095a20e07f3f5f7112be5fa4c6c2dd7ae4b97dde5704a24d"
+    }
+  },
+  {
     "id": "desk-widget",
     "name": "桌面挂件",
     "version": "1.0.0",
