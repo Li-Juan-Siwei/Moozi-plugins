@@ -1085,7 +1085,7 @@ const books = await window.listBookSourceBooks("weread");
 | `dictionary:mdx` | 敏感 | `pickDictionaryFiles`、`readDictionaryFile`（系统文件选择框选 `.mdx/.mdd`，读取只允许 `.mdx/.mdd/.css`） |
 | `asr:text` | 敏感 | `asrStatus`、`asrDownloadModel`、`asrTranscribeAudio(fileName)`（只接受当前空间 audios 目录下的文件名）、`onAsrDownloadProgress`、`offAsrDownloadProgress` |
 | `export:file` | 敏感 | `saveExportedFile`、`printCardPdf`（走保存对话框导出 HTML / PDF） |
-| `dsh:service` | 高危 | `dshStatus`、`dshStart`、`dshStop`、`dshRestart`、`dshProbe`、`dshGetPaths`、`dshPickWorkspace`、`dshRevealPath`（启动/探活本机 DeepSeek Harness 服务与选择工作区目录） |
+| `dsh:service` | 高危 | `dshStatus`、`dshStart`、`dshStop`、`dshRestart`、`dshProbe`、`dshGetPaths`、`dshPickWorkspace`、`dshRevealPath`、`dshEnv`、`dshInstall`、`onDshInstallProgress`、`offDshInstallProgress`（启动/探活本机 DeepSeek Harness 服务、选择工作区目录、检测 Node/npm/dsh 环境与一键安装 DSH CLI） |
 
 补充说明：
 
