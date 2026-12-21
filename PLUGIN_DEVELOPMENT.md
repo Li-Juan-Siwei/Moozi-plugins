@@ -605,7 +605,10 @@ const mention = window.MooziMentionKit?.attachTextInput(textareaEl);
 
 // 2) 自绘编辑器：自己处理触发串，复用宿主候选弹层与 token 编解码
 const picker = window.MooziMentionKit?.createPicker({
-  onPick(item) { /* 用 window.MooziMentionKit.encodeToken(item) 写入文本或自定义节点 */ },
+  onPick(item) {
+    if (item.insertText != null) { /* @时间/@日期时间：直接插入纯文本，不编码 token */ return; }
+    /* 用 window.MooziMentionKit.encodeToken(item) 写入文本或自定义节点 */
+  },
 });
 picker.update("查询词", { left, top, bottom, right }); // 锚点矩形（视口坐标）
 if (picker.handleKeydown(event)) { event.preventDefault(); /* ... */ }
@@ -615,6 +618,7 @@ picker.close(); picker.destroy();
 - token 是纯文本：`@[标题](moozi-card://<id>)`（白板/随记/标签/剪藏等使用 `moozi-whiteboard://`、`moozi-memoria://`、`moozi-card-tag://`、`moozi-clip://` 等 scheme），`parseTokens(text)` 拆片段、`mentionPlainText(text)` 转 `@标题` 纯文本。
 - 展示成可点击 chip：`renderTextHtml(text)` 输出转义后的 `<span class="moozi-mention" data-kind data-id data-label>`（样式由宿主统一注入），点击时调 `handleClick(event)` 即可打开目标（与编辑器 mention 同通道）。`open(item)` 可直接打开某个候选。
 - 空查询候选 = 今天的日记 + 最近修改卡片；无结果时返回「创建卡片：关键词」项，选中后宿主自动建卡；`ensureJournal` 的日期候选选中后宿主先补建日记卡。
+- `@时间` / `@日期时间` 候选带 `insertText`（`HH:mm` / `YYYY-MM-DD HH:mm`），选中后插入该纯文本而不是 mention token；`attachTextInput` 已自动处理，自绘编辑器需在 `onPick` 先判断 `item.insertText != null`。
 - 编辑器里的 Quill / ProseMirror 自定义节点若直接把 HTML 设成 `<span class="moozi-mention" data-kind data-id data-label contenteditable="false">@标题</span>`，再注册对应解析即可与宿主样式与点击共用。
 - 旧宿主可能没有 `window.MooziMentionKit`（插件与宿主版本独立发布），做特性检测并退化为普通文本。
 
