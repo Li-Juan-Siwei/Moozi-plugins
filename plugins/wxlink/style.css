@@ -1,0 +1,270 @@
+
+.wxlink-settings[data-v-893c7eec] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 2px 0 4px;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.wxlink-status-row[data-v-893c7eec] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+.wxlink-dot[data-v-893c7eec] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  flex: none;
+}
+.wxlink-dot.is-connected[data-v-893c7eec] {
+  background: #07c160;
+}
+.wxlink-dot.is-connecting[data-v-893c7eec] {
+  background: var(--warning-color, #d97706);
+}
+.wxlink-dot.is-error[data-v-893c7eec],
+.wxlink-dot.is-expired[data-v-893c7eec] {
+  background: var(--error-color, #e5484d);
+}
+.wxlink-status[data-v-893c7eec] {
+  font-weight: 600;
+}
+.wxlink-status-row .wxlink-btn[data-v-893c7eec]:first-of-type {
+  margin-left: auto;
+}
+.wxlink-btn[data-v-893c7eec] {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.wxlink-btn[data-v-893c7eec]:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.wxlink-btn[data-v-893c7eec]:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wxlink-btn-primary[data-v-893c7eec] {
+  border-color: var(--primary-color);
+  background: var(--primary-color);
+  color: #fff;
+}
+.wxlink-btn-primary[data-v-893c7eec]:hover:not(:disabled) {
+  background: var(--primary-color);
+  filter: brightness(1.06);
+}
+.wxlink-btn-danger[data-v-893c7eec] {
+  color: var(--error-color, #e5484d);
+}
+.wxlink-error[data-v-893c7eec] {
+  margin: 0;
+  color: var(--error-color, #e5484d);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wxlink-hint[data-v-893c7eec] {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wxlink-qr[data-v-893c7eec] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+.wxlink-qr-img[data-v-893c7eec] {
+  width: 196px;
+  height: 196px;
+  image-rendering: pixelated;
+  background: #fff;
+  border-radius: 4px;
+}
+.wxlink-qr-state[data-v-893c7eec] {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.wxlink-qr-actions[data-v-893c7eec] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.wxlink-pending[data-v-893c7eec] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--warning-color, #d97706);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.wxlink-link[data-v-893c7eec] {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--primary-color);
+  font-size: 12px;
+  cursor: pointer;
+}
+.wxlink-link[data-v-893c7eec]:hover {
+  text-decoration: underline;
+}
+.wxlink-form[data-v-893c7eec] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+}
+.wxlink-field-row[data-v-893c7eec] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+.wxlink-field-label[data-v-893c7eec] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+}
+.wxlink-tip[data-v-893c7eec] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1;
+  cursor: help;
+}
+.wxlink-model-state[data-v-893c7eec] {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+.wxlink-model-ok[data-v-893c7eec] {
+  color: #07c160;
+}
+.wxlink-model-state .wxlink-btn[data-v-893c7eec] {
+  height: 24px;
+  padding: 0 8px;
+}
+.wxlink-input[data-v-893c7eec] {
+  margin-left: auto;
+  width: 160px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 12px;
+  outline: none;
+}
+.wxlink-input[data-v-893c7eec]:focus {
+  border-color: var(--primary-color);
+}
+.wxlink-switch[data-v-893c7eec] {
+  margin-left: auto;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  flex: none;
+}
+.wxlink-switch input[data-v-893c7eec] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.wxlink-switch span[data-v-893c7eec] {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-color);
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.wxlink-switch span[data-v-893c7eec]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  transition: transform 0.15s, background 0.15s;
+}
+.wxlink-switch input:checked + span[data-v-893c7eec] {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+.wxlink-switch input:checked + span[data-v-893c7eec]::after {
+  transform: translateX(14px);
+  background: #fff;
+}
+.wxlink-actions[data-v-893c7eec] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 2px;
+}
+.wxlink-saved[data-v-893c7eec] {
+  color: var(--text-tertiary);
+  font-size: 12px;
+}
+.wxlink-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 91;
+  max-width: min(420px, calc(100vw - 48px));
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 22%);
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.wxlink-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.wxlink-toast.is-error {
+  border-color: var(--error-color, #e5484d);
+  color: var(--error-color, #e5484d);
+}
+/*$vite$:1*/

@@ -1,0 +1,18 @@
+{
+  "name": "微信直连",
+  "version": "0.8.1",
+  "description": "扫码绑定个人微信，接收微信文字、图片、语音等消息并写入随记，也可以用文字发回微信。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><rect width=\"16\" height=\"16\" fill=\"#07c160\"/><path fill=\"#fff\" d=\"M8 2.2c-3.5 0-6.3 2.3-6.3 5.1 0 1.6.9 3.1 2.4 4.1l-.5 2.3 2.5-1.3c.6.2 1.2.2 1.9.2 3.5 0 6.3-2.3 6.3-5.1S11.5 2.2 8 2.2Z\"/><circle cx=\"5.6\" cy=\"6.5\" r=\".85\" fill=\"#07c160\"/><circle cx=\"10.4\" cy=\"6.5\" r=\".85\" fill=\"#07c160\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": [
+    "network",
+    "memoria",
+    "media:write",
+    "cards:read",
+    "cards:write",
+    "asr:text"
+  ]
+}

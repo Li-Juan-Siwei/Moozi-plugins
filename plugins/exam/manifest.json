@@ -1,0 +1,10 @@
+{
+  "name": "试卷",
+  "version": "0.1.0",
+  "description": "在本地题库中组卷、限时考试并记录成绩，支持单选、多选和判断题。安装后可在模块自定义显示中启用。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 16 16\"><path d=\"M4 1.25h5.4L13.75 5.6v9.15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2.25a1 1 0 0 1 1-1z\"/><path d=\"M9.4 1.25V5.6h4.35\"/><path d=\"M5.4 9.6l1.8 1.8 3.6-3.6\"/></svg>",
+  "entry": "main.js",
+  "permissions": []
+}

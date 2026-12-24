@@ -1,0 +1,395 @@
+/* Eagle 素材导入：设置面板、轻提示与进度条 */
+
+.eagle-importer-settings {
+  padding: 4px 2px 12px;
+  color: var(--text-primary, #222);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.eagle-importer-settings h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.eagle-importer-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-color, #e5e5e5);
+}
+
+.eagle-importer-section:first-child {
+  padding-top: 0;
+}
+
+.eagle-importer-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.eagle-importer-sub {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary, #888);
+}
+
+.eagle-importer-field {
+  margin-bottom: 14px;
+}
+
+.eagle-importer-field:last-child {
+  margin-bottom: 0;
+}
+
+.eagle-importer-field > label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-secondary, #888);
+  font-size: 12.5px;
+}
+
+.eagle-importer-hint {
+  margin: 6px 0 0;
+  color: var(--text-secondary, #888);
+  font-size: 12px;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+.eagle-importer-hint.is-error {
+  color: var(--error-color, #d4380d);
+}
+
+.eagle-importer-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.eagle-importer-row > input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.eagle-importer-settings input[type="text"],
+.eagle-importer-settings input[type="number"],
+.eagle-importer-settings select {
+  box-sizing: border-box;
+  padding: 6px 9px;
+  font-size: 12.5px;
+  color: var(--text-primary, #222);
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+  outline: none;
+}
+
+.eagle-importer-settings input[type="text"]:focus,
+.eagle-importer-settings input[type="number"]:focus,
+.eagle-importer-settings select:focus {
+  border-color: var(--primary-color, #1890ff);
+}
+
+.eagle-importer-settings input[type="number"] {
+  width: 72px;
+}
+
+.eagle-importer-btn {
+  flex: none;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  color: var(--text-primary, #222);
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.eagle-importer-btn:hover {
+  background: var(--bg-hover, #eee);
+}
+
+.eagle-importer-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.eagle-importer-btn.is-primary {
+  color: #fff;
+  background: var(--primary-color, #1890ff);
+  border-color: var(--primary-color, #1890ff);
+}
+
+.eagle-importer-btn.is-primary:hover {
+  background: var(--primary-color, #1890ff);
+  filter: brightness(1.08);
+}
+
+.eagle-importer-btn.is-danger {
+  color: var(--error-color, #d4380d);
+  border-color: var(--error-color, #d4380d);
+}
+
+.eagle-importer-btn.is-danger.is-confirming {
+  color: #fff;
+  background: var(--error-color, #d4380d);
+}
+
+.eagle-importer-link {
+  padding: 0;
+  font-size: 12px;
+  color: var(--primary-color, #1890ff);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.eagle-importer-link:hover {
+  text-decoration: underline;
+}
+
+.eagle-importer-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.eagle-importer-tools .eagle-importer-hint {
+  margin: 0;
+}
+
+.eagle-importer-folder-list,
+.eagle-importer-tag-list {
+  max-height: 220px;
+  padding: 4px 0;
+  overflow: auto;
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+}
+
+.eagle-importer-tag-list {
+  max-height: 190px;
+  margin-top: 6px;
+}
+
+.eagle-importer-option {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.eagle-importer-option:hover {
+  background: var(--bg-hover, #eee);
+}
+
+.eagle-importer-option input {
+  margin: 0;
+}
+
+.eagle-importer-option .count {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-secondary, #999);
+}
+
+.eagle-importer-option .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eagle-importer-tag-search {
+  width: 100%;
+}
+
+.eagle-importer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.eagle-importer-chip {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 12px;
+  background: var(--bg-hover, #eee);
+  border-radius: 999px;
+}
+
+.eagle-importer-chip button {
+  padding: 0;
+  line-height: 1;
+  color: var(--text-secondary, #888);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.eagle-importer-chip button:hover {
+  color: var(--error-color, #d4380d);
+}
+
+.eagle-importer-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.eagle-importer-inline label {
+  margin: 0;
+  color: var(--text-primary, #222);
+  font-size: 12.5px;
+}
+
+.eagle-importer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.eagle-importer-actions .eagle-importer-hint {
+  margin: 0;
+}
+
+.eagle-importer-progress-bar {
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--bg-secondary, #f5f5f5);
+  border-radius: 999px;
+}
+
+.eagle-importer-progress-bar > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--primary-color, #1890ff);
+  border-radius: inherit;
+  transition: width 0.2s ease;
+}
+
+.eagle-importer-errors {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.eagle-importer-errors summary {
+  color: var(--error-color, #d4380d);
+  cursor: pointer;
+}
+
+.eagle-importer-errors ul {
+  max-height: 180px;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  overflow: auto;
+  color: var(--text-secondary, #888);
+}
+
+.eagle-importer-errors li {
+  margin: 2px 0;
+  word-break: break-word;
+}
+
+/* 浮动进度条（设置面板关闭时也能看到） */
+.eagle-importer-progress {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  width: 280px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: var(--bg-primary, #fff);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.eagle-importer-progress-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #222);
+}
+
+.eagle-importer-progress-text {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-secondary, #888);
+}
+
+.eagle-importer-progress .eagle-importer-progress-bar {
+  margin-top: 8px;
+}
+
+.eagle-importer-progress-bar.is-indeterminate > i {
+  width: 35%;
+  animation: eagle-importer-indeterminate 1.2s ease-in-out infinite;
+}
+
+@keyframes eagle-importer-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.eagle-importer-progress-cancel {
+  margin-top: 10px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text-primary, #222);
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.eagle-importer-progress-cancel:hover {
+  background: var(--bg-hover, #eee);
+}
+
+/* 轻提示 */
+.eagle-importer-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 90;
+  max-width: min(560px, calc(100vw - 48px));
+  box-sizing: border-box;
+  padding: 7px 12px;
+  color: var(--text-primary, #222);
+  font-size: 12.5px;
+  line-height: 1.5;
+  background: var(--bg-secondary, #f5f5f5);
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.eagle-importer-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/*$vite$:1*/

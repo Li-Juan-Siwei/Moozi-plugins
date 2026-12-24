@@ -1,0 +1,19 @@
+{
+  "name": "书架",
+  "version": "0.2.4",
+  "description": "把仓库书籍、愿望书目、素材库、本地电子书与微信读书书架整理成封面书架；支持 PDF/EPUB/AZW3/KFX/MOBI、多选加入手动书架、拖拽入架、首页预览与搜索筛选。作为标题栏模块运行，安装启用后可在模块自定义显示中启用。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M1.5 2h2v12h-2zM4.5 2h2v12h-2zM7.5 2h2v12h-2zM10.8 3.1l1.9-.5 2.7 10.4-1.9.5z\"/></svg>",
+  "entry": "main.js",
+  "location": "titleBar",
+  "permissions": [
+    "cards:read",
+    "cards:write",
+    "books:sources",
+    "events",
+    "files:read",
+    "media:read",
+    "media:write"
+  ]
+}

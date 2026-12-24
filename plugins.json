@@ -1,5 +1,31 @@
 [
   {
+    "id": "bookshelf",
+    "name": "书架",
+    "version": "0.2.4",
+    "description": "把仓库书籍、愿望书目、素材库、本地电子书与微信读书书架整理成封面书架；支持 PDF/EPUB/AZW3/KFX/MOBI、多选加入手动书架、拖拽入架、首页预览与搜索筛选。作为标题栏模块运行，安装启用后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M1.5 2h2v12h-2zM4.5 2h2v12h-2zM7.5 2h2v12h-2zM10.8 3.1l1.9-.5 2.7 10.4-1.9.5z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "cards:read",
+      "cards:write",
+      "books:sources",
+      "events",
+      "files:read",
+      "media:read",
+      "media:write"
+    ],
+    "files": {
+      "main.js": "0c5f4a3c14f7f62eb4d8223e25ef8ac888a87dce5f4c46d54b4cc34222aaa8e6",
+      "manifest.json": "04694d398c7307e6dd7062fe67ac0dcf3a2c9fc3ab7aab5c9be953c545e0440e",
+      "README.md": "355ab494710da109da120ead65c2fc32b5be9bdcda967fdced6ba545251e2eb3",
+      "style.css": "b54aad5ca70c68452bf033f0d807513e572b90da7a973b2955172e986d99aa3f"
+    }
+  },
+  {
     "id": "bullet-threading",
     "name": "列表穿线",
     "version": "1.1.0",
@@ -88,6 +114,27 @@
     }
   },
   {
+    "id": "doubao-asr",
+    "name": "豆包语音识别",
+    "version": "0.3.0",
+    "description": "用豆包 Seed ASR 2.0 把麦克风里说的话实时转成文字插入笔记，也能把编辑器里的录音一键转成文字。需在设置里填写豆包语音 API Key。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "websocket",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "37152bca412fb630690a868518bf32ad0815b61d0b1b038249cec31a2ff46290",
+      "manifest.json": "7ac04fae058df9817837eb341f2a866cd5144ad4f2367d72c9404306d7673419",
+      "README.md": "c208bd25bdda4c1ff96a16ddd97ab41274d47460de33b3d6a82807a1cf200205",
+      "style.css": "7d123ff13d4fb916b06f6fe94028766cdbd5332d955cb1fc953b55041d6fa54b"
+    }
+  },
+  {
     "id": "doubao-tts",
     "name": "豆包语音朗读",
     "version": "0.4.2",
@@ -132,6 +179,66 @@
     }
   },
   {
+    "id": "dsh",
+    "name": "DSH",
+    "version": "0.1.0",
+    "description": "在莫知笔记中内嵌 DeepSeek Harness（DSH）：支持本机服务管理、外部 DSH 连接与 MCP 笔记读写。可在标题栏或右侧栏打开，安装后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 50 50\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><rect width=\"50\" height=\"50\" fill=\"#fff\"/><path fill=\"#4D6BFE\" transform=\"translate(5 4) scale(0.8)\" d=\"M48.8354 10.0479C48.3232 9.79199 48.1025 10.2798 47.8032 10.5278C47.7007 10.6079 47.6143 10.7119 47.5273 10.8076C46.7793 11.624 45.9048 12.1597 44.7622 12.0957C43.0923 12 41.666 12.5356 40.4058 13.8398C40.1377 12.2319 39.2476 11.272 37.8926 10.6558C37.1836 10.3359 36.4668 10.0156 35.9702 9.31982C35.6235 8.82373 35.5293 8.27197 35.356 7.72754C35.2456 7.3999 35.1353 7.06396 34.7651 7.00781C34.3633 6.94385 34.2056 7.2876 34.0479 7.57568C33.418 8.75195 33.1733 10.0479 33.1973 11.3599C33.2524 14.312 34.4736 16.6641 36.8999 18.3359C37.1758 18.5278 37.2466 18.7197 37.1597 19C36.9946 19.5757 36.7974 20.1357 36.624 20.7119C36.5137 21.0801 36.3486 21.1597 35.9624 21C34.6309 20.4321 33.481 19.5918 32.4644 18.5757C30.7393 16.8721 29.1792 14.9917 27.2334 13.52C26.7764 13.1758 26.3193 12.856 25.8467 12.5518C23.8618 10.584 26.1069 8.96777 26.627 8.77588C27.1704 8.57568 26.8159 7.8877 25.0591 7.896C23.3022 7.90381 21.6953 8.50391 19.647 9.30371C19.3477 9.42383 19.0322 9.51172 18.7095 9.58398C16.8501 9.22363 14.9199 9.14355 12.9033 9.37598C9.10596 9.80762 6.07275 11.6396 3.84326 14.7681C1.16455 18.5278 0.53418 22.7998 1.30664 27.2559C2.11768 31.9521 4.46582 35.8398 8.07373 38.8799C11.8159 42.0322 16.1255 43.5762 21.041 43.2803C24.0269 43.104 27.3516 42.6963 31.1016 39.4561C32.0469 39.936 33.0396 40.1279 34.686 40.272C35.9546 40.3921 37.1758 40.208 38.1211 40.0078C39.6021 39.688 39.4995 38.2881 38.9639 38.0322C34.623 35.9678 35.5762 36.8081 34.71 36.1279C36.9155 33.4639 40.2402 30.6958 41.54 21.728C41.6426 21.0161 41.5557 20.5679 41.54 19.9917C41.5322 19.6396 41.6108 19.5039 42.0049 19.4639C43.0923 19.3359 44.1479 19.0317 45.1167 18.4878C47.9292 16.9199 49.064 14.3438 49.3315 11.2559C49.3711 10.7837 49.3237 10.2959 48.8354 10.0479ZM24.3262 37.8398C20.1196 34.4639 18.0791 33.3521 17.2358 33.3999C16.4482 33.4482 16.5898 34.3682 16.7632 34.9678C16.9443 35.5601 17.1812 35.9683 17.5117 36.4878C17.7402 36.832 17.8979 37.3442 17.2832 37.728C15.9282 38.584 13.5728 37.4399 13.4624 37.3838C10.7207 35.7358 8.42822 33.5601 6.81348 30.584C5.25342 27.7197 4.34766 24.6479 4.19775 21.3677C4.1582 20.5757 4.38672 20.2959 5.15869 20.1519C6.17529 19.96 7.22314 19.9199 8.23926 20.0718C12.5327 20.7119 16.1885 22.6719 19.2529 25.7759C21.002 27.5439 22.3252 29.6558 23.6885 31.7202C25.1377 33.9121 26.6978 36 28.6831 37.7119C29.3843 38.312 29.9434 38.7681 30.479 39.104C28.8643 39.2881 26.1699 39.3281 24.3262 37.8398ZM26.3433 24.6001C26.3433 24.248 26.6191 23.9678 26.9658 23.9678C27.0444 23.9678 27.1152 23.9839 27.1782 24.0078C27.2651 24.04 27.3438 24.0879 27.4067 24.1602C27.5171 24.272 27.5801 24.4321 27.5801 24.6001C27.5801 24.9521 27.3042 25.2319 26.9575 25.2319C26.6108 25.2319 26.3433 24.9521 26.3433 24.6001ZM32.6064 27.8799C32.2046 28.0479 31.8027 28.1919 31.4165 28.208C30.8179 28.2397 30.1641 27.9922 29.8096 27.688C29.2583 27.2158 28.8643 26.9521 28.6987 26.1279C28.6279 25.7759 28.6675 25.2319 28.7305 24.9199C28.8721 24.248 28.7144 23.8159 28.2495 23.4238C27.8716 23.104 27.3911 23.0161 26.8633 23.0161C26.666 23.0161 26.4849 22.9277 26.3511 22.856C26.1304 22.7441 25.9492 22.4639 26.1226 22.1201C26.1777 22.0078 26.4458 21.7358 26.5088 21.688C27.2256 21.272 28.0527 21.4077 28.8169 21.7197C29.5259 22.0161 30.0615 22.5601 30.834 23.3281C31.6216 24.2559 31.7632 24.5117 32.2124 25.208C32.5669 25.752 32.8901 26.312 33.1104 26.9521C33.2446 27.3521 33.0713 27.6802 32.6064 27.8799Z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "dsh:service",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "5734af3e6b729a3f619933d6e634356ecfcf5cbeb85be48a96ebf5f3ec5c9822",
+      "manifest.json": "bd001fdc0612ec6912bd021a65e793af9c70c44ef00f48b51d09d65a07556f43",
+      "README.md": "41252fe9c34dbc6683fb36494f6c9d4fcbe9b4098425628b1143e75baf23ec8f",
+      "style.css": "23a82e7978b861a600901ed1d41c58c70b310dcdfaa579cb211a88ba5c1f2300"
+    }
+  },
+  {
+    "id": "eagle-importer",
+    "name": "Eagle 素材导入",
+    "version": "0.2.0",
+    "description": "把本地 Eagle 资源库中的素材按文件夹、标签、类型、评分等条件批量导入素材库或仓库。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "files:read",
+      "media:write"
+    ],
+    "files": {
+      "main.js": "d99fe863287efa0495d1834fdf4589215e2dd928147d6302cd7bb32f69b747d3",
+      "manifest.json": "10419459d7d36b825fbe98ae554223d8ec1357ad233ef8d3f9cf162300b9a3b7",
+      "README.md": "04e471fb32105c2a1997ef9d1edac36cb4c8d8d70b7f20d3cd9f52c58c7f54bb",
+      "style.css": "90f0b51bc72f935ac70bc00fd185304677e3c92c0f9b6d4f58ac8e7c0018fdad"
+    }
+  },
+  {
+    "id": "exam",
+    "name": "试卷",
+    "version": "0.1.0",
+    "description": "在本地题库中组卷、限时考试并记录成绩，支持单选、多选和判断题。安装后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 16 16\"><path d=\"M4 1.25h5.4L13.75 5.6v9.15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2.25a1 1 0 0 1 1-1z\"/><path d=\"M9.4 1.25V5.6h4.35\"/><path d=\"M5.4 9.6l1.8 1.8 3.6-3.6\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [],
+    "files": {
+      "main.js": "bd684450e20183493b635d1b81bcface4f7750052606b2551c7998d77d1ab4a6",
+      "manifest.json": "840fff5d2b2e820bc205e29e5668036a2efcbbcb1e1b984ce2bf314acf73c9e6",
+      "README.md": "d8b4a72f7d079072e5176aaaaa5c81ad6c80d5bd95947bda3ed1ab1ce6430453",
+      "style.css": "1b0ca5963ee050c0a247ef11ce9a9608868c8b12ddddbf627399c906a505df9b"
+    }
+  },
+  {
     "id": "expression-trainer",
     "name": "表达",
     "version": "1.1.1",
@@ -148,6 +255,27 @@
       "main.js": "aaea7b8bc7be3781bf11203e47a2f9189b40ba817275fe1f2c689025cf5dc3ef",
       "manifest.json": "a098a40feb2d34bfa64980a1c19dff97c83ff4d94cc2deb5bdf58f4f9792b23f",
       "style.css": "1f378d65871d89152e78c73be7fc273a3ccb2bd21400025890b1971f631c8ee8"
+    }
+  },
+  {
+    "id": "festival-atmosphere",
+    "name": "节日氛围",
+    "version": "0.3.1",
+    "description": "在左侧栏和右侧栏的背景中显示除夕、春节、元宵、端午、中秋的视觉氛围，支持按农历自动切换。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M8 .7v1.2\" stroke=\"#8f2318\" stroke-width=\".9\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"5.7\" y=\"1.7\" width=\"4.6\" height=\"1.2\" rx=\".5\" fill=\"#f0b03c\"/><ellipse cx=\"8\" cy=\"7.35\" rx=\"4.7\" ry=\"4.75\" fill=\"#d8382a\"/><path d=\"M5.35 3.5C4.4 4.4 3.85 5.75 3.85 7.35s.55 2.95 1.5 3.85M10.65 3.5c.95.9 1.5 2.25 1.5 3.85s-.55 2.95-1.5 3.85\" stroke=\"#a5261c\" stroke-width=\".55\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"5.7\" y=\"11.7\" width=\"4.6\" height=\"1.2\" rx=\".5\" fill=\"#f0b03c\"/><path d=\"M8 12.9v.8\" stroke=\"#f0b03c\" stroke-width=\".8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M7.15 13.65l-.5 1.55M8 13.65v1.7M8.85 13.65l.5 1.55\" stroke=\"#e0392b\" stroke-width=\".7\" stroke-linecap=\"round\" fill=\"none\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "storage:shared"
+    ],
+    "files": {
+      "CHANGELOG.md": "c107afbf6928c20b658c85f5627a3eb9829bd724660fb6f6f14ec1bdf7a37cbd",
+      "main.js": "cc57690eed7a2ea755819a3338c5580942a23d05a08be809d7791cabda61a272",
+      "manifest.json": "c8f364e2db122d7d5ba41722e74ed99b3a5176baff4552a662bdc6b9e24f6c99",
+      "README.md": "f4ce94510a029c082fb42c91d502ea0f8c5fd93175330b3d165778bafde77a3b",
+      "style.css": "ffd0f653fd2a6070d8d1c4e1f2a16750cba6d827e4f49811f969870fe2963607"
     }
   },
   {
@@ -169,6 +297,26 @@
       "manifest.json": "884a5e71a28dcce6818c076541f88a386c26cd1f339ff582e78fda8c9101e904",
       "README.md": "ff145064235488aba0a4e1a142c4fc5225fef24c97457b869c2e7568ff98eaf0",
       "style.css": "3481a2590dfe0a6ae8e12c6e55fbae7bbd0980ecec37b0d8956d73bc0576b84c"
+    }
+  },
+  {
+    "id": "formula-ocr",
+    "name": "公式识别",
+    "version": "0.1.0",
+    "description": "离线识别截图里的公式为 LaTeX，插入笔记后直接渲染；模型约 200MB（公式识别 120MB + 整页检测 80MB），按需下载，不随应用安装包分发。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><path d=\"M7.842 2.896a.4.4 0 0 1 .386-.296H15a.6.6 0 1 0 0-1.2H8.228a1.6 1.6 0 0 0-1.545 1.184l-2.48 9.21-1.012-3.419a.6.6 0 0 0-.576-.43H1a.6.6 0 0 0 0 1.2h1.167l1.488 5.025a.6.6 0 0 0 1.155-.014z\" fill=\"currentColor\" fill-rule=\"nonzero\"/><path d=\"M9.424 6.576a.6.6 0 0 0-.848.848L10.652 9.5l-2.076 2.076a.6.6 0 1 0 .848.848L11.5 10.35l2.076 2.075a.6.6 0 0 0 .848-.848L12.35 9.5l2.075-2.076a.6.6 0 0 0-.848-.848L11.5 8.652z\" fill=\"currentColor\" fill-rule=\"nonzero\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "formula:ocr"
+    ],
+    "files": {
+      "main.js": "2da0370efeb271012f4b42c08441fad64011416411dbda74f3c68c058ea9459e",
+      "manifest.json": "e040eca0acafb2eeb1bd7769ce5fe4aab1c5232cf093a60a7740f5010ee0b8fa",
+      "README.md": "555a6516a350a969ca743d4c1cdc5b8199d1286b5220fc58d8701e736ea67e3f",
+      "style.css": "9a4789b5814102c98e9323f5262bfdbe2f022127f2f4c2911bbce57cc986aa33"
     }
   },
   {
@@ -204,6 +352,46 @@
       "main.js": "cad804300d394945c970b949b1aace7ea55d72a313cb3d38a89979a66a77dc00",
       "manifest.json": "69e617e52a7577381330bf429baebcbd11639eb8b7eda126cdccde89ff895c88",
       "style.css": "b43c641f6e10ba0b704ca1fe4536f7f4e1c60e32e5996370a43ba4fb6e737ced"
+    }
+  },
+  {
+    "id": "ketcher-chem",
+    "name": "Ketcher 结构编辑器",
+    "version": "0.1.0",
+    "description": "为「化学结构」块提供 Ketcher 可视化编辑器，可绘制/编辑分子与反应式。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path d=\"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [],
+    "files": {
+      "main.js": "4fae4080415e7b9be9b5f3e32c14565af6e15d3db885610248f3a4537defe75f",
+      "manifest.json": "863bb71079aca2b814d6e4a1c4a67a612f0b00f845d3353635dde1a17d8a4102",
+      "README.md": "c351d085e64729356a05b4304388ebd897c9683a5d90dc79c7d792ac969e6ab7",
+      "style.css": "08e2caefef534686ee56b60fe74785784fee9f596b3b23f738eb7455f1263032"
+    }
+  },
+  {
+    "id": "learn-coach",
+    "name": "学习教练",
+    "version": "0.1.1",
+    "description": "从当前理解出发制定学习计划，逐步讲解、提问与练习，并沉淀知识要点。安装后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 1024 768\"><path fill=\"currentColor\" d=\"M1024 736q0 13-9.5 22.5T992 768t-22.5-9.5T960 736V315L607 492q-40 20-95 20t-95-20L39 303Q0 283 0 255.5T39 209L417 20q40-20 95-20t95 20l378 189q34 17 38 42q1 1 1 4zM639 556l193-97v141q0 43-93.5 73.5T512 704t-226.5-30.5T192 600V459l193 97q40 20 127 20t127-20\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "ai",
+      "cards:read",
+      "cards:write"
+    ],
+    "files": {
+      "main.js": "fd01af016953109d135e9fea415ea3994fa6a429645965d722d9ee4879ea2c6a",
+      "manifest.json": "d2e582ac9112ef8c9697db0cf4f8387910b502d5f97100ce63632289d02feeb3",
+      "README.md": "65f4bb01d1b4d4b4c2b58eb01ef3de554281e60e8d6c2a5da0fc3af4f1045ab0",
+      "style.css": "aef7fd2a77c99d442c4cce9d6b5b5b6701dd2f2a04c0c3a41bad07952003fe1c"
     }
   },
   {
@@ -245,6 +433,55 @@
       "manifest.json": "534981bf077c75b9a8ff8628a9267ad9e78e2d98bc8df6c4bae9a3f0da4069cb",
       "README.md": "b287a657692dbf699e7bc763fccb2d4c06536ab7c243145ba156207f76661faa",
       "style.css": "5a4d6b8e2e14debde1c3fa895189e3790ec35548e2993aa2142e42a2ef464440"
+    }
+  },
+  {
+    "id": "mdx-vocab",
+    "name": "MDX词典",
+    "version": "1.2.0",
+    "description": "读取本地 MDX 词典，在笔记里点查生词并自动记录例句/来源，支持生词本筛选导出 HTML/PDF。可在标题栏或右侧栏打开，安装后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.5 13.5H3a1.5 1.5 0 1 1 0-3h8.5a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H3a1.5 1.5 0 0 0-1.5 1.46v10m10-1.46v3\"/><path d=\"M8.051 5.002h2.315l-2.46 3.473h2.605M3.512 5.986l1.066-3.199a.4.4 0 0 1 .38-.274v0c.173 0 .327.11.382.274l1.066 3.199M3.898 4.828H6.02\"/></g></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "dictionary:mdx",
+      "export:file",
+      "cards:read",
+      "openExternal"
+    ],
+    "files": {
+      "main.js": "18898c04620c396f112ac72a6c375f072190beb160ca922b2c33c71b4cfb4375",
+      "manifest.json": "8c9bafbedc58a938333ca9f642c75c8a8f70551a5bb69788981c16def5946f7e",
+      "README.md": "bdb1b47b05e07421c16b42e92a697888769823a6a8efe1fba4e9362909b2ee4c",
+      "style.css": "75d13f5978d96453a16ddbb4551e705e6ff05ce6d028e83b680cbd3b9e79ead6"
+    }
+  },
+  {
+    "id": "mindmap",
+    "name": "思维导图",
+    "version": "0.2.0",
+    "description": "本地思维导图：标题栏模块内管理/编辑思维导图卡片，支持多种结构、主题、节点样式与内容插入、公式、水印、小地图、演示模式及 XMind / Markdown / PDF 等导入导出。安装后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"9\" width=\"5\" height=\"6\" rx=\"1.5\"/><rect x=\"16.5\" y=\"3.5\" width=\"5\" height=\"5\" rx=\"1.5\"/><rect x=\"16.5\" y=\"15.5\" width=\"5\" height=\"5\" rx=\"1.5\"/><path d=\"M7.5 12h4.5M12 12V6h4.5M12 12v6h4.5\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "cards:read",
+      "cards:write",
+      "media:write",
+      "export:file",
+      "openExternal",
+      "fonts:list",
+      "ai"
+    ],
+    "files": {
+      "main.js": "dc3cf448e07a477d6d50f9b509f5a289dbba8422f73f2c8a687eb8ec11e36a63",
+      "manifest.json": "e1e19d8df0325865df7243c22301145d10c1ae123b371ab0c34658d3d48f3c7c",
+      "README.md": "fcc1349aee1ed39b1efb0420cc9233fa84f8d88f69bb05425eed9364c83254a5",
+      "style.css": "7cfa176dd1c06a48b0effaacf642f79db1279672633e0023bb1200a79ad8cb6d"
     }
   },
   {
@@ -411,6 +648,47 @@
     }
   },
   {
+    "id": "table-ocr",
+    "name": "表格识别",
+    "version": "0.1.0",
+    "description": "离线识别截图里的表格，插入笔记后直接变成可编辑表格；模型约 76MB（表格结构 + 文字识别），按需下载，不随应用安装包分发。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><path d=\"M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm15 2h-4v3h4V4zm0 4h-4v3h4V8zm0 4h-4v3h3a1 1 0 0 0 1-1v-2zm-5 3v-3H6v3h4zm-5 0v-3H1v2a1 1 0 0 0 1 1h3zm-4-4h4V8H1v3zm0-4h4V4H1v3zm5-3v3h4V4H6zm4 4H6v3h4V8z\" fill=\"currentColor\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "table:ocr"
+    ],
+    "files": {
+      "main.js": "fcd83b2357952bd7db2ed40e25b538e5bcd03ffd6815f286a7e33a29cc198544",
+      "manifest.json": "946f054468dd522ff55f03074b7a02dc0089604007cfefa3eb84039ce1c7764b",
+      "README.md": "ff0ba47c3a2dfc97bdf1673c691b845f0a2792eabd1a60559f5737e9b305432f",
+      "style.css": "6c5e9c6d936882077251e2af7a75c6d080f03c09fbff4885ed7c8bf2599b9d93"
+    }
+  },
+  {
+    "id": "timeline",
+    "name": "时间线",
+    "version": "0.4.0",
+    "description": "按时间顺序整理事件（支持公元前、世纪、年份区间），每条事件可写说明并关联仓库卡片；时间线卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M2.75 1.5a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-1.5 0V2.25a.75.75 0 0 1 .75-.75\"/><circle cx=\"6\" cy=\"3.5\" r=\"1.6\"/><circle cx=\"6\" cy=\"8\" r=\"1.6\"/><circle cx=\"6\" cy=\"12.5\" r=\"1.6\"/><path d=\"M8.75 2.75h4.5a.75.75 0 0 1 0 1.5h-4.5zM8.75 7.25h3.5a.75.75 0 0 1 0 1.5h-3.5zM8.75 11.75h4.5a.75.75 0 0 1 0 1.5h-4.5z\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "cards:read",
+      "cards:write"
+    ],
+    "files": {
+      "main.js": "34f45fbf90257098b5f9405f3ab58c725c2f7300b97d9a68b3e0ecc80cb6fe04",
+      "manifest.json": "f90466e90505e5787d1773a5d4b1f480c5ca994c739169aee5e6b32b00d007a0",
+      "README.md": "ef4af29b7f05daf17ce46d2b2b6fec2db9bb6726791c02b8e7d413c046f4f7fa",
+      "style.css": "c1dbc524c2c89ff289d9295daecbfd3f5be220b473b1c0aeace49d721b5a1ce2"
+    }
+  },
+  {
     "id": "tongyi-tts",
     "name": "通义语音朗读",
     "version": "0.2.2",
@@ -476,6 +754,31 @@
       "manifest.json": "1ba1a635ff939478c6d49c639d55a29c78943072e36082bf0de9bf60b7be7413",
       "README.md": "9f4c75781a092b430fecddb6a6c1d6ab827b252f36175d6ddc4323918b83c61b",
       "style.css": "660bf4624466012144a9a3dd41599b3898059fe27af93ee612ed7909c687b0d8"
+    }
+  },
+  {
+    "id": "wxlink",
+    "name": "微信直连",
+    "version": "0.8.1",
+    "description": "扫码绑定个人微信，接收微信文字、图片、语音等消息并写入随记，也可以用文字发回微信。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><rect width=\"16\" height=\"16\" fill=\"#07c160\"/><path fill=\"#fff\" d=\"M8 2.2c-3.5 0-6.3 2.3-6.3 5.1 0 1.6.9 3.1 2.4 4.1l-.5 2.3 2.5-1.3c.6.2 1.2.2 1.9.2 3.5 0 6.3-2.3 6.3-5.1S11.5 2.2 8 2.2Z\"/><circle cx=\"5.6\" cy=\"6.5\" r=\".85\" fill=\"#07c160\"/><circle cx=\"10.4\" cy=\"6.5\" r=\".85\" fill=\"#07c160\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [
+      "network",
+      "memoria",
+      "media:write",
+      "cards:read",
+      "cards:write",
+      "asr:text"
+    ],
+    "files": {
+      "main.js": "e72fdfac926b542cf83530c95c0e5cb3026ac79dd48725d809365fd5fe10046d",
+      "manifest.json": "5ee5d4a491192393af60b5695708d50ec0d6cf812bd8b112cd2fa094c4cfa059",
+      "README.md": "dda806f06c2a223a8ffc6a518def65d1488f2b37be3a580db3b73e2be2fae30b",
+      "style.css": "53633725789dadeb0930537a8056fbbebf515fbd405fca8dedae0a3d24d379fd"
     }
   }
 ]

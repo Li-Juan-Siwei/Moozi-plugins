@@ -1,0 +1,13 @@
+{
+  "name": "节日氛围",
+  "version": "0.3.1",
+  "description": "在左侧栏和右侧栏的背景中显示除夕、春节、元宵、端午、中秋的视觉氛围，支持按农历自动切换。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M8 .7v1.2\" stroke=\"#8f2318\" stroke-width=\".9\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"5.7\" y=\"1.7\" width=\"4.6\" height=\"1.2\" rx=\".5\" fill=\"#f0b03c\"/><ellipse cx=\"8\" cy=\"7.35\" rx=\"4.7\" ry=\"4.75\" fill=\"#d8382a\"/><path d=\"M5.35 3.5C4.4 4.4 3.85 5.75 3.85 7.35s.55 2.95 1.5 3.85M10.65 3.5c.95.9 1.5 2.25 1.5 3.85s-.55 2.95-1.5 3.85\" stroke=\"#a5261c\" stroke-width=\".55\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"5.7\" y=\"11.7\" width=\"4.6\" height=\"1.2\" rx=\".5\" fill=\"#f0b03c\"/><path d=\"M8 12.9v.8\" stroke=\"#f0b03c\" stroke-width=\".8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M7.15 13.65l-.5 1.55M8 13.65v1.7M8.85 13.65l.5 1.55\" stroke=\"#e0392b\" stroke-width=\".7\" stroke-linecap=\"round\" fill=\"none\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": [
+    "storage:shared"
+  ]
+}

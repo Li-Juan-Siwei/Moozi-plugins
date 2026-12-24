@@ -1,0 +1,10 @@
+{
+  "name": "时间线",
+  "version": "0.4.0",
+  "description": "按时间顺序整理事件（支持公元前、世纪、年份区间），每条事件可写说明并关联仓库卡片；时间线卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M2.75 1.5a.75.75 0 0 1 .75.75v11.5a.75.75 0 0 1-1.5 0V2.25a.75.75 0 0 1 .75-.75\"/><circle cx=\"6\" cy=\"3.5\" r=\"1.6\"/><circle cx=\"6\" cy=\"8\" r=\"1.6\"/><circle cx=\"6\" cy=\"12.5\" r=\"1.6\"/><path d=\"M8.75 2.75h4.5a.75.75 0 0 1 0 1.5h-4.5zM8.75 7.25h3.5a.75.75 0 0 1 0 1.5h-3.5zM8.75 11.75h4.5a.75.75 0 0 1 0 1.5h-4.5z\"/></svg>",
+  "entry": "main.js",
+  "permissions": ["cards:read", "cards:write"]
+}

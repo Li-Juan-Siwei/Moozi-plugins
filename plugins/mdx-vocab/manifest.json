@@ -1,0 +1,11 @@
+{
+  "name": "MDX词典",
+  "version": "1.2.0",
+  "description": "读取本地 MDX 词典，在笔记里点查生词并自动记录例句/来源，支持生词本筛选导出 HTML/PDF。可在标题栏或右侧栏打开，安装后可在模块自定义显示中启用。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12.5 13.5H3a1.5 1.5 0 1 1 0-3h8.5a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H3a1.5 1.5 0 0 0-1.5 1.46v10m10-1.46v3\"/><path d=\"M8.051 5.002h2.315l-2.46 3.473h2.605M3.512 5.986l1.066-3.199a.4.4 0 0 1 .38-.274v0c.173 0 .327.11.382.274l1.066 3.199M3.898 4.828H6.02\"/></g></svg>",
+  "entry": "main.js",
+  "location": "titleBar",
+  "permissions": ["dictionary:mdx", "export:file", "cards:read", "openExternal"]
+}

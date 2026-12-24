@@ -1,0 +1,11 @@
+{
+  "name": "公式识别",
+  "version": "0.1.0",
+  "description": "离线识别截图里的公式为 LaTeX，插入笔记后直接渲染；模型约 200MB（公式识别 120MB + 整页检测 80MB），按需下载，不随应用安装包分发。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><path d=\"M7.842 2.896a.4.4 0 0 1 .386-.296H15a.6.6 0 1 0 0-1.2H8.228a1.6 1.6 0 0 0-1.545 1.184l-2.48 9.21-1.012-3.419a.6.6 0 0 0-.576-.43H1a.6.6 0 0 0 0 1.2h1.167l1.488 5.025a.6.6 0 0 0 1.155-.014z\" fill=\"currentColor\" fill-rule=\"nonzero\"/><path d=\"M9.424 6.576a.6.6 0 0 0-.848.848L10.652 9.5l-2.076 2.076a.6.6 0 1 0 .848.848L11.5 10.35l2.076 2.075a.6.6 0 0 0 .848-.848L12.35 9.5l2.075-2.076a.6.6 0 0 0-.848-.848L11.5 8.652z\" fill=\"currentColor\" fill-rule=\"nonzero\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": ["formula:ocr"]
+}
