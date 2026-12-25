@@ -594,22 +594,7 @@ handle.destroy();                   // 关闭弹层时调用，卸载内部编�
 
 需要在插件面板里直接显示并编辑一张仓库卡片（笔记/日记）的完整正文（支持全部块类型、拖拽、斜杠菜单等）时，用 `window.MooziNoteEditor.mountNoteEditor(el, { cardId, card?, readonly?, onChange? })`。它挂载宿主完整 `EditorSelfManaged`，直接读写仓库卡片（自动保存/跨窗口同步），返回 `{ getContent, flushSave, destroy }`（卡片不存在时返回 `null`）。`card` 可传入插件侧卡片快照（宿主内存索引没有该卡时用于补齐）；组件卸载/关闭时调用 `destroy()` 会冲刷未保存修改。需要 `cards:read` / `cards:write` 权限。
 
-### 5.9.2 卡片 Markdown 桥接（`window.MooziNoteBridge`）
-
-插件需要把仓库卡片导出为 Markdown，或把 Markdown 解析回卡片正文时（如 DSH 等外部 Agent 工作区桥接），用宿主提供的 `window.MooziNoteBridge`，与宿主「导出为 Markdown」及粘贴解析共用同一套规则：
-
-```js
-const md = window.MooziNoteBridge.exportCardToMarkdown(card, { workspace }); // frontmatter 含 mooziId
-const patch = window.MooziNoteBridge.markdownToCardPatch(md); // { mooziId, title, tags, content }
-const ctx = window.MooziNoteBridge.getActiveEditorContext(); // { cardId, text }（最近聚焦且可见的编辑器）
-```
-
-- `exportCardToMarkdown` 只对可导出类型（`note` / `journal` / `highlight`）返回正文；`mooziId` 用于导入时匹配原卡片。
-- `markdownToCardPatch` 返回 `content` 为 ProseMirror `doc`；解析失败的复杂块按宿主 Markdown 粘贴规则降级。
-- `getCardExportName` / `canExportCard` 也一并暴露，对应宿主导出文件名清洗与可导出判断。
-- 旧宿主没有该对象时做特性检测并提示升级应用。
-
-### 5.9.3 @ 提及（纯文本字段 / 自定义输入控件）
+### 5.9.2 @ 提及（纯文本字段 / 自定义输入控件）
 
 纯文本字段（`<textarea>`/`<input>`，如时间线事件、地图标记备注）或自绘编辑器需要「@ 提及笔记中的其他内容」时，用宿主提供的 `window.MooziMentionKit`，与编辑器 @ 提及共用同一条全局搜索（卡片 / 白板 / 随记 / 标签 / 剪藏）与点击打开逻辑；无需额外权限。
 
@@ -1085,7 +1070,7 @@ const books = await window.listBookSourceBooks("weread");
 | `dictionary:mdx` | 敏感 | `pickDictionaryFiles`、`readDictionaryFile`（系统文件选择框选 `.mdx/.mdd`，读取只允许 `.mdx/.mdd/.css`） |
 | `asr:text` | 敏感 | `asrStatus`、`asrDownloadModel`、`asrTranscribeAudio(fileName)`（只接受当前空间 audios 目录下的文件名）、`onAsrDownloadProgress`、`offAsrDownloadProgress` |
 | `export:file` | 敏感 | `saveExportedFile`、`printCardPdf`（走保存对话框导出 HTML / PDF） |
-| `dsh:service` | 高危 | `dshStatus`、`dshStart`、`dshStop`、`dshRestart`、`dshProbe`、`dshGetPaths`、`dshPickWorkspace`、`dshRevealPath`、`dshEnv`、`dshInstall`、`onDshInstallProgress`、`offDshInstallProgress`（启动/探活本机 DeepSeek Harness 服务、选择工作区目录、检测 Node/npm/dsh 环境与一键安装 DSH CLI） |
+| `dsh:service` | 高危 | `dshStatus`、`dshStart`、`dshStop`、`dshRestart`、`dshProbe`、`dshRevealPath`、`dshEnv`、`dshInstall`、`onDshInstallProgress`、`offDshInstallProgress`（启动/探活本机 DeepSeek Harness 服务、显示日志文件、检测 Node/npm/dsh 环境与一键安装 DSH CLI） |
 
 补充说明：
 
