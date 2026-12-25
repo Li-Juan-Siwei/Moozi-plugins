@@ -1,6 +1,6 @@
 {
   "name": "思维导图",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "本地思维导图：标题栏模块内管理/编辑思维导图卡片，支持多种结构、主题、节点样式与内容插入、公式、水印、小地图、演示模式及 XMind / Markdown / PDF 等导入导出。安装后可在模块自定义显示中启用。",
   "author": "Moozi Team",
   "category": "module",

@@ -1,6 +1,6 @@
 {
   "name": "办公",
-  "version": "1.0.4",
+  "version": "1.7.1",
   "description": "办公文档查看器，支持预览 Word（docx）、Excel（xlsx/xls）、PowerPoint（pptx）文件。作为隐藏模块运行：仓库中的办公附件卡片点击即可预览。",
   "author": "Moozi Team",
   "category": "module",

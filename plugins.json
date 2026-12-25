@@ -44,6 +44,24 @@
     }
   },
   {
+    "id": "cad-viewer",
+    "name": "CAD 图纸",
+    "version": "1.0.0",
+    "description": "CAD 图纸查看器，在附件卡片中直接预览 DXF / DWG 图纸（平移、缩放、图层与测量）。作为后台增强模块运行，安装启用后自动生效。",
+    "author": "Moozi Team",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" viewBox=\"0 0 24 24\"><path d=\"M3 3h18v18H3z\"/><path d=\"M3 9h18M9 3v18\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"2.5\"/><path d=\"M3 21 9 15\"/></svg>",
+    "entry": "main.js",
+    "category": "module",
+    "dependencies": [],
+    "permissions": [],
+    "files": {
+      "main.js": "e01ba02ffa13a7189dd21b0373338a4481492e7d7ee1630c03bf80951f5859bc",
+      "manifest.json": "812105322df6a23a0e1a987bc80204dd7f656d50d74902da3a3cb3ac623b8e11",
+      "README.md": "1011c27202440e9fcf4ac3d90aaf8f71122948f5687fa46cdf18592991869c55",
+      "style.css": "cae23e9504a56185f8e617310ac79a8e54745797b3d7cb3f189cdddaa07b884a"
+    }
+  },
+  {
     "id": "card-info-style",
     "name": "卡片信息样式",
     "version": "1.0.0",
@@ -131,6 +149,7 @@
     "files": {
       "main.js": "0f76593695ef186d2e61fdb09d582cad893a45d47e19313482cd83463f51cc87",
       "manifest.json": "9b107a13e30a4dc31a6e617e62c40c9f7630327836c24f816f828df8c6016d81",
+      "README.md": "fd9f53d5c27417c5f0ffd3e816d812620ca48e0a1fac88b17d374d30bbf992bc",
       "style.css": "5dab36b5333d276eceb4a840e2a71e7a549427054d5c9ba0dc08a204a5b0d0a8"
     }
   },
@@ -275,6 +294,7 @@
     "files": {
       "main.js": "aaea7b8bc7be3781bf11203e47a2f9189b40ba817275fe1f2c689025cf5dc3ef",
       "manifest.json": "a098a40feb2d34bfa64980a1c19dff97c83ff4d94cc2deb5bdf58f4f9792b23f",
+      "README.md": "d93790b9e273bbed0f05e418249df1461c742235975acc151dc18482e8a73a07",
       "style.css": "1f378d65871d89152e78c73be7fc273a3ccb2bd21400025890b1971f631c8ee8"
     }
   },
@@ -355,7 +375,8 @@
     "permissions": [],
     "files": {
       "index.js": "ff824944c9d7ca10a834b106b72db4a8aa68a8808a34ddaf14e3022bf27f1a6e",
-      "manifest.json": "c20e03dc2e8f07a01a30d87847e667449bf823cb09a8e56e1d4b414433de25d7"
+      "manifest.json": "c20e03dc2e8f07a01a30d87847e667449bf823cb09a8e56e1d4b414433de25d7",
+      "README.md": "cc4afc9c110fca6e027b2b969e4529ebc5f12962ece29f7f115f1ce768be8f65"
     }
   },
   {
@@ -372,6 +393,7 @@
     "files": {
       "main.js": "cad804300d394945c970b949b1aace7ea55d72a313cb3d38a89979a66a77dc00",
       "manifest.json": "69e617e52a7577381330bf429baebcbd11639eb8b7eda126cdccde89ff895c88",
+      "README.md": "f87ae42c6e6e689999c6884f4dfe099b8e687f7d338d25a7d8422549b3726d0c",
       "style.css": "b43c641f6e10ba0b704ca1fe4536f7f4e1c60e32e5996370a43ba4fb6e737ced"
     }
   },
@@ -429,13 +451,14 @@
     "files": {
       "main.js": "ce6465a015b23c3180318c33e6f26984e7d340bdf74a8f2b4d1f52b89fee6d60",
       "manifest.json": "2d5f4c83834351f4b6abe9795ca777271e7a25eaa59ba5f2981c8721fd80051c",
+      "README.md": "d450048ce3cdbb896948fe15572abe5a1240d7a491cf25183e5ed4b796a83395",
       "style.css": "79d6706cbc5563d139a7ebdb0c45ba4e37586958b2ea6db5bad9f1c353a98c0f"
     }
   },
   {
     "id": "map",
     "name": "地图",
-    "version": "2.0.0",
+    "version": "2.3.1",
     "description": "扫描照片 EXIF GPS 信息，在地图上聚类展示拍摄位置，支持日期筛选、照片预览与标记/路线管理；地图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"currentColor\" viewBox=\"0 0 16 16\"><path d=\"M12.166 8.94c-.524 1.062-1.234 2.12-1.96 3.07A32 32 0 0 1 8 14.58a32 32 0 0 1-2.206-2.57c-.726-.95-1.436-2.008-1.96-3.07C3.304 7.867 3 6.862 3 6a5 5 0 0 1 10 0c0 .862-.305 1.867-.834 2.94M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10\"/><path d=\"M8 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4m0 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6\"/></svg>",
@@ -450,10 +473,10 @@
       "media:write"
     ],
     "files": {
-      "main.js": "108a7ba574cab9a8f7f23fda6f4bd3197de44be28172618bd292e5c8b4e9c7fb",
-      "manifest.json": "534981bf077c75b9a8ff8628a9267ad9e78e2d98bc8df6c4bae9a3f0da4069cb",
-      "README.md": "b287a657692dbf699e7bc763fccb2d4c06536ab7c243145ba156207f76661faa",
-      "style.css": "5a4d6b8e2e14debde1c3fa895189e3790ec35548e2993aa2142e42a2ef464440"
+      "main.js": "d3949bfae10f90e5b7ff2ac00a21996b53d02199f077d7e7cb5ef27dc61e2953",
+      "manifest.json": "70bec99eae85d4de934c217b2efb17349a17fb0657c2a8f3b9a5855f89a7abb7",
+      "README.md": "8749d63aa0f8d2b53eee785949686d73ce966bca8b327563d6ec918893c16c1c",
+      "style.css": "5a030ecb6c16693a9aa37caef0a1c19ae5deac0845ba46fd1281eae28f18e568"
     }
   },
   {
@@ -482,7 +505,7 @@
   {
     "id": "mindmap",
     "name": "思维导图",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "本地思维导图：标题栏模块内管理/编辑思维导图卡片，支持多种结构、主题、节点样式与内容插入、公式、水印、小地图、演示模式及 XMind / Markdown / PDF 等导入导出。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2.5\" y=\"9\" width=\"5\" height=\"6\" rx=\"1.5\"/><rect x=\"16.5\" y=\"3.5\" width=\"5\" height=\"5\" rx=\"1.5\"/><rect x=\"16.5\" y=\"15.5\" width=\"5\" height=\"5\" rx=\"1.5\"/><path d=\"M7.5 12h4.5M12 12V6h4.5M12 12v6h4.5\"/></svg>",
@@ -499,8 +522,8 @@
       "ai"
     ],
     "files": {
-      "main.js": "dc3cf448e07a477d6d50f9b509f5a289dbba8422f73f2c8a687eb8ec11e36a63",
-      "manifest.json": "e1e19d8df0325865df7243c22301145d10c1ae123b371ab0c34658d3d48f3c7c",
+      "main.js": "99255819c334dcaa76362751edcbfd96867f3ab992f5baf64052c12364212ff9",
+      "manifest.json": "35d743bb0cdb93599872a1ee4f4fdaa9ea52ef3674762503b34a08937b4c76ab",
       "README.md": "fcc1349aee1ed39b1efb0420cc9233fa84f8d88f69bb05425eed9364c83254a5",
       "style.css": "7cfa176dd1c06a48b0effaacf642f79db1279672633e0023bb1200a79ad8cb6d"
     }
@@ -520,7 +543,8 @@
     "permissions": [],
     "files": {
       "index.js": "721309e9b8d4358c03f15581dae5b331c73267a907773e251c98271921f27a2c",
-      "manifest.json": "459f5e1200f14a81f9e85e0144ea870047a6bb5b56f67e410714f82be39b637c"
+      "manifest.json": "459f5e1200f14a81f9e85e0144ea870047a6bb5b56f67e410714f82be39b637c",
+      "README.md": "dbebd7ed8efa8da107200bbaad9371df70afde5f103dc6e9eae5c922a1aae32b"
     }
   },
   {
@@ -547,7 +571,7 @@
   {
     "id": "office-viewer",
     "name": "办公",
-    "version": "1.0.4",
+    "version": "1.7.1",
     "description": "办公文档查看器，支持预览 Word（docx）、Excel（xlsx/xls）、PowerPoint（pptx）文件。作为隐藏模块运行：仓库中的办公附件卡片点击即可预览。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
@@ -556,9 +580,10 @@
     "dependencies": [],
     "permissions": [],
     "files": {
-      "main.js": "8892e5f8da39288619277513e877a0377c0b94e0356749ce335011c563341f62",
-      "manifest.json": "5604f40ff415f9a6ce3c83c2f18b8c66b9b5292e8e22f808b58d4d7dc9dd5c34",
-      "style.css": "57796f7041fe5d2a922a95c746a9ca3097f6bffc1e93ac44bd82eba4790e770b"
+      "main.js": "f119f666163136cda075a9edf039d8e0cbc3703254113ce2fc91151a149359b8",
+      "manifest.json": "91c1b373907d39fd33c1e95b906fc17a9b6ecc3d97fcbc2f06d74cd579663dfa",
+      "README.md": "3002ee3e899b0a165c67a16f0fcbaadb75b20a79506c637daa9d29a7c72625ff",
+      "style.css": "5381c88a0e7d54615cb172dcd7211e1011519cf0e827bcb98a8605efcb342941"
     }
   },
   {
@@ -577,6 +602,7 @@
     "files": {
       "main.js": "07ba98cb105f37d2aacb9d1f864c5a689422ca39ca964f36cde030edda71af26",
       "manifest.json": "5cda2abe9a0fd09e76065d3c0d45f2981fff4b18b3ebee23a6fd0b58fef987ad",
+      "README.md": "9ff98a1a900393f222db12e992d23788a7a2f05e129953abf86b0b1e790bccf8",
       "style.css": "ff4fceb1c73577e91fd06c6e1be8774d6f54f528f1a8bb7aa3ac1f247e5374f1"
     }
   },
@@ -610,6 +636,7 @@
     "files": {
       "main.js": "4b0b6e7cdbc5c2782fe1cea045d9ff72abcf8626758a2950a0994d4395102295",
       "manifest.json": "848ccc365b41c4128986f86ee15b31d22a0db2e0868511abfae932f4aa6a8037",
+      "README.md": "6937ddfc4850c6b3c0352188af701f5ff4929666f3c4e2335aaa6a95c9d7870c",
       "style.css": "e57ab3f6f368564008c9e9a0d9344d42aaca7f4ffa43f770f5a637e7f0cf514b"
     }
   },
@@ -632,8 +659,8 @@
   {
     "id": "qweather",
     "name": "和风天气",
-    "version": "0.1.1",
-    "description": "在主页显示和风天气的实时温度、湿度与今日天气，支持拖动和缩放。使用和风天气 API，需在设置里填写 API Host 与 Key。安装后可在主页组件中启用。",
+    "version": "0.1.3",
+    "description": "为主页「天气」组件提供和风天气数据（插件启用并配置 API Host 与 Key 后优先于默认天气；未生效时使用 Open-Meteo）。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 48 48\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><image width=\"48\" height=\"48\" href=\"data:image/png;base64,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\"/></svg>",
     "entry": "main.js",
@@ -644,10 +671,10 @@
       "openExternal"
     ],
     "files": {
-      "main.js": "db6cb15d37f61195bbab67b427be5f48059ce94c332997748a13d615ac18856d",
-      "manifest.json": "78390dafb3cfba135e54e6bdefdd94b2d23c274f55bc9352da6bef417b34dc20",
-      "README.md": "1f78044d44efcba8da3046bcff2371948d28304eeb8c0124d981dbd6329e1c07",
-      "style.css": "3de6c4fe90a1dbc2a96844e24021970e115a35a9e9812e8fdfbba316284e6ef1"
+      "main.js": "3c57f5dec9ac18c13cefc79e46f8ed5d3f0da1e87a117a96de3918020dba4a3d",
+      "manifest.json": "4c3992b7ad090b2693cd5d1612fe0356602715fc3c841a2c224c02c92337ed92",
+      "README.md": "613000bc3717a991de3fd2f071e16e6a50a1939faee0712c9ddc87d01d8310be",
+      "style.css": "095eaefa497c9f8ee4f538778435b99cfa0234d0e11766b27cbbeeb123381dfe"
     }
   },
   {
@@ -665,7 +692,8 @@
     "permissions": [],
     "files": {
       "index.js": "f1e00011062c8727964d7c930aad4a783e11abb7790d47be13b29f066b003d7c",
-      "manifest.json": "991ed974489a2b59a06f5c18807be972787f98859cf76f026951c6353c552fcd"
+      "manifest.json": "991ed974489a2b59a06f5c18807be972787f98859cf76f026951c6353c552fcd",
+      "README.md": "0ce35d7e71142e6b1219ec29b1cf4858369723f25621c7cc4418dd0d568c8095"
     }
   },
   {

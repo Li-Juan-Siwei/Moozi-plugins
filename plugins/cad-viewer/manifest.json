@@ -1,0 +1,11 @@
+{
+  "name": "CAD 图纸",
+  "version": "1.0.0",
+  "description": "CAD 图纸查看器，在附件卡片中直接预览 DXF / DWG 图纸（平移、缩放、图层与测量）。作为后台增强模块运行，安装启用后自动生效。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" viewBox=\"0 0 24 24\"><path d=\"M3 3h18v18H3z\"/><path d=\"M3 9h18M9 3v18\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"2.5\"/><path d=\"M3 21 9 15\"/></svg>",
+  "entry": "main.js",
+  "location": "background",
+  "permissions": []
+}

@@ -1,6 +1,6 @@
 {
   "name": "地图",
-  "version": "2.0.0",
+  "version": "2.3.1",
   "description": "扫描照片 EXIF GPS 信息，在地图上聚类展示拍摄位置，支持日期筛选、照片预览与标记/路线管理；地图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
   "author": "Moozi Team",
   "category": "module",
