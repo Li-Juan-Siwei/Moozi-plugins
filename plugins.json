@@ -82,7 +82,7 @@
   {
     "id": "character-graph",
     "name": "关系图",
-    "version": "0.1.4",
+    "version": "0.1.5",
     "description": "用节点和有向/无向连线整理人物关系，支持关系标签、拖拽连线、快速录入与稳定的手动布局；关系图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 16 16\"><circle cx=\"4\" cy=\"8\" r=\"2.2\"/><circle cx=\"12\" cy=\"3.8\" r=\"2\"/><circle cx=\"12\" cy=\"12.2\" r=\"2\"/><path d=\"M6.1 7.2l3.8-2.4M6.1 8.8l3.8 2.4\"/></svg>",
@@ -94,10 +94,10 @@
       "cards:write"
     ],
     "files": {
-      "main.js": "6faab6d5011574995fd7df4cb4151d80d923f28cd6e766a7fc711238f256df30",
-      "manifest.json": "58d4adba49cae4eba0b752561f33978018fe5c0903138b59051be40bffdfdb78",
-      "README.md": "2a591e5deff2643abe2b99049855e2ffa9ec6051e741fd3f299e9be2726abfb3",
-      "style.css": "46208e8a8df7c6a7257fe5b6ae82f99687a228abf76838f7ea1fee3bfae5a232"
+      "main.js": "a9b7a78abf7836539f5b2124c08e7404615d427269fc81c2db97bc87684f40f7",
+      "manifest.json": "dc3baf5c042130e72266d493caaca2422bc6853383cc5306664a191b32964065",
+      "README.md": "68b18a0c88135870d6399a658fa4360319403738871406daaa175411fac5ffe8",
+      "style.css": "3b0f41e34f251f353f56b0e3e2e626b9a098ab1bba1721a2f58a83372020c927"
     }
   },
   {
