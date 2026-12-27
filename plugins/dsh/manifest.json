@@ -1,6 +1,6 @@
 {
   "name": "DSH",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "在莫知笔记中内嵌 DeepSeek Harness（DSH）：支持本机服务管理、外部 DSH 连接与 MCP 笔记读写。可在标题栏或右侧栏打开，安装后可在模块自定义显示中启用。",
   "author": "Moozi Team",
   "category": "module",
@@ -9,6 +9,7 @@
   "location": "titleBar",
   "permissions": [
     "dsh:service",
+    "cards:read",
     "openExternal"
   ]
 }
