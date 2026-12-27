@@ -1,0 +1,10 @@
+{
+  "name": "流程图",
+  "version": "0.1.0",
+  "description": "用节点与连线整理流程步骤：富文本节点、方向键快捷新建与折线连线、多选锁定、连线样式编辑；流程图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
+  "author": "Moozi Team",
+  "category": "module",
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"13\" y=\"15\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"3\" y=\"15\" width=\"8\" height=\"6\" rx=\"1.5\"/><path d=\"M11 6h3a2 2 0 0 1 2 2v7M7 9v6\"/></svg>",
+  "entry": "main.js",
+  "permissions": ["cards:read", "cards:write"]
+}
