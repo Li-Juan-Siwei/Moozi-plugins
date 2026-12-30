@@ -1,6 +1,6 @@
 {
   "name": "微信直连",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "扫码绑定个人微信，接收微信文字、图片、语音等消息并写入随记，也可以用文字发回微信。作为后台增强模块运行，安装启用后自动生效。",
   "author": "Moozi Team",
   "category": "module",

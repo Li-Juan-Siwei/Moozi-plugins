@@ -830,7 +830,7 @@
   {
     "id": "wxlink",
     "name": "微信直连",
-    "version": "0.8.1",
+    "version": "0.8.2",
     "description": "扫码绑定个人微信，接收微信文字、图片、语音等消息并写入随记，也可以用文字发回微信。作为后台增强模块运行，安装启用后自动生效。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" style=\"display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden\"><rect width=\"16\" height=\"16\" fill=\"#07c160\"/><path fill=\"#fff\" d=\"M8 2.2c-3.5 0-6.3 2.3-6.3 5.1 0 1.6.9 3.1 2.4 4.1l-.5 2.3 2.5-1.3c.6.2 1.2.2 1.9.2 3.5 0 6.3-2.3 6.3-5.1S11.5 2.2 8 2.2Z\"/><circle cx=\"5.6\" cy=\"6.5\" r=\".85\" fill=\"#07c160\"/><circle cx=\"10.4\" cy=\"6.5\" r=\".85\" fill=\"#07c160\"/></svg>",
@@ -846,9 +846,9 @@
       "asr:text"
     ],
     "files": {
-      "main.js": "e72fdfac926b542cf83530c95c0e5cb3026ac79dd48725d809365fd5fe10046d",
-      "manifest.json": "5ee5d4a491192393af60b5695708d50ec0d6cf812bd8b112cd2fa094c4cfa059",
-      "README.md": "dda806f06c2a223a8ffc6a518def65d1488f2b37be3a580db3b73e2be2fae30b",
+      "main.js": "c2f6d7160aa113a52681d0fbc1a79a2f02ee86c6606ad4f9556bd1b4f9a92886",
+      "manifest.json": "5e515a615b597fc983fcd89e1db43afabfc28816f3ac96548fe9d016b7d5d35c",
+      "README.md": "1d51c9c79a745a1519ad6d25daf2703839dc5bb8c47e89e7fba33de67c533cc4",
       "style.css": "53633725789dadeb0930537a8056fbbebf515fbd405fca8dedae0a3d24d379fd"
     }
   }
