@@ -1,6 +1,6 @@
 {
   "name": "文萃",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "文萃模块，提供诗词与成语查询、收藏功能，支持 AI 解读。安装后可在模块自定义显示中启用。",
   "author": "Moozi Team",
   "category": "module",
