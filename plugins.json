@@ -344,7 +344,7 @@
   {
     "id": "flowchart",
     "name": "流程图",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "用节点与连线整理流程步骤：富文本节点、方向键快捷新建与折线连线、多选锁定、连线样式编辑；流程图卡片类型随插件启停注册。安装后可在模块自定义显示中启用。",
     "author": "Moozi Team",
     "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"13\" y=\"15\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"3\" y=\"15\" width=\"8\" height=\"6\" rx=\"1.5\"/><path d=\"M11 6h3a2 2 0 0 1 2 2v7M7 9v6\"/></svg>",
@@ -356,10 +356,10 @@
       "cards:write"
     ],
     "files": {
-      "main.js": "1455c60e0ee97a1f65c1b4fad37e2ea7f043eb85ea9d9c8514af4f3adf6af222",
-      "manifest.json": "9067a4f8c67a907db4ac34d28518c19d18914cfdf54cfaf3a2f2391be898bb20",
-      "README.md": "8b9b04c9fb8d91f183a2375871c35a400220cfcf75132a1e3f340ff47e2402f8",
-      "style.css": "9e3285f51c120b4d960b14aa3c8cd3fc75f8303293c28dc0aa73899c47eb46ef"
+      "main.js": "0c8d2d7202a20635f23b355d814102595683d9916ae4e55c45f9fe9f07b00129",
+      "manifest.json": "9dd213f3d8f0f139b8eabef02a20fcc306d247af1b2edb76de1062d28c67ec4c",
+      "README.md": "dc7a4382f6a3cb66cab2ddae54933af4fc9b45e967670862517df9b6e761991c",
+      "style.css": "219e9985bf20de1f818aa0816aaac27099cce8fb66f6d3167b4c800b17856dc1"
     }
   },
   {
